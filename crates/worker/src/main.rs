@@ -223,7 +223,14 @@ fn run_worker_job() -> Result<(), String> {
     let mut ids = IdGenerator::new();
     let registry = AdapterRegistry::new();
     let mut ext = registry
-        .extract(&mut spooled, &detect, &options, &budget, &mut ids)
+        .extract_in_scratch(
+            &mut spooled,
+            &detect,
+            &options,
+            &budget,
+            &mut ids,
+            Some(&scratch_path),
+        )
         .map_err(|e| e.to_string())?;
 
     let snap = budget.snapshot();

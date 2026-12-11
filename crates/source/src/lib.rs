@@ -113,9 +113,20 @@ impl SpooledInput {
         Ok(buf)
     }
 
-    /// Read full stream into memory strictly gated by `Budget`.
-    pub fn read_all_checked(&mut self, budget: &Budget) -> Result<Vec<u8>, SourceError> {
+    /// Read full stream into memory strictly gated by `Budget` at depth 0, or bounded without
+    /// altering top-level `InputBytes` expansion baseline at nested `embedded_depth > 0`.
+    pub fn read_all_at_depth(
+        &mut self,
+        budget: &Budget,
+        embedded_depth: u32,
+    ) -> Result<Vec<u8>, SourceError> {
         budget.checkpoint()?;
+        if self.size_bytes > budget.limits().max_input_bytes {
+            return Err(SourceError::InputTooLarge {
+                read: self.size_bytes,
+                max: budget.limits().max_input_bytes,
+            });
+        }
         let mut handle = self.open_handle()?;
         let mut out = Vec::with_capacity((self.size_bytes as usize).min(1024 * 1024));
         let mut chunk = [0u8; READ_CHUNK_SIZE];
@@ -127,10 +138,22 @@ impl SpooledInput {
                 Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
                 Err(e) => return Err(SourceError::Io(e)),
             };
-            budget.consume(BudgetKind::InputBytes, n as u64)?;
+            if embedded_depth == 0 {
+                budget.consume(BudgetKind::InputBytes, n as u64)?;
+            } else if out.len().saturating_add(n) as u64 > budget.limits().max_input_bytes {
+                return Err(SourceError::InputTooLarge {
+                    read: (out.len() + n) as u64,
+                    max: budget.limits().max_input_bytes,
+                });
+            }
             out.extend_from_slice(&chunk[..n]);
         }
         Ok(out)
+    }
+
+    /// Read full stream into memory strictly gated by `Budget`.
+    pub fn read_all_checked(&mut self, budget: &Budget) -> Result<Vec<u8>, SourceError> {
+        self.read_all_at_depth(budget, 0)
     }
 }
 

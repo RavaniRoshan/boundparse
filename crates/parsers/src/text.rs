@@ -25,7 +25,9 @@ impl FormatAdapter for TextMarkdownAdapter {
     }
 
     fn parse(&self, ctx: &mut ParseContext<'_>) -> Result<AdapterOutput, AdapterError> {
-        let raw = ctx.spooled.read_all_checked(ctx.budget)?;
+        let raw = ctx
+            .spooled
+            .read_all_at_depth(ctx.budget, ctx.embedded_depth)?;
         let mut diagnostics = Vec::new();
         let (decoded, enc_name) = decode_text_bytes(&raw, &mut diagnostics);
         let normalized = decoded.replace("\r\n", "\n").replace('\r', "\n");

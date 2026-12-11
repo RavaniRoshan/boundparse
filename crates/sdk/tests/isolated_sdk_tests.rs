@@ -224,3 +224,117 @@ fn sdk_isolated_worker_extracts_xlsx_pptx_pdf_and_handles_hostile_m4_cases() {
         .collect();
     assert!(leftovers.is_empty());
 }
+
+#[test]
+fn sdk_isolated_worker_handles_all_20_legal_and_11_adversarial_fixtures() {
+    let worker = worker_bin();
+    let scratch_root = tempfile::tempdir().unwrap();
+    let engine = Engine::builder()
+        .isolation(IsolationProfile::Standard)
+        .worker_binary(worker)
+        .scratch_root(scratch_root.path().to_path_buf())
+        .build()
+        .expect("build engine");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let manifest_raw = std::fs::read_to_string(root.join("fixtures/manifest.json")).unwrap();
+    let manifest: serde_json::Value = serde_json::from_str(&manifest_raw).unwrap();
+
+    let items = manifest["items"].as_array().unwrap();
+    assert_eq!(items.len(), 31);
+
+    for item in items {
+        let id = item["id"].as_str().unwrap();
+        let rel = item["path"].as_str().unwrap();
+        let cat = item["category"].as_str().unwrap();
+        let expected_mime = item["expected_media_type"].as_str().unwrap();
+
+        let ext = engine
+            .extract(
+                InputRef::Path {
+                    path: root.join(rel),
+                    filename_hint: None,
+                    media_type_hint: None,
+                },
+                &ExtractOptions {
+                    mode: PolicyMode::BestEffort,
+                    recursive: true,
+                    include_operational: true,
+                    ..Default::default()
+                },
+            )
+            .unwrap_or_else(|e| panic!("isolated extract errored unexpectedly for {id}: {e}"));
+
+        ext.validate()
+            .unwrap_or_else(|e| panic!("schema invariant broken for {id}: {e}"));
+        assert_eq!(
+            ext.document.media_type, expected_mime,
+            "mime mismatch on {id}"
+        );
+
+        if cat == "legal_baseline" {
+            let mut searchable = render_text(&ext);
+            for m in &ext.document.metadata {
+                searchable.push('\n');
+                searchable.push_str(&m.value);
+            }
+            for b in &ext.document.blocks {
+                if let Some(t) = &b.table
+                    && let Some(f) = &t.formula
+                {
+                    searchable.push('\n');
+                    searchable.push_str(f);
+                }
+            }
+            for tok in item["expected_tokens"].as_array().unwrap() {
+                let t = tok.as_str().unwrap();
+                assert!(
+                    searchable.contains(t),
+                    "fixture {id} missing token '{t}':\n{searchable}"
+                );
+            }
+            if id == "20_scanned_affidavit" {
+                assert!(matches!(ext.completeness, Completeness::Partial { .. }));
+            } else {
+                assert_eq!(
+                    ext.completeness,
+                    Completeness::Complete,
+                    "legal {id} incomplete"
+                );
+            }
+        } else {
+            // Every adversarial sample terminates cleanly without crash or complete bypass
+            let gate = item["expected_metadata"]["expected_gate"].as_str().unwrap();
+            match gate {
+                "encrypted_unsupported" => {
+                    assert!(
+                        matches!(ext.completeness, Completeness::Unsupported { .. }),
+                        "{id}"
+                    );
+                }
+                "html_neutralized" => {
+                    let md = boundparse_normalize::render_markdown(&ext);
+                    assert!(!md.contains("alert("));
+                }
+                "csv_formula_neutralized" => {
+                    let csv = boundparse_normalize::render_csv(&ext, false);
+                    assert!(!csv.contains(",=SUM") && !csv.contains(",=1+1"));
+                }
+                "polyglot_ambiguity_diagnostic" => {
+                    assert!(ext.diagnostics.iter().any(|d| d.code.contains("polyglot")));
+                }
+                _ => {
+                    assert!(
+                        !matches!(ext.completeness, Completeness::Complete),
+                        "adversarial {id} ({gate}) must NOT silently return Complete"
+                    );
+                }
+            }
+        }
+    }
+
+    let leftovers: Vec<_> = std::fs::read_dir(scratch_root.path())
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .collect();
+    assert!(leftovers.is_empty());
+}

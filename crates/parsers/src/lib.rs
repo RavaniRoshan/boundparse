@@ -3,20 +3,25 @@
 
 pub mod csv_adapter;
 pub mod html_adapter;
+pub mod image_adapter;
 pub mod json_adapter;
+pub mod mail_archive_adapter;
 pub mod office_adapter;
 pub mod pdf_adapter;
 pub mod text;
 pub mod xml_adapter;
 
-use boundparse_detector::DetectOutcome;
+use boundparse_detector::{DetectOutcome, Detector};
 use boundparse_model::{
-    Block, Completeness, Diagnostic, Document, Embedded, ExtractOptions, Extraction,
+    Block, Completeness, Diagnostic, Document, Embedded, EmbeddedState, ExtractOptions, Extraction,
     FormatDescriptor, IdGenerator, MetadataEntry, PolicyMode, SCHEMA_VERSION_V1, Severity,
 };
 use boundparse_policy::{Budget, BudgetError};
-use boundparse_source::{SourceError, SpooledInput};
+use boundparse_source::{SourceError, SpooledInput, Spooler};
 use sha2::{Digest, Sha256};
+use std::io::Cursor;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::AtomicBool;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
@@ -52,6 +57,26 @@ pub struct AdapterOutput {
     pub partial_reasons: Vec<String>,
 }
 
+#[derive(Debug, Clone)]
+pub struct ChildExecOptions {
+    pub mode: PolicyMode,
+    pub recursive: bool,
+    pub include_raw_text: bool,
+    pub ocr: bool,
+    pub scratch_dir: Option<PathBuf>,
+}
+
+#[derive(Debug, Clone)]
+pub struct ExtractedChild {
+    pub sha256: String,
+    pub media_type: Option<String>,
+    pub state: EmbeddedState,
+    pub reason: Option<String>,
+    pub document: Option<Document>,
+    pub nested: Vec<Embedded>,
+    pub diagnostics: Vec<Diagnostic>,
+}
+
 /// Context passed into an internal format adapter.
 pub struct ParseContext<'a> {
     pub spooled: &'a mut SpooledInput,
@@ -61,9 +86,12 @@ pub struct ParseContext<'a> {
     pub include_raw_text: bool,
     pub ocr: bool,
     pub embedded_depth: u32,
+    pub parent_doc_id: String,
     pub container_path: Vec<String>,
     pub budget: &'a Budget,
     pub ids: &'a mut IdGenerator,
+    pub registry: &'a AdapterRegistry,
+    pub child_options: ChildExecOptions,
 }
 
 /// Internal adapter trait implemented per format family.
@@ -97,6 +125,9 @@ impl AdapterRegistry {
                 Box::new(office_adapter::XlsxAdapter),
                 Box::new(office_adapter::PptxAdapter),
                 Box::new(pdf_adapter::PdfAdapter),
+                Box::new(mail_archive_adapter::EmlAdapter),
+                Box::new(mail_archive_adapter::ArchiveAdapter),
+                Box::new(image_adapter::ImageAdapter),
             ],
         }
     }
@@ -123,6 +154,99 @@ impl AdapterRegistry {
         opts: &ExtractOptions,
         budget: &Budget,
         ids: &mut IdGenerator,
+    ) -> Result<Extraction, AdapterError> {
+        self.extract_in_scratch(spooled, detect, opts, budget, ids, None)
+    }
+
+    /// Execute extraction confining any nested child spools inside `scratch_dir`.
+    pub fn extract_in_scratch(
+        &self,
+        spooled: &mut SpooledInput,
+        detect: &DetectOutcome,
+        opts: &ExtractOptions,
+        budget: &Budget,
+        ids: &mut IdGenerator,
+        scratch_dir: Option<&Path>,
+    ) -> Result<Extraction, AdapterError> {
+        self.extract_at_depth(spooled, detect, opts, 0, &[], budget, ids, scratch_dir)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn extract_child_bytes(
+        &self,
+        bytes: &[u8],
+        filename_hint: Option<&str>,
+        media_type_hint: Option<&str>,
+        opts: &ChildExecOptions,
+        depth: u32,
+        container_path: &[String],
+        budget: &Budget,
+        ids: &mut IdGenerator,
+    ) -> Result<ExtractedChild, AdapterError> {
+        let cancel = AtomicBool::new(false);
+        let mut child_spooled = Spooler::spool_reader(
+            Cursor::new(bytes),
+            filename_hint,
+            media_type_hint,
+            budget.limits(),
+            &cancel,
+            opts.scratch_dir.as_deref(),
+        )?;
+        let det = Detector::detect(&mut child_spooled, budget.limits())
+            .map_err(|e| AdapterError::Parse(e.to_string()))?;
+        let extract_opts = ExtractOptions {
+            mode: opts.mode,
+            recursive: opts.recursive,
+            include_raw_text: opts.include_raw_text,
+            ocr: opts.ocr,
+            ..Default::default()
+        };
+        let ext = self.extract_at_depth(
+            &mut child_spooled,
+            &det,
+            &extract_opts,
+            depth,
+            container_path,
+            budget,
+            ids,
+            opts.scratch_dir.as_deref(),
+        )?;
+
+        let (state, reason, document) = match ext.completeness {
+            Completeness::Complete => (EmbeddedState::Extracted, None, Some(ext.document)),
+            Completeness::Partial { reasons } => (
+                EmbeddedState::Partial,
+                Some(reasons.join("; ")),
+                Some(ext.document),
+            ),
+            Completeness::Unsupported { reason } => {
+                (EmbeddedState::Unsupported, Some(reason), None)
+            }
+            Completeness::Failed { reason } => (EmbeddedState::Failed, Some(reason), None),
+        };
+
+        Ok(ExtractedChild {
+            sha256: child_spooled.sha256().to_string(),
+            media_type: Some(det.detection.mime),
+            state,
+            reason,
+            document,
+            nested: ext.embedded,
+            diagnostics: ext.diagnostics,
+        })
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn extract_at_depth(
+        &self,
+        spooled: &mut SpooledInput,
+        detect: &DetectOutcome,
+        opts: &ExtractOptions,
+        embedded_depth: u32,
+        container_path: &[String],
+        budget: &Budget,
+        ids: &mut IdGenerator,
+        scratch_dir: Option<&Path>,
     ) -> Result<Extraction, AdapterError> {
         let doc_id = ids.next_doc();
         let sha256 = spooled.sha256().to_string();
@@ -164,10 +288,19 @@ impl AdapterRegistry {
             recursive: opts.recursive,
             include_raw_text: opts.include_raw_text,
             ocr: opts.ocr,
-            embedded_depth: 0,
-            container_path: Vec::new(),
+            embedded_depth,
+            parent_doc_id: doc_id.clone(),
+            container_path: container_path.to_vec(),
             budget,
             ids,
+            registry: self,
+            child_options: ChildExecOptions {
+                mode: opts.mode,
+                recursive: opts.recursive,
+                include_raw_text: opts.include_raw_text,
+                ocr: opts.ocr,
+                scratch_dir: scratch_dir.map(Path::to_path_buf),
+            },
         };
 
         match adapter.parse(&mut ctx) {

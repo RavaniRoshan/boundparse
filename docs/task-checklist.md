@@ -36,10 +36,10 @@
 - [x] Implement PDF adapter (`crates/parser-pdf`) with page provenance, metadata, scan detection (`ocr_required`), encryption refusal, malformed/font diagnostics, object/stream limits
 
 ## M5 — Recursive Formats
-- [ ] Implement EML adapter (`crates/parser-mail`) with RFC headers, multipart alternative preference, sanitized HTML fallback, attachment graph
-- [ ] Implement ZIP/TAR/GZIP adapter (`crates/parser-archive`) with streaming enumeration, zip-bomb ratio enforcement, traversal/symlink/device rejection, shared budget
-- [ ] Implement PNG/JPEG image metadata & pixel-bound adapter (no OCR by default)
-- [ ] Verify deterministic recursive `Embedded` graph invariants (acyclic, valid IDs, explicit child states)
+- [x] Implement EML adapter (`crates/parser-mail`) with RFC headers, multipart alternative preference, sanitized HTML fallback, attachment graph
+- [x] Implement ZIP/TAR/GZIP adapter (`crates/parser-archive`) with streaming enumeration, zip-bomb ratio enforcement, traversal/symlink/device rejection, shared budget
+- [x] Implement PNG/JPEG image metadata & pixel-bound adapter (no OCR by default)
+- [x] Verify deterministic recursive `Embedded` graph invariants (acyclic, valid IDs, explicit child states)
 
 ## M6 — Batch and Local Console
 - [ ] Implement batch scheduler (`boundparse batch`), deterministic JSONL ordering, per-item exit codes
