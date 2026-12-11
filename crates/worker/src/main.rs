@@ -300,8 +300,15 @@ fn main() {
     let mut args = std::env::args().skip(1);
     match args.next().as_deref() {
         Some("--sandbox-self-audit") => {
-            let scratch = args.next().expect("scratch");
-            let canary = args.next().expect("canary");
+            let (Some(scratch), Some(canary)) = (args.next(), args.next()) else {
+                let mut err = io::stderr().lock();
+                use std::io::Write;
+                let _ = writeln!(
+                    err,
+                    "usage: boundparse-worker --sandbox-self-audit <scratch> <canary>"
+                );
+                std::process::exit(2);
+            };
             if let Err(e) = run_audit_mode(Path::new(&scratch), Path::new(&canary)) {
                 let mut err = io::stderr().lock();
                 use std::io::Write;
@@ -310,7 +317,12 @@ fn main() {
             }
         }
         Some("--timeout-drill") => {
-            let scratch = args.next().expect("scratch");
+            let Some(scratch) = args.next() else {
+                let mut err = io::stderr().lock();
+                use std::io::Write;
+                let _ = writeln!(err, "usage: boundparse-worker --timeout-drill <scratch>");
+                std::process::exit(2);
+            };
             let _ = apply_worker_sandbox(Path::new(&scratch), None);
             std::thread::sleep(std::time::Duration::from_secs(10));
         }

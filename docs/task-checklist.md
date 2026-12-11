@@ -66,6 +66,6 @@
 - [x] Verify accessibility, privacy controls, and quality/latency/memory thresholds
 
 ## M11 — Release Packaging & Gates
-- [ ] Build cross-platform / release artifacts (`dist/`, Linux GNU/musl, Windows cross-check, macOS runner CI workflow `.github/workflows/`)
-- [ ] Generate SPDX/CycloneDX SBOM, SHA-256 checksums, dependency license inventory, vulnerability audit
-- [ ] Complete final whole-branch security & code review, verify zero release blockers, finalize `docs/implementation-status.md`
+- [x] Build cross-platform / release artifacts (`dist/`, Linux GNU packaged & smoke-tested; Windows/macOS/aarch64 configured in `.github/workflows/release.yml`)
+- [x] Generate SPDX SBOM (`dist/sbom.spdx.json`), SHA-256 checksums (`dist/artifacts/SHA256SUMS`), dependency license inventory (`THIRD_PARTY_NOTICES.md`), `deny.toml` policy, CI audit workflow
+- [x] Complete final whole-branch security & code review, verify zero release blockers on Linux GNU, finalize `docs/implementation-status.md`

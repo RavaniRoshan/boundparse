@@ -1,0 +1,5206 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "boundparse-0.1.0",
+  "documentNamespace": "https://boundparse.dev/spdx/boundparse-0.1.0",
+  "creationInfo": {
+    "created": "2026-12-11T00:00:00Z",
+    "creators": [
+      "Tool: boundparse-generate-sbom-0.1.0"
+    ]
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Root-BoundParse",
+      "name": "boundparse",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0"
+    },
+    {
+      "SPDXID": "SPDXRef-2db5f896146fb43d",
+      "name": "adler2",
+      "versionInfo": "2.0.1",
+      "downloadLocation": "https://github.com/oyvindln/adler2",
+      "filesAnalyzed": false,
+      "licenseConcluded": "0BSD OR MIT OR Apache-2.0",
+      "licenseDeclared": "0BSD OR MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3ef944c2cc31aa63",
+      "name": "aes",
+      "versionInfo": "0.9.4",
+      "downloadLocation": "https://github.com/RustCrypto/block-ciphers",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-bb75fd67017045ba",
+      "name": "ahash",
+      "versionInfo": "0.8.17",
+      "downloadLocation": "https://github.com/tkaitchuck/ahash",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7e34deabbaee8aa4",
+      "name": "aho-corasick",
+      "versionInfo": "1.1.5",
+      "downloadLocation": "https://github.com/BurntSushi/aho-corasick",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Unlicense OR MIT",
+      "licenseDeclared": "Unlicense OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8b6a004cb595d8b6",
+      "name": "alloc-no-stdlib",
+      "versionInfo": "2.0.4",
+      "downloadLocation": "https://github.com/dropbox/rust-alloc-no-stdlib",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9ce846c02fd637a0",
+      "name": "alloc-stdlib",
+      "versionInfo": "0.2.4",
+      "downloadLocation": "https://github.com/dropbox/rust-alloc-no-stdlib",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7165307ec19e4bef",
+      "name": "alloca",
+      "versionInfo": "0.4.0",
+      "downloadLocation": "https://github.com/playXE/alloca-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-509537c11651f01a",
+      "name": "android_system_properties",
+      "versionInfo": "0.1.7",
+      "downloadLocation": "https://github.com/nical/android_system_properties",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7761a29499e67d1c",
+      "name": "anes",
+      "versionInfo": "0.1.6",
+      "downloadLocation": "https://github.com/zrzka/anes-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-779e94d740cc498d",
+      "name": "anstream",
+      "versionInfo": "1.0.1",
+      "downloadLocation": "https://github.com/rust-cli/anstyle.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-02b7c915ffaec9b5",
+      "name": "anstyle",
+      "versionInfo": "1.0.15",
+      "downloadLocation": "https://github.com/rust-cli/anstyle.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e7bda3c17d9d8158",
+      "name": "anstyle-parse",
+      "versionInfo": "1.0.1",
+      "downloadLocation": "https://github.com/rust-cli/anstyle.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e72deeb977a13e14",
+      "name": "anstyle-query",
+      "versionInfo": "1.1.6",
+      "downloadLocation": "https://github.com/rust-cli/anstyle.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-87cd292beb2bc65e",
+      "name": "anstyle-wincon",
+      "versionInfo": "3.0.12",
+      "downloadLocation": "https://github.com/rust-cli/anstyle.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-219911e38e4a705a",
+      "name": "arrayvec",
+      "versionInfo": "0.7.9",
+      "downloadLocation": "https://github.com/bluss/arrayvec",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-bd13ed313ab9937b",
+      "name": "atoi_simd",
+      "versionInfo": "0.18.1",
+      "downloadLocation": "https://github.com/RoDmitry/atoi_simd",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-234780632397fcfb",
+      "name": "atomic-waker",
+      "versionInfo": "1.1.2",
+      "downloadLocation": "https://github.com/smol-rs/atomic-waker",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a8f325257dbe2e15",
+      "name": "autocfg",
+      "versionInfo": "1.5.1",
+      "downloadLocation": "https://github.com/cuviper/autocfg",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-623aa2c810c17a85",
+      "name": "axum",
+      "versionInfo": "0.8.9",
+      "downloadLocation": "https://github.com/tokio-rs/axum",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-539b5ebdf23bb484",
+      "name": "axum-core",
+      "versionInfo": "0.5.6",
+      "downloadLocation": "https://github.com/tokio-rs/axum",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-91cc039d012d51d1",
+      "name": "base64",
+      "versionInfo": "0.22.1",
+      "downloadLocation": "https://github.com/marshallpierce/rust-base64",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6e5b027a04edeaab",
+      "name": "bit-set",
+      "versionInfo": "0.11.1",
+      "downloadLocation": "https://github.com/contain-rs/bit-vec",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-aa6d649a883fe893",
+      "name": "bit-vec",
+      "versionInfo": "0.10.2",
+      "downloadLocation": "https://github.com/contain-rs/bit-vec",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ca5b7f08e95f82e8",
+      "name": "bitflags",
+      "versionInfo": "2.13.2",
+      "downloadLocation": "https://github.com/bitflags/bitflags",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-085e1cef5397ff6f",
+      "name": "blake3",
+      "versionInfo": "1.8.9",
+      "downloadLocation": "https://github.com/BLAKE3-team/BLAKE3",
+      "filesAnalyzed": false,
+      "licenseConcluded": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception",
+      "licenseDeclared": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a2f03828ea583f25",
+      "name": "block-buffer",
+      "versionInfo": "0.10.4",
+      "downloadLocation": "https://github.com/RustCrypto/utils",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-d0656b2dab7bc45a",
+      "name": "block-buffer",
+      "versionInfo": "0.12.2",
+      "downloadLocation": "https://github.com/RustCrypto/utils",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a1ee2a20b5ed1c54",
+      "name": "block-padding",
+      "versionInfo": "0.4.2",
+      "downloadLocation": "https://github.com/RustCrypto/utils",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-0b8c52aee10bbc0e",
+      "name": "borsh",
+      "versionInfo": "1.9.0",
+      "downloadLocation": "https://github.com/near/borsh-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1db3b73a8528deb6",
+      "name": "borsh-derive",
+      "versionInfo": "1.9.0",
+      "downloadLocation": "https://github.com/near/borsh-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5adb59634c656583",
+      "name": "boundparse-cli",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-b8c8cc05cdeb3587",
+      "name": "boundparse-console",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-76e5ffa36774428b",
+      "name": "boundparse-detector",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-b3aa2316db0b11fc",
+      "name": "boundparse-model",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-804dbcbc274e3c1f",
+      "name": "boundparse-normalize",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-fc7d8b76f20af177",
+      "name": "boundparse-parser-archive",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-ec83461e04650b78",
+      "name": "boundparse-parser-mail",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-01904692834c7b13",
+      "name": "boundparse-parser-office",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-122bbbe7f03441dc",
+      "name": "boundparse-parser-pdf",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-440eb4cc07e57588",
+      "name": "boundparse-parsers",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-054919e5e0da6a23",
+      "name": "boundparse-policy",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-0222252b4ae5d958",
+      "name": "boundparse-sdk",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-1eaccf45f37d9ec0",
+      "name": "boundparse-server",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-0ba12f725e0b8194",
+      "name": "boundparse-source",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-76ddb17a2d1de690",
+      "name": "boundparse-supervisor",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-20a9d885a5023338",
+      "name": "boundparse-worker",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-b68a9e91d5f0b190",
+      "name": "boundparse-worker-protocol",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "Organization: BoundParse"
+    },
+    {
+      "SPDXID": "SPDXRef-a08c8619002420bf",
+      "name": "brotli-decompressor",
+      "versionInfo": "5.0.3",
+      "downloadLocation": "https://github.com/dropbox/rust-brotli-decompressor",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause/MIT",
+      "licenseDeclared": "BSD-3-Clause/MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6cfd5a639ccb7db5",
+      "name": "bumpalo",
+      "versionInfo": "3.20.4",
+      "downloadLocation": "https://github.com/fitzgen/bumpalo",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-15a8562b2475adf8",
+      "name": "bytemuck",
+      "versionInfo": "1.25.2",
+      "downloadLocation": "https://github.com/Lokathor/bytemuck",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Zlib OR Apache-2.0 OR MIT",
+      "licenseDeclared": "Zlib OR Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-db5d4920f7255c27",
+      "name": "byteorder",
+      "versionInfo": "1.5.1",
+      "downloadLocation": "https://github.com/BurntSushi/byteorder",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Unlicense OR MIT",
+      "licenseDeclared": "Unlicense OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1a3de7c7cc801762",
+      "name": "byteorder-lite",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "https://github.com/image-rs/byteorder-lite",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Unlicense OR MIT",
+      "licenseDeclared": "Unlicense OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-42c3049ce087fd39",
+      "name": "bytes",
+      "versionInfo": "1.12.2",
+      "downloadLocation": "https://github.com/tokio-rs/bytes",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6ec3ea0ca2100146",
+      "name": "calamine",
+      "versionInfo": "0.40.0",
+      "downloadLocation": "https://github.com/tafia/calamine",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8f2d6eb1c615dec5",
+      "name": "cast",
+      "versionInfo": "0.3.0",
+      "downloadLocation": "https://github.com/japaric/cast.rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-2ed4e306afd76567",
+      "name": "cbc",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/RustCrypto/block-modes",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-450d0eae340702b9",
+      "name": "cc",
+      "versionInfo": "1.14.0",
+      "downloadLocation": "https://github.com/rust-lang/cc-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-55dc5914fc6b8b57",
+      "name": "cfb",
+      "versionInfo": "0.17.0",
+      "downloadLocation": "https://github.com/mdsteele/rust-cfb",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-63e52654a6390758",
+      "name": "cfg-if",
+      "versionInfo": "1.0.5",
+      "downloadLocation": "https://github.com/rust-lang/cfg-if",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a99f2711de887be5",
+      "name": "cfg_aliases",
+      "versionInfo": "0.2.2",
+      "downloadLocation": "https://github.com/katharostech/cfg_aliases",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8ddbfe1f92a3758f",
+      "name": "chacha20",
+      "versionInfo": "0.10.2",
+      "downloadLocation": "https://github.com/RustCrypto/stream-ciphers",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6c5fe136de13300d",
+      "name": "charset",
+      "versionInfo": "0.1.5",
+      "downloadLocation": "https://github.com/hsivonen/charset",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-c03afa08fa9187f3",
+      "name": "chrono",
+      "versionInfo": "0.4.46",
+      "downloadLocation": "https://github.com/chronotope/chrono",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-db79a6e6352d5d06",
+      "name": "ciborium",
+      "versionInfo": "0.2.2",
+      "downloadLocation": "https://github.com/enarx/ciborium",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b3d70f036a21bd1b",
+      "name": "ciborium-io",
+      "versionInfo": "0.2.2",
+      "downloadLocation": "https://github.com/enarx/ciborium",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-79aff9c9219f047b",
+      "name": "ciborium-ll",
+      "versionInfo": "0.2.2",
+      "downloadLocation": "https://github.com/enarx/ciborium",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6a7eff87d2129e85",
+      "name": "cipher",
+      "versionInfo": "0.5.2",
+      "downloadLocation": "https://github.com/RustCrypto/traits",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7bb0d41b80dd73e8",
+      "name": "clap",
+      "versionInfo": "4.6.10",
+      "downloadLocation": "https://github.com/clap-rs/clap",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5653400ab2e7cfc5",
+      "name": "clap_builder",
+      "versionInfo": "4.6.10",
+      "downloadLocation": "https://github.com/clap-rs/clap",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3a8fe800dfd6c2c2",
+      "name": "clap_complete",
+      "versionInfo": "4.6.12",
+      "downloadLocation": "https://github.com/clap-rs/clap",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ac3ef5b8a190c147",
+      "name": "clap_derive",
+      "versionInfo": "4.6.9",
+      "downloadLocation": "https://github.com/clap-rs/clap",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b36152949a5923f9",
+      "name": "clap_lex",
+      "versionInfo": "1.1.2",
+      "downloadLocation": "https://github.com/clap-rs/clap",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8d4f6ae1ff515fc2",
+      "name": "codepage",
+      "versionInfo": "0.1.3",
+      "downloadLocation": "https://github.com/hsivonen/codepage",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b723156adf1ed228",
+      "name": "colorchoice",
+      "versionInfo": "1.0.6",
+      "downloadLocation": "https://github.com/rust-cli/anstyle.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-619bba38959d6967",
+      "name": "const-oid",
+      "versionInfo": "0.10.3",
+      "downloadLocation": "https://github.com/RustCrypto/formats",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9c1378c081489106",
+      "name": "constant_time_eq",
+      "versionInfo": "0.6.2",
+      "downloadLocation": "https://codeberg.org/cesarb/constant_time_eq",
+      "filesAnalyzed": false,
+      "licenseConcluded": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "licenseDeclared": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3fd55b00533af210",
+      "name": "core-foundation-sys",
+      "versionInfo": "0.8.7",
+      "downloadLocation": "https://github.com/servo/core-foundation-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a0897e0c0eac4199",
+      "name": "core_detect",
+      "versionInfo": "1.0.0",
+      "downloadLocation": "https://github.com/thomcc/core_detect",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-741e66b7bb74b265",
+      "name": "cpubits",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/RustCrypto/utils",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-06e1c021ffa7e66b",
+      "name": "cpufeatures",
+      "versionInfo": "0.2.17",
+      "downloadLocation": "https://github.com/RustCrypto/utils",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ff04b0c861f801fa",
+      "name": "cpufeatures",
+      "versionInfo": "0.3.2",
+      "downloadLocation": "https://github.com/RustCrypto/utils",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-796411e5731cb4bb",
+      "name": "crc32fast",
+      "versionInfo": "1.5.6",
+      "downloadLocation": "https://github.com/srijs/rust-crc32fast",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-dcc891cf4fe92e31",
+      "name": "criterion",
+      "versionInfo": "0.8.2",
+      "downloadLocation": "https://github.com/criterion-rs/criterion.rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6e7ee8f02542d44d",
+      "name": "criterion-plot",
+      "versionInfo": "0.8.2",
+      "downloadLocation": "https://github.com/criterion-rs/criterion.rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3f88a863c55d137c",
+      "name": "crossbeam-deque",
+      "versionInfo": "0.8.8",
+      "downloadLocation": "https://github.com/crossbeam-rs/crossbeam",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-d11b228493d2627a",
+      "name": "crossbeam-epoch",
+      "versionInfo": "0.9.21",
+      "downloadLocation": "https://github.com/crossbeam-rs/crossbeam",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-2cbddc8a22082f3e",
+      "name": "crossbeam-utils",
+      "versionInfo": "0.8.23",
+      "downloadLocation": "https://github.com/crossbeam-rs/crossbeam",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-228383197e0d12f4",
+      "name": "crunchy",
+      "versionInfo": "0.2.4",
+      "downloadLocation": "https://github.com/eira-fransham/crunchy",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1f66e24b12d19c88",
+      "name": "crypto-common",
+      "versionInfo": "0.1.7",
+      "downloadLocation": "https://github.com/RustCrypto/traits",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3e85056dd4eb57f7",
+      "name": "crypto-common",
+      "versionInfo": "0.2.2",
+      "downloadLocation": "https://github.com/RustCrypto/traits",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-70fcf7e1c55bb112",
+      "name": "cssparser",
+      "versionInfo": "0.31.2",
+      "downloadLocation": "https://github.com/servo/rust-cssparser",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MPL-2.0",
+      "licenseDeclared": "MPL-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b688fe57aa1fefdc",
+      "name": "cssparser-macros",
+      "versionInfo": "0.6.1",
+      "downloadLocation": "https://github.com/servo/rust-cssparser",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MPL-2.0",
+      "licenseDeclared": "MPL-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-953d58457591f4c9",
+      "name": "csv",
+      "versionInfo": "1.4.0",
+      "downloadLocation": "https://github.com/BurntSushi/rust-csv",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Unlicense/MIT",
+      "licenseDeclared": "Unlicense/MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5258e00519a8e270",
+      "name": "csv-core",
+      "versionInfo": "0.1.13",
+      "downloadLocation": "https://github.com/BurntSushi/rust-csv",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Unlicense/MIT",
+      "licenseDeclared": "Unlicense/MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-61c5f84c622e4bd5",
+      "name": "data-encoding",
+      "versionInfo": "2.11.1",
+      "downloadLocation": "https://github.com/ia0/data-encoding",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f48bca7caf879732",
+      "name": "debug_unsafe",
+      "versionInfo": "0.1.4",
+      "downloadLocation": "https://github.com/RoDmitry/debug_unsafe",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-da1734176de348d7",
+      "name": "derive_more",
+      "versionInfo": "0.99.20",
+      "downloadLocation": "https://github.com/JelteF/derive_more",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6187a5b95c62cfaf",
+      "name": "digest",
+      "versionInfo": "0.10.7",
+      "downloadLocation": "https://github.com/RustCrypto/traits",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-19608eaf272fbef2",
+      "name": "digest",
+      "versionInfo": "0.11.3",
+      "downloadLocation": "https://github.com/RustCrypto/traits",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f44df2470d530f2b",
+      "name": "dtoa",
+      "versionInfo": "1.0.11",
+      "downloadLocation": "https://github.com/dtolnay/dtoa",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-80d9d1d9f0e61aa4",
+      "name": "dtoa-short",
+      "versionInfo": "0.3.5",
+      "downloadLocation": "https://github.com/upsuper/dtoa-short",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MPL-2.0",
+      "licenseDeclared": "MPL-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1670c0ee7cddbbe5",
+      "name": "ecb",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/RustCrypto/block-modes",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-36c4608b82037028",
+      "name": "ego-tree",
+      "versionInfo": "0.6.3",
+      "downloadLocation": "https://github.com/rust-scraper/ego-tree",
+      "filesAnalyzed": false,
+      "licenseConcluded": "ISC",
+      "licenseDeclared": "ISC",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-57ae2370526dcaef",
+      "name": "either",
+      "versionInfo": "1.19.0",
+      "downloadLocation": "https://github.com/rayon-rs/either",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-39811ae475a48eab",
+      "name": "encoding_rs",
+      "versionInfo": "0.8.44",
+      "downloadLocation": "https://github.com/hsivonen/encoding_rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+      "licenseDeclared": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1cd2834eb4535ba9",
+      "name": "enumflags2",
+      "versionInfo": "0.7.12",
+      "downloadLocation": "https://github.com/meithecatte/enumflags2",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1f32d9d84b62f826",
+      "name": "enumflags2_derive",
+      "versionInfo": "0.7.12",
+      "downloadLocation": "https://github.com/meithecatte/enumflags2",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a66cbc061fcb927b",
+      "name": "equivalent",
+      "versionInfo": "1.0.3",
+      "downloadLocation": "https://github.com/indexmap-rs/equivalent",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e00880bc740eb774",
+      "name": "errno",
+      "versionInfo": "0.3.15",
+      "downloadLocation": "https://github.com/lambda-fairy/rust-errno",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-dc227a6091cdc49e",
+      "name": "fallible-iterator",
+      "versionInfo": "0.3.0",
+      "downloadLocation": "https://github.com/sfackler/rust-fallible-iterator",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7357bd0344643caa",
+      "name": "fallible-streaming-iterator",
+      "versionInfo": "0.1.9",
+      "downloadLocation": "https://github.com/sfackler/fallible-streaming-iterator",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3bfc7d994387230a",
+      "name": "fast-float2",
+      "versionInfo": "0.2.4",
+      "downloadLocation": "https://github.com/Alexhuszagh/fast-float-rust",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a3f96e7be5155b56",
+      "name": "fastrand",
+      "versionInfo": "2.5.0",
+      "downloadLocation": "https://github.com/smol-rs/fastrand",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6ac26c0977ba4ee8",
+      "name": "fdeflate",
+      "versionInfo": "0.3.7",
+      "downloadLocation": "https://github.com/image-rs/fdeflate",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-839d17c129b6c5dd",
+      "name": "filetime",
+      "versionInfo": "0.2.30",
+      "downloadLocation": "https://github.com/alexcrichton/filetime",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-60d61611cec700e5",
+      "name": "find-msvc-tools",
+      "versionInfo": "0.1.18",
+      "downloadLocation": "https://github.com/rust-lang/cc-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b1de07fbf3642213",
+      "name": "flate2",
+      "versionInfo": "1.1.11",
+      "downloadLocation": "https://github.com/rust-lang/flate2-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9e0b1dbb39eda6bd",
+      "name": "fnv",
+      "versionInfo": "1.0.7",
+      "downloadLocation": "https://github.com/servo/rust-fnv",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 / MIT",
+      "licenseDeclared": "Apache-2.0 / MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-d4b752001105c45a",
+      "name": "foldhash",
+      "versionInfo": "0.2.0",
+      "downloadLocation": "https://github.com/orlp/foldhash",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Zlib",
+      "licenseDeclared": "Zlib",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-83f078d5f4c35087",
+      "name": "form_urlencoded",
+      "versionInfo": "1.2.3",
+      "downloadLocation": "https://github.com/servo/rust-url",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-bd33976bb343d9d0",
+      "name": "futf",
+      "versionInfo": "0.1.5",
+      "downloadLocation": "https://github.com/servo/futf",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT / Apache-2.0",
+      "licenseDeclared": "MIT / Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8772c4c8fa519ad0",
+      "name": "futures-core",
+      "versionInfo": "0.3.34",
+      "downloadLocation": "https://github.com/rust-lang/futures-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5ce24bde6e800d37",
+      "name": "futures-task",
+      "versionInfo": "0.3.34",
+      "downloadLocation": "https://github.com/rust-lang/futures-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-96d6434e7d53b37b",
+      "name": "futures-util",
+      "versionInfo": "0.3.34",
+      "downloadLocation": "https://github.com/rust-lang/futures-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f9ee601aa3af912c",
+      "name": "fxhash",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/cbreeden/fxhash",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0/MIT",
+      "licenseDeclared": "Apache-2.0/MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-319a089ce6e0e7bc",
+      "name": "generic-array",
+      "versionInfo": "0.14.7",
+      "downloadLocation": "https://github.com/fizyk20/generic-array.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-4aaf14d83088554f",
+      "name": "getopts",
+      "versionInfo": "0.2.24",
+      "downloadLocation": "https://github.com/rust-lang/getopts",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a3ffef96890bc245",
+      "name": "getrandom",
+      "versionInfo": "0.2.17",
+      "downloadLocation": "https://github.com/rust-random/getrandom",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-cc0ce0cad8e0ce9a",
+      "name": "getrandom",
+      "versionInfo": "0.4.4",
+      "downloadLocation": "https://github.com/rust-random/getrandom",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6dae0fe6e4778ebb",
+      "name": "half",
+      "versionInfo": "2.7.1",
+      "downloadLocation": "https://github.com/VoidStarKat/half-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-20412a301574ca60",
+      "name": "hashbrown",
+      "versionInfo": "0.17.2",
+      "downloadLocation": "https://github.com/rust-lang/hashbrown",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1b8e37560ed84159",
+      "name": "hashlink",
+      "versionInfo": "0.12.3",
+      "downloadLocation": "https://github.com/djc/hashlink",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1a46bd5921bfe40a",
+      "name": "heck",
+      "versionInfo": "0.5.0",
+      "downloadLocation": "https://github.com/withoutboats/heck",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b848d3496f55b8be",
+      "name": "hex",
+      "versionInfo": "0.4.3",
+      "downloadLocation": "https://github.com/KokaKiwi/rust-hex",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-4de584ff1e6c54aa",
+      "name": "html5ever",
+      "versionInfo": "0.26.0",
+      "downloadLocation": "https://github.com/servo/html5ever",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9c820be3deccf837",
+      "name": "http",
+      "versionInfo": "1.6.0",
+      "downloadLocation": "https://github.com/hyperium/http",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5833318cb2f63899",
+      "name": "http-body",
+      "versionInfo": "1.1.0",
+      "downloadLocation": "https://github.com/hyperium/http-body",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e73202a687e82cd4",
+      "name": "http-body-util",
+      "versionInfo": "0.1.5",
+      "downloadLocation": "https://github.com/hyperium/http-body",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-55b51ab51c5ed929",
+      "name": "httparse",
+      "versionInfo": "1.10.1",
+      "downloadLocation": "https://github.com/seanmonstar/httparse",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-24be6b02c2b6605c",
+      "name": "httpdate",
+      "versionInfo": "1.0.3",
+      "downloadLocation": "https://github.com/pyfisch/httpdate",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-bee32f6b19081af3",
+      "name": "hybrid-array",
+      "versionInfo": "0.4.16",
+      "downloadLocation": "https://github.com/RustCrypto/hybrid-array",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-fa8aa4909348c2a7",
+      "name": "hyper",
+      "versionInfo": "1.13.1",
+      "downloadLocation": "https://github.com/hyperium/hyper",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-39cfb6645e5820ab",
+      "name": "hyper-util",
+      "versionInfo": "0.1.22",
+      "downloadLocation": "https://github.com/hyperium/hyper-util",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6bff01fa6a3e4b5f",
+      "name": "iana-time-zone",
+      "versionInfo": "0.1.65",
+      "downloadLocation": "https://github.com/strawlab/iana-time-zone",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8cc1180f26434411",
+      "name": "iana-time-zone-haiku",
+      "versionInfo": "0.1.2",
+      "downloadLocation": "https://github.com/strawlab/iana-time-zone",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-cfce5ea943b63865",
+      "name": "image",
+      "versionInfo": "0.25.10",
+      "downloadLocation": "https://github.com/image-rs/image",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8f35c33a20a5c87f",
+      "name": "indexmap",
+      "versionInfo": "2.14.2",
+      "downloadLocation": "https://github.com/indexmap-rs/indexmap",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6f4bd86dfe5af35b",
+      "name": "inout",
+      "versionInfo": "0.2.6",
+      "downloadLocation": "https://github.com/RustCrypto/utils",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-20a83b8d7bcec5d7",
+      "name": "is_terminal_polyfill",
+      "versionInfo": "1.70.2",
+      "downloadLocation": "https://github.com/polyfill-rs/is_terminal_polyfill",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6e1a091fb4bbc425",
+      "name": "itertools",
+      "versionInfo": "0.13.0",
+      "downloadLocation": "https://github.com/rust-itertools/itertools",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ed40c07cea90bc75",
+      "name": "itoa",
+      "versionInfo": "1.0.19",
+      "downloadLocation": "https://github.com/dtolnay/itoa",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-baf23e6bdbc628fa",
+      "name": "js-sys",
+      "versionInfo": "0.3.107",
+      "downloadLocation": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-606d62db6f2fb49f",
+      "name": "kamadak-exif",
+      "versionInfo": "0.5.5",
+      "downloadLocation": "https://github.com/kamadak/exif-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-97b75c8f3bf4d2ce",
+      "name": "landlock",
+      "versionInfo": "0.4.8",
+      "downloadLocation": "https://github.com/landlock-lsm/rust-landlock",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3b5777a5b075db94",
+      "name": "lazy_static",
+      "versionInfo": "1.5.1",
+      "downloadLocation": "https://github.com/rust-lang-nursery/lazy-static.rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-863767a45c228ccf",
+      "name": "libc",
+      "versionInfo": "0.2.191",
+      "downloadLocation": "https://github.com/rust-lang/libc",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-d5c71f4ec1b581b8",
+      "name": "libsqlite3-sys",
+      "versionInfo": "0.41.0",
+      "downloadLocation": "https://github.com/rusqlite/rusqlite",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-236465ada6f56de4",
+      "name": "linux-raw-sys",
+      "versionInfo": "0.12.1",
+      "downloadLocation": "https://github.com/sunfishcode/linux-raw-sys",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e78c9d1da859751e",
+      "name": "lock_api",
+      "versionInfo": "0.4.14",
+      "downloadLocation": "https://github.com/Amanieu/parking_lot",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a16bc10851ffa17d",
+      "name": "log",
+      "versionInfo": "0.4.35",
+      "downloadLocation": "https://github.com/rust-lang/log",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ecc191cf8ce504a8",
+      "name": "lopdf",
+      "versionInfo": "0.48.0",
+      "downloadLocation": "https://github.com/J-F-Liu/lopdf.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-874181e3fe2fa2b8",
+      "name": "mac",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/reem/rust-mac.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-eb882c6a63b0adb7",
+      "name": "mailparse",
+      "versionInfo": "0.19.0",
+      "downloadLocation": "https://github.com/staktrace/mailparse",
+      "filesAnalyzed": false,
+      "licenseConcluded": "0BSD",
+      "licenseDeclared": "0BSD",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ef00c11628bb1240",
+      "name": "markup5ever",
+      "versionInfo": "0.11.0",
+      "downloadLocation": "https://github.com/servo/html5ever",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-39ad00e361c71ec9",
+      "name": "matchers",
+      "versionInfo": "0.2.0",
+      "downloadLocation": "https://github.com/hawkw/matchers",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-4e871a3ccc4438d4",
+      "name": "matchit",
+      "versionInfo": "0.8.4",
+      "downloadLocation": "https://github.com/ibraheemdev/matchit",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT AND BSD-3-Clause",
+      "licenseDeclared": "MIT AND BSD-3-Clause",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f25591ddcc84142b",
+      "name": "md-5",
+      "versionInfo": "0.11.0",
+      "downloadLocation": "https://github.com/RustCrypto/hashes",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-db930d291575bc5b",
+      "name": "memchr",
+      "versionInfo": "2.8.4",
+      "downloadLocation": "https://github.com/BurntSushi/memchr",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Unlicense OR MIT",
+      "licenseDeclared": "Unlicense OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e3a8093d4f9d0c5d",
+      "name": "mime",
+      "versionInfo": "0.3.18",
+      "downloadLocation": "https://github.com/hyperium/mime",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8c9b7ff41bc04911",
+      "name": "miniz_oxide",
+      "versionInfo": "0.8.9",
+      "downloadLocation": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Zlib OR Apache-2.0",
+      "licenseDeclared": "MIT OR Zlib OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9c66cfcfbbc5d838",
+      "name": "miniz_oxide",
+      "versionInfo": "0.9.1",
+      "downloadLocation": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Zlib OR Apache-2.0",
+      "licenseDeclared": "MIT OR Zlib OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a9b9be421aa16796",
+      "name": "mio",
+      "versionInfo": "1.2.5",
+      "downloadLocation": "https://github.com/tokio-rs/mio",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-89bb7ad0112e5afb",
+      "name": "moxcms",
+      "versionInfo": "0.8.2",
+      "downloadLocation": "https://github.com/awxkee/moxcms.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause OR Apache-2.0",
+      "licenseDeclared": "BSD-3-Clause OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-baf369718491ac9b",
+      "name": "multiversion_no_op",
+      "versionInfo": "1.0.0",
+      "downloadLocation": "https://github.com/hsivonen/multiversion_no_op",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-33b90692ca2d19bd",
+      "name": "mutate_once",
+      "versionInfo": "0.1.2",
+      "downloadLocation": "https://github.com/kamadak/mutate_once-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-eb92034b482751e2",
+      "name": "new_debug_unreachable",
+      "versionInfo": "1.0.6",
+      "downloadLocation": "https://github.com/mbrubeck/rust-debug-unreachable",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-160cb53764af1ae0",
+      "name": "nix",
+      "versionInfo": "0.32.0",
+      "downloadLocation": "https://github.com/nix-rust/nix",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-84269f478f7293be",
+      "name": "nom",
+      "versionInfo": "8.0.0",
+      "downloadLocation": "https://github.com/rust-bakery/nom",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-951e5f7e516529e0",
+      "name": "nu-ansi-term",
+      "versionInfo": "0.50.3",
+      "downloadLocation": "https://github.com/nushell/nu-ansi-term",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6fedb46cccaa874a",
+      "name": "num-traits",
+      "versionInfo": "0.2.19",
+      "downloadLocation": "https://github.com/rust-num/num-traits",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-04f69305591b9229",
+      "name": "once_cell",
+      "versionInfo": "1.21.4",
+      "downloadLocation": "https://github.com/matklad/once_cell",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5a8a82dfed954f53",
+      "name": "once_cell_polyfill",
+      "versionInfo": "1.70.2",
+      "downloadLocation": "https://github.com/polyfill-rs/once_cell_polyfill",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-715e6f96887fc742",
+      "name": "oorandom",
+      "versionInfo": "11.1.5",
+      "downloadLocation": "https://hg.sr.ht/~icefox/oorandom",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-95e0bf8221101d44",
+      "name": "page_size",
+      "versionInfo": "0.6.0",
+      "downloadLocation": "https://github.com/Elzair/page_size_rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-d13434b834151204",
+      "name": "parking_lot",
+      "versionInfo": "0.12.5",
+      "downloadLocation": "https://github.com/Amanieu/parking_lot",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-39af08c8d7ea81e1",
+      "name": "parking_lot_core",
+      "versionInfo": "0.9.12",
+      "downloadLocation": "https://github.com/Amanieu/parking_lot",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-20e178ca91b8d8fe",
+      "name": "percent-encoding",
+      "versionInfo": "2.3.2",
+      "downloadLocation": "https://github.com/servo/rust-url/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7eb1cdac836dd956",
+      "name": "phf",
+      "versionInfo": "0.10.1",
+      "downloadLocation": "https://github.com/sfackler/rust-phf",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ec015d4f68238ddc",
+      "name": "phf",
+      "versionInfo": "0.11.3",
+      "downloadLocation": "https://github.com/rust-phf/rust-phf",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-12e762b16b15f351",
+      "name": "phf_codegen",
+      "versionInfo": "0.10.0",
+      "downloadLocation": "https://github.com/sfackler/rust-phf",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-da8c37432b809c9a",
+      "name": "phf_generator",
+      "versionInfo": "0.10.0",
+      "downloadLocation": "https://github.com/sfackler/rust-phf",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a1b699492a77b95a",
+      "name": "phf_generator",
+      "versionInfo": "0.11.3",
+      "downloadLocation": "https://github.com/rust-phf/rust-phf",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ebfc7eaf39b4a037",
+      "name": "phf_macros",
+      "versionInfo": "0.11.3",
+      "downloadLocation": "https://github.com/rust-phf/rust-phf",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7192c1339455843e",
+      "name": "phf_shared",
+      "versionInfo": "0.10.0",
+      "downloadLocation": "https://github.com/sfackler/rust-phf",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7cd60a15f73d463d",
+      "name": "phf_shared",
+      "versionInfo": "0.11.3",
+      "downloadLocation": "https://github.com/rust-phf/rust-phf",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-aece49df8786f769",
+      "name": "pin-project-lite",
+      "versionInfo": "0.2.19",
+      "downloadLocation": "https://github.com/taiki-e/pin-project-lite",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3fa5414fc5b7191c",
+      "name": "pkg-config",
+      "versionInfo": "0.3.34",
+      "downloadLocation": "https://github.com/rust-lang/pkg-config-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-4170382097986c06",
+      "name": "plotters",
+      "versionInfo": "0.3.7",
+      "downloadLocation": "https://github.com/plotters-rs/plotters",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6bfadf830173a9f7",
+      "name": "plotters-backend",
+      "versionInfo": "0.3.7",
+      "downloadLocation": "https://github.com/plotters-rs/plotters",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-607578b2bc44ec61",
+      "name": "plotters-svg",
+      "versionInfo": "0.3.7",
+      "downloadLocation": "https://github.com/plotters-rs/plotters.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-dbabe9339816ecae",
+      "name": "png",
+      "versionInfo": "0.18.1",
+      "downloadLocation": "https://github.com/image-rs/image-png",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-0210803132fc951d",
+      "name": "ppv-lite86",
+      "versionInfo": "0.2.21",
+      "downloadLocation": "https://github.com/cryptocorrosion/cryptocorrosion",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1059e9eed0670fd6",
+      "name": "precomputed-hash",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/emilio/precomputed-hash",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6972412d95e4853e",
+      "name": "proc-macro-crate",
+      "versionInfo": "3.5.0",
+      "downloadLocation": "https://github.com/bkchr/proc-macro-crate",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-2d006486029c17ac",
+      "name": "proc-macro2",
+      "versionInfo": "1.0.107",
+      "downloadLocation": "https://github.com/dtolnay/proc-macro2",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-2f92e9def1357899",
+      "name": "proptest",
+      "versionInfo": "1.12.0",
+      "downloadLocation": "https://github.com/proptest-rs/proptest",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-008fac5589ea09d5",
+      "name": "pxfm",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/awxkee/pxfm",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause OR Apache-2.0",
+      "licenseDeclared": "BSD-3-Clause OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f3be55eead475bf1",
+      "name": "quick-error",
+      "versionInfo": "1.2.3",
+      "downloadLocation": "http://github.com/tailhook/quick-error",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5fa1e47efdec5828",
+      "name": "quick-xml",
+      "versionInfo": "0.42.0",
+      "downloadLocation": "https://github.com/tafia/quick-xml",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-d50574c855cb0e65",
+      "name": "quote",
+      "versionInfo": "1.0.47",
+      "downloadLocation": "https://github.com/dtolnay/quote",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-01609997cf562d0c",
+      "name": "quoted_printable",
+      "versionInfo": "0.5.2",
+      "downloadLocation": "https://github.com/staktrace/quoted-printable",
+      "filesAnalyzed": false,
+      "licenseConcluded": "0BSD",
+      "licenseDeclared": "0BSD",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e37ef2de5e8c4c59",
+      "name": "r-efi",
+      "versionInfo": "7.2.0",
+      "downloadLocation": "https://github.com/r-efi/r-efi",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+      "licenseDeclared": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8a7c98afcdc6d621",
+      "name": "rand",
+      "versionInfo": "0.10.5",
+      "downloadLocation": "https://github.com/rust-random/rand",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b0c07ce0eeedb0de",
+      "name": "rand",
+      "versionInfo": "0.8.8",
+      "downloadLocation": "https://github.com/rust-random/rand",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3e2807dfb0451890",
+      "name": "rand_chacha",
+      "versionInfo": "0.3.1",
+      "downloadLocation": "https://github.com/rust-random/rand",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-c8a4b2c045fce220",
+      "name": "rand_core",
+      "versionInfo": "0.10.1",
+      "downloadLocation": "https://github.com/rust-random/rand_core",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-57b08e099fdfe5bc",
+      "name": "rand_core",
+      "versionInfo": "0.6.4",
+      "downloadLocation": "https://github.com/rust-random/rand",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ca5b2e804ad03cf7",
+      "name": "rand_xorshift",
+      "versionInfo": "0.5.0",
+      "downloadLocation": "https://github.com/rust-random/rngs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-c33616fdeae71739",
+      "name": "rangemap",
+      "versionInfo": "1.9.0",
+      "downloadLocation": "https://github.com/jeffparsons/rangemap",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e2d69f939c64a627",
+      "name": "rayon",
+      "versionInfo": "1.12.0",
+      "downloadLocation": "https://github.com/rayon-rs/rayon",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1f30f5e178be3a09",
+      "name": "rayon-core",
+      "versionInfo": "1.13.0",
+      "downloadLocation": "https://github.com/rayon-rs/rayon",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-369e7f2badbe4a10",
+      "name": "redox_syscall",
+      "versionInfo": "0.5.18",
+      "downloadLocation": "https://gitlab.redox-os.org/redox-os/syscall",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-07ecce7208094d34",
+      "name": "regex",
+      "versionInfo": "1.13.2",
+      "downloadLocation": "https://github.com/rust-lang/regex",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8a3b9afa55dee8ea",
+      "name": "regex-automata",
+      "versionInfo": "0.4.19",
+      "downloadLocation": "https://github.com/rust-lang/regex",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-68f23c8a5ff9dd56",
+      "name": "regex-syntax",
+      "versionInfo": "0.8.12",
+      "downloadLocation": "https://github.com/rust-lang/regex",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7dcb5763fb552895",
+      "name": "rsqlite-vfs",
+      "versionInfo": "0.2.0",
+      "downloadLocation": "https://github.com/Spxg/sqlite-wasm-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-633bc0ca43049954",
+      "name": "rusqlite",
+      "versionInfo": "0.44.0",
+      "downloadLocation": "https://github.com/rusqlite/rusqlite",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-14a74502c8eb0211",
+      "name": "rustix",
+      "versionInfo": "1.1.6",
+      "downloadLocation": "https://github.com/bytecodealliance/rustix",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3e0f96c7a9cdaaee",
+      "name": "rustversion",
+      "versionInfo": "1.0.23",
+      "downloadLocation": "https://github.com/dtolnay/rustversion",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-49e11f55d35d8a17",
+      "name": "rusty-fork",
+      "versionInfo": "0.3.1",
+      "downloadLocation": "https://github.com/altsysrq/rusty-fork",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a3035afe153f4aeb",
+      "name": "ryu",
+      "versionInfo": "1.0.23",
+      "downloadLocation": "https://github.com/dtolnay/ryu",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR BSL-1.0",
+      "licenseDeclared": "Apache-2.0 OR BSL-1.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5d0378dd0eb244f5",
+      "name": "same-file",
+      "versionInfo": "1.0.6",
+      "downloadLocation": "https://github.com/BurntSushi/same-file",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Unlicense/MIT",
+      "licenseDeclared": "Unlicense/MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-2781c420fa3e2551",
+      "name": "scopeguard",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "https://github.com/bluss/scopeguard",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e1e0dc1483d8638c",
+      "name": "scraper",
+      "versionInfo": "0.18.1",
+      "downloadLocation": "https://github.com/causal-agent/scraper",
+      "filesAnalyzed": false,
+      "licenseConcluded": "ISC",
+      "licenseDeclared": "ISC",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-eefa7d592ef6bdd1",
+      "name": "seccompiler",
+      "versionInfo": "0.5.0",
+      "downloadLocation": "https://github.com/rust-vmm/seccompiler",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR BSD-3-Clause",
+      "licenseDeclared": "Apache-2.0 OR BSD-3-Clause",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-99c4d0beb66a7bfc",
+      "name": "selectors",
+      "versionInfo": "0.25.0",
+      "downloadLocation": "https://github.com/servo/servo",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MPL-2.0",
+      "licenseDeclared": "MPL-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-900381e0d03bc958",
+      "name": "serde",
+      "versionInfo": "1.0.230",
+      "downloadLocation": "https://github.com/serde-rs/serde",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5907f2acb98de957",
+      "name": "serde_core",
+      "versionInfo": "1.0.230",
+      "downloadLocation": "https://github.com/serde-rs/serde",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-65a401b6f47b8e44",
+      "name": "serde_derive",
+      "versionInfo": "1.0.230",
+      "downloadLocation": "https://github.com/serde-rs/serde",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-d4692722f28a1151",
+      "name": "serde_json",
+      "versionInfo": "1.0.157",
+      "downloadLocation": "https://github.com/serde-rs/json",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6aa80132af1439db",
+      "name": "serde_path_to_error",
+      "versionInfo": "0.1.20",
+      "downloadLocation": "https://github.com/dtolnay/path-to-error",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-bc733a61e4a5ecee",
+      "name": "serde_spanned",
+      "versionInfo": "1.1.3",
+      "downloadLocation": "https://github.com/toml-rs/toml",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a84303dc07ae69b0",
+      "name": "serde_urlencoded",
+      "versionInfo": "0.7.1",
+      "downloadLocation": "https://github.com/nox/serde_urlencoded",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-60fe0848ca99e09c",
+      "name": "servo_arc",
+      "versionInfo": "0.3.0",
+      "downloadLocation": "https://github.com/servo/servo",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ade3de04182593fb",
+      "name": "sha2",
+      "versionInfo": "0.10.9",
+      "downloadLocation": "https://github.com/RustCrypto/hashes",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-c816fc59bdef4ea2",
+      "name": "sha2",
+      "versionInfo": "0.11.3",
+      "downloadLocation": "https://github.com/RustCrypto/hashes",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-15ea321f8b4fbd41",
+      "name": "sharded-slab",
+      "versionInfo": "0.1.7",
+      "downloadLocation": "https://github.com/hawkw/sharded-slab",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5dc06fcc96d56a61",
+      "name": "shlex",
+      "versionInfo": "2.0.1",
+      "downloadLocation": "https://github.com/comex/rust-shlex",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7a104078e4d965ce",
+      "name": "signal-hook-registry",
+      "versionInfo": "1.4.9",
+      "downloadLocation": "https://github.com/vorner/signal-hook",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-11c1a3ac4d431552",
+      "name": "simd-adler32",
+      "versionInfo": "0.3.10",
+      "downloadLocation": "https://github.com/mcountryman/simd-adler32",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-92b237c92e3eccf4",
+      "name": "simdutf8",
+      "versionInfo": "0.1.5",
+      "downloadLocation": "https://github.com/rusticstuff/simdutf8",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-fdcdd3300268552e",
+      "name": "siphasher",
+      "versionInfo": "0.3.11",
+      "downloadLocation": "https://github.com/jedisct1/rust-siphash",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-0cb68de2f98d1fc4",
+      "name": "siphasher",
+      "versionInfo": "1.0.5",
+      "downloadLocation": "https://github.com/jedisct1/rust-siphash",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-cca5a98df7ca6cfe",
+      "name": "slab",
+      "versionInfo": "0.4.12",
+      "downloadLocation": "https://github.com/tokio-rs/slab",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-20ea55eb63faf54e",
+      "name": "smallvec",
+      "versionInfo": "1.16.6",
+      "downloadLocation": "https://github.com/smallvec/smallvec",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-eeb5760a40879836",
+      "name": "socket2",
+      "versionInfo": "0.6.5",
+      "downloadLocation": "https://github.com/rust-lang/socket2",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9320846d39924c9c",
+      "name": "sqlite-wasm-rs",
+      "versionInfo": "0.7.0",
+      "downloadLocation": "https://github.com/Spxg/sqlite-wasm-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-7a65e18b899612ea",
+      "name": "stable_deref_trait",
+      "versionInfo": "1.2.1",
+      "downloadLocation": "https://github.com/storyyeller/stable_deref_trait",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-dfbc7e843e7141ab",
+      "name": "string_cache",
+      "versionInfo": "0.8.9",
+      "downloadLocation": "https://github.com/servo/string-cache",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f9bae05cffcfa486",
+      "name": "string_cache_codegen",
+      "versionInfo": "0.5.4",
+      "downloadLocation": "https://github.com/servo/string-cache",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e6013493922c4413",
+      "name": "stringprep",
+      "versionInfo": "0.1.5",
+      "downloadLocation": "https://github.com/sfackler/rust-stringprep",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-cf887173e82bab15",
+      "name": "strsim",
+      "versionInfo": "0.11.1",
+      "downloadLocation": "https://github.com/rapidfuzz/strsim-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ead67d49b15f768e",
+      "name": "subtle",
+      "versionInfo": "2.6.1",
+      "downloadLocation": "https://github.com/dalek-cryptography/subtle",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-443b01aa276e4290",
+      "name": "syn",
+      "versionInfo": "1.0.109",
+      "downloadLocation": "https://github.com/dtolnay/syn",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-5c8b80b625e716b9",
+      "name": "syn",
+      "versionInfo": "2.0.119",
+      "downloadLocation": "https://github.com/dtolnay/syn",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a76fbba3bbcdfb1d",
+      "name": "syn",
+      "versionInfo": "3.0.10",
+      "downloadLocation": "https://github.com/dtolnay/syn",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b99d8769e3d527d4",
+      "name": "sync_wrapper",
+      "versionInfo": "1.0.3",
+      "downloadLocation": "https://github.com/Actyx/sync_wrapper",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-887675614cbed0c4",
+      "name": "tar",
+      "versionInfo": "0.4.46",
+      "downloadLocation": "https://github.com/composefs/tar-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-aab3cae33af15e1f",
+      "name": "tempfile",
+      "versionInfo": "3.27.0",
+      "downloadLocation": "https://github.com/Stebalien/tempfile",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-310609bf784c5676",
+      "name": "tendril",
+      "versionInfo": "0.4.3",
+      "downloadLocation": "https://github.com/servo/tendril",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a5a46b30a404a325",
+      "name": "thiserror",
+      "versionInfo": "2.0.21",
+      "downloadLocation": "https://github.com/dtolnay/thiserror",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ce0aa02bc6628902",
+      "name": "thiserror-impl",
+      "versionInfo": "2.0.21",
+      "downloadLocation": "https://github.com/dtolnay/thiserror",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9342f9d77fd7277c",
+      "name": "thread_local",
+      "versionInfo": "1.1.10",
+      "downloadLocation": "https://github.com/Amanieu/thread_local-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-798f6647a8a7183f",
+      "name": "tinytemplate",
+      "versionInfo": "1.2.1",
+      "downloadLocation": "https://github.com/bheisler/TinyTemplate",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ab76e247721a1f4c",
+      "name": "tinyvec",
+      "versionInfo": "1.13.3",
+      "downloadLocation": "https://github.com/Lokathor/tinyvec",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Zlib OR Apache-2.0 OR MIT",
+      "licenseDeclared": "Zlib OR Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-2499cb395c5981cb",
+      "name": "tokio",
+      "versionInfo": "1.54.1",
+      "downloadLocation": "https://github.com/tokio-rs/tokio",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-616a1522001b0227",
+      "name": "tokio-macros",
+      "versionInfo": "2.7.2",
+      "downloadLocation": "https://github.com/tokio-rs/tokio",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3c95e99c2cfd5475",
+      "name": "toml",
+      "versionInfo": "0.9.12+spec-1.1.0",
+      "downloadLocation": "https://github.com/toml-rs/toml",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1dbaa6a02f0b59dd",
+      "name": "toml_datetime",
+      "versionInfo": "0.7.5+spec-1.1.0",
+      "downloadLocation": "https://github.com/toml-rs/toml",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-cd6354e7f54bd031",
+      "name": "toml_datetime",
+      "versionInfo": "1.1.3+spec-1.1.0",
+      "downloadLocation": "https://github.com/toml-rs/toml",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-c1c108ef6bd38101",
+      "name": "toml_edit",
+      "versionInfo": "0.25.21+spec-1.1.0",
+      "downloadLocation": "https://github.com/toml-rs/toml",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1ed168f0421e4b8d",
+      "name": "toml_parser",
+      "versionInfo": "1.1.7+spec-1.1.0",
+      "downloadLocation": "https://github.com/toml-rs/toml",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6bc5bdea2d958f0b",
+      "name": "toml_writer",
+      "versionInfo": "1.2.0+spec-1.1.0",
+      "downloadLocation": "https://github.com/toml-rs/toml",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8846790eedc42410",
+      "name": "tower",
+      "versionInfo": "0.5.3",
+      "downloadLocation": "https://github.com/tower-rs/tower",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6aa379270ddd8787",
+      "name": "tower-http",
+      "versionInfo": "0.7.1",
+      "downloadLocation": "https://github.com/tower-rs/tower-http",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-33f9ef1ce58fb01e",
+      "name": "tower-layer",
+      "versionInfo": "0.3.3",
+      "downloadLocation": "https://github.com/tower-rs/tower",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b422666234d4d2ef",
+      "name": "tower-service",
+      "versionInfo": "0.3.3",
+      "downloadLocation": "https://github.com/tower-rs/tower",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-83f638588f576179",
+      "name": "tracing",
+      "versionInfo": "0.1.44",
+      "downloadLocation": "https://github.com/tokio-rs/tracing",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9a347bb0dbf8584e",
+      "name": "tracing-attributes",
+      "versionInfo": "0.1.31",
+      "downloadLocation": "https://github.com/tokio-rs/tracing",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-4d7eac63a7590503",
+      "name": "tracing-core",
+      "versionInfo": "0.1.36",
+      "downloadLocation": "https://github.com/tokio-rs/tracing",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e94c5150b33c609e",
+      "name": "tracing-log",
+      "versionInfo": "0.2.0",
+      "downloadLocation": "https://github.com/tokio-rs/tracing",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-0d4b078b025ef18e",
+      "name": "tracing-serde",
+      "versionInfo": "0.2.0",
+      "downloadLocation": "https://github.com/tokio-rs/tracing",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-2242f25bb3d8be13",
+      "name": "tracing-subscriber",
+      "versionInfo": "0.3.23",
+      "downloadLocation": "https://github.com/tokio-rs/tracing",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-cc5bea822a4e2beb",
+      "name": "typed-path",
+      "versionInfo": "0.13.0",
+      "downloadLocation": "https://github.com/chipsenkbeil/typed-path",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-fbadd46655f9097c",
+      "name": "typenum",
+      "versionInfo": "1.20.1",
+      "downloadLocation": "https://github.com/paholg/typenum",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f16a0d2673144681",
+      "name": "unarray",
+      "versionInfo": "0.1.4",
+      "downloadLocation": "https://github.com/cameron1024/unarray",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-2839712f31cbbf67",
+      "name": "unicode-bidi",
+      "versionInfo": "0.3.18",
+      "downloadLocation": "https://github.com/servo/unicode-bidi",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a1db7861e3aa009b",
+      "name": "unicode-ident",
+      "versionInfo": "1.0.27",
+      "downloadLocation": "https://github.com/dtolnay/unicode-ident",
+      "filesAnalyzed": false,
+      "licenseConcluded": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "licenseDeclared": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e0dc3bae35b7823d",
+      "name": "unicode-normalization",
+      "versionInfo": "0.1.26",
+      "downloadLocation": "https://github.com/unicode-rs/unicode-normalization",
+      "filesAnalyzed": false,
+      "licenseConcluded": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "licenseDeclared": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-b59c84dc65d2a797",
+      "name": "unicode-properties",
+      "versionInfo": "0.1.5",
+      "downloadLocation": "https://github.com/unicode-rs/unicode-properties",
+      "filesAnalyzed": false,
+      "licenseConcluded": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "licenseDeclared": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-418fa349874c0d3b",
+      "name": "unicode-width",
+      "versionInfo": "0.2.3",
+      "downloadLocation": "https://github.com/unicode-rs/unicode-width",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-c1462950fa96f3d9",
+      "name": "utf-8",
+      "versionInfo": "0.7.6",
+      "downloadLocation": "https://github.com/SimonSapin/rust-utf8",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-eae3722283c3860f",
+      "name": "utf8parse",
+      "versionInfo": "0.2.2",
+      "downloadLocation": "https://github.com/alacritty/vte",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-4a984d612855b60a",
+      "name": "utoipa",
+      "versionInfo": "6.0.0",
+      "downloadLocation": "https://github.com/juhaku/utoipa",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3920a2f48c3d28b4",
+      "name": "utoipa-gen",
+      "versionInfo": "6.0.1",
+      "downloadLocation": "https://github.com/juhaku/utoipa",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-fe8b39a169cf11f7",
+      "name": "uuid",
+      "versionInfo": "1.29.3",
+      "downloadLocation": "https://github.com/uuid-rs/uuid",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-eb9f1cf8c35a4307",
+      "name": "valuable",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/tokio-rs/valuable",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-d2b2978dd358cdab",
+      "name": "vcpkg",
+      "versionInfo": "0.2.15",
+      "downloadLocation": "https://github.com/mcgoo/vcpkg-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f9ca581300806a8a",
+      "name": "version_check",
+      "versionInfo": "0.9.5",
+      "downloadLocation": "https://github.com/SergioBenitez/version_check",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a85a0b2b07a3e321",
+      "name": "wait-timeout",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/alexcrichton/wait-timeout",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-a7ecf90612627944",
+      "name": "walkdir",
+      "versionInfo": "2.5.1",
+      "downloadLocation": "https://github.com/BurntSushi/walkdir",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Unlicense/MIT",
+      "licenseDeclared": "Unlicense/MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6d9383bcdbe32a04",
+      "name": "wasi",
+      "versionInfo": "0.11.1+wasi-snapshot-preview1",
+      "downloadLocation": "https://github.com/bytecodealliance/wasi",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-994ee7e7d6aa023a",
+      "name": "wasm-bindgen",
+      "versionInfo": "0.2.130",
+      "downloadLocation": "https://github.com/wasm-bindgen/wasm-bindgen",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-296543bb3bf8eb22",
+      "name": "wasm-bindgen-macro",
+      "versionInfo": "0.2.130",
+      "downloadLocation": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3cfadbad869cd761",
+      "name": "wasm-bindgen-macro-support",
+      "versionInfo": "0.2.130",
+      "downloadLocation": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f01eb8721e80521b",
+      "name": "wasm-bindgen-shared",
+      "versionInfo": "0.2.130",
+      "downloadLocation": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-1263a92f627232cb",
+      "name": "web-sys",
+      "versionInfo": "0.3.107",
+      "downloadLocation": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/web-sys",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9478a8136f3102e2",
+      "name": "web-time",
+      "versionInfo": "1.1.0",
+      "downloadLocation": "https://github.com/daxpedda/web-time",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-219c70eb37a3f0c3",
+      "name": "weezl",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/image-rs/weezl",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-54d255561ab31a1f",
+      "name": "winapi",
+      "versionInfo": "0.3.9",
+      "downloadLocation": "https://github.com/retep998/winapi-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-f1538705e96673bb",
+      "name": "winapi-i686-pc-windows-gnu",
+      "versionInfo": "0.4.0",
+      "downloadLocation": "https://github.com/retep998/winapi-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-70aaab72ca3091e1",
+      "name": "winapi-util",
+      "versionInfo": "0.1.11",
+      "downloadLocation": "https://github.com/BurntSushi/winapi-util",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Unlicense OR MIT",
+      "licenseDeclared": "Unlicense OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-550a3b23cdc98499",
+      "name": "winapi-x86_64-pc-windows-gnu",
+      "versionInfo": "0.4.0",
+      "downloadLocation": "https://github.com/retep998/winapi-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT/Apache-2.0",
+      "licenseDeclared": "MIT/Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-66fdd71423b2b0eb",
+      "name": "windows-core",
+      "versionInfo": "0.62.2",
+      "downloadLocation": "https://github.com/microsoft/windows-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-ec57f4eda21f864f",
+      "name": "windows-implement",
+      "versionInfo": "0.60.2",
+      "downloadLocation": "https://github.com/microsoft/windows-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-4e351a74ee983051",
+      "name": "windows-interface",
+      "versionInfo": "0.59.3",
+      "downloadLocation": "https://github.com/microsoft/windows-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-bf6648b34eea7790",
+      "name": "windows-link",
+      "versionInfo": "0.101.0",
+      "downloadLocation": "https://github.com/microsoft/windows-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-8c02325d9c479e71",
+      "name": "windows-link",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/microsoft/windows-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-0795a685f0415c41",
+      "name": "windows-result",
+      "versionInfo": "0.4.1",
+      "downloadLocation": "https://github.com/microsoft/windows-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6b8ffdc25a5c587c",
+      "name": "windows-strings",
+      "versionInfo": "0.5.1",
+      "downloadLocation": "https://github.com/microsoft/windows-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-9f5d7ff8d456a0e1",
+      "name": "windows-sys",
+      "versionInfo": "0.101.0",
+      "downloadLocation": "https://github.com/microsoft/windows-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-27c68f22007adecb",
+      "name": "windows-sys",
+      "versionInfo": "0.61.2",
+      "downloadLocation": "https://github.com/microsoft/windows-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-070622d151884b82",
+      "name": "winnow",
+      "versionInfo": "0.7.15",
+      "downloadLocation": "https://github.com/winnow-rs/winnow",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-eeadbda1982c2872",
+      "name": "winnow",
+      "versionInfo": "1.0.5",
+      "downloadLocation": "https://github.com/winnow-rs/winnow",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-06a63280404c4eed",
+      "name": "xattr",
+      "versionInfo": "1.7.0",
+      "downloadLocation": "https://github.com/Stebalien/xattr",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-83ab922c400a086e",
+      "name": "zerocopy",
+      "versionInfo": "0.8.66",
+      "downloadLocation": "https://github.com/google/zerocopy",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "licenseDeclared": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-00839bc1a08829b5",
+      "name": "zerocopy-derive",
+      "versionInfo": "0.8.66",
+      "downloadLocation": "https://github.com/google/zerocopy",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "licenseDeclared": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-e6e63645e287048e",
+      "name": "zeroize",
+      "versionInfo": "1.9.2",
+      "downloadLocation": "https://github.com/RustCrypto/utils",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-0c5429eb26b022e4",
+      "name": "zeroize_derive",
+      "versionInfo": "1.5.0",
+      "downloadLocation": "https://github.com/RustCrypto/utils",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-6044ea34ed8d6345",
+      "name": "zip",
+      "versionInfo": "9.9.0",
+      "downloadLocation": "https://github.com/zip-rs/zip2",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-4ef43d230193df10",
+      "name": "zlib-rs",
+      "versionInfo": "0.6.9",
+      "downloadLocation": "https://github.com/trifectatechfoundation/zlib-rs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Zlib",
+      "licenseDeclared": "Zlib",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-d4928e44402a0691",
+      "name": "zmij",
+      "versionInfo": "1.0.23",
+      "downloadLocation": "https://github.com/dtolnay/zmij",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-bf0004256b1aac33",
+      "name": "zopfli",
+      "versionInfo": "0.8.4",
+      "downloadLocation": "https://github.com/zopfli-rs/zopfli",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-3a1e2f3f8f40a004",
+      "name": "zune-core",
+      "versionInfo": "0.5.4",
+      "downloadLocation": "https://github.com/etemesi254/zune-image",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0 OR Zlib",
+      "licenseDeclared": "MIT OR Apache-2.0 OR Zlib",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-0a1f265a09d8e757",
+      "name": "zune-jpeg",
+      "versionInfo": "0.5.15",
+      "downloadLocation": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR Apache-2.0 OR Zlib",
+      "licenseDeclared": "MIT OR Apache-2.0 OR Zlib",
+      "supplier": "NOASSERTION"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Root-BoundParse"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-2db5f896146fb43d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3ef944c2cc31aa63"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-bb75fd67017045ba"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7e34deabbaee8aa4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8b6a004cb595d8b6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9ce846c02fd637a0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7165307ec19e4bef"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-509537c11651f01a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7761a29499e67d1c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-779e94d740cc498d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-02b7c915ffaec9b5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e7bda3c17d9d8158"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e72deeb977a13e14"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-87cd292beb2bc65e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-219911e38e4a705a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-bd13ed313ab9937b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-234780632397fcfb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a8f325257dbe2e15"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-623aa2c810c17a85"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-539b5ebdf23bb484"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-91cc039d012d51d1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6e5b027a04edeaab"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-aa6d649a883fe893"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ca5b7f08e95f82e8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-085e1cef5397ff6f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a2f03828ea583f25"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-d0656b2dab7bc45a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a1ee2a20b5ed1c54"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-0b8c52aee10bbc0e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1db3b73a8528deb6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-5adb59634c656583"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-b8c8cc05cdeb3587"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-76e5ffa36774428b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-b3aa2316db0b11fc"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-804dbcbc274e3c1f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-fc7d8b76f20af177"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-ec83461e04650b78"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-01904692834c7b13"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-122bbbe7f03441dc"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-440eb4cc07e57588"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-054919e5e0da6a23"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-0222252b4ae5d958"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-1eaccf45f37d9ec0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-0ba12f725e0b8194"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-76ddb17a2d1de690"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-20a9d885a5023338"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-b68a9e91d5f0b190"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a08c8619002420bf"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6cfd5a639ccb7db5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-15a8562b2475adf8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-db5d4920f7255c27"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1a3de7c7cc801762"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-42c3049ce087fd39"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6ec3ea0ca2100146"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8f2d6eb1c615dec5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-2ed4e306afd76567"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-450d0eae340702b9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-55dc5914fc6b8b57"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-63e52654a6390758"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a99f2711de887be5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8ddbfe1f92a3758f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6c5fe136de13300d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-c03afa08fa9187f3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-db79a6e6352d5d06"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b3d70f036a21bd1b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-79aff9c9219f047b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6a7eff87d2129e85"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7bb0d41b80dd73e8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5653400ab2e7cfc5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3a8fe800dfd6c2c2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ac3ef5b8a190c147"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b36152949a5923f9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8d4f6ae1ff515fc2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b723156adf1ed228"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-619bba38959d6967"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9c1378c081489106"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3fd55b00533af210"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a0897e0c0eac4199"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-741e66b7bb74b265"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-06e1c021ffa7e66b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ff04b0c861f801fa"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-796411e5731cb4bb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-dcc891cf4fe92e31"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6e7ee8f02542d44d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3f88a863c55d137c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-d11b228493d2627a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-2cbddc8a22082f3e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-228383197e0d12f4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1f66e24b12d19c88"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3e85056dd4eb57f7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-70fcf7e1c55bb112"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b688fe57aa1fefdc"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-953d58457591f4c9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5258e00519a8e270"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-61c5f84c622e4bd5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f48bca7caf879732"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-da1734176de348d7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6187a5b95c62cfaf"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-19608eaf272fbef2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f44df2470d530f2b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-80d9d1d9f0e61aa4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1670c0ee7cddbbe5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-36c4608b82037028"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-57ae2370526dcaef"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-39811ae475a48eab"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1cd2834eb4535ba9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1f32d9d84b62f826"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a66cbc061fcb927b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e00880bc740eb774"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-dc227a6091cdc49e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7357bd0344643caa"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3bfc7d994387230a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a3f96e7be5155b56"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6ac26c0977ba4ee8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-839d17c129b6c5dd"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-60d61611cec700e5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b1de07fbf3642213"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9e0b1dbb39eda6bd"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-d4b752001105c45a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-83f078d5f4c35087"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-bd33976bb343d9d0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8772c4c8fa519ad0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5ce24bde6e800d37"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-96d6434e7d53b37b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f9ee601aa3af912c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-319a089ce6e0e7bc"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-4aaf14d83088554f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a3ffef96890bc245"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-cc0ce0cad8e0ce9a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6dae0fe6e4778ebb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-20412a301574ca60"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1b8e37560ed84159"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1a46bd5921bfe40a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b848d3496f55b8be"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-4de584ff1e6c54aa"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9c820be3deccf837"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5833318cb2f63899"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e73202a687e82cd4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-55b51ab51c5ed929"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-24be6b02c2b6605c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-bee32f6b19081af3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-fa8aa4909348c2a7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-39cfb6645e5820ab"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6bff01fa6a3e4b5f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8cc1180f26434411"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-cfce5ea943b63865"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8f35c33a20a5c87f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6f4bd86dfe5af35b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-20a83b8d7bcec5d7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6e1a091fb4bbc425"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ed40c07cea90bc75"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-baf23e6bdbc628fa"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-606d62db6f2fb49f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-97b75c8f3bf4d2ce"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3b5777a5b075db94"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-863767a45c228ccf"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-d5c71f4ec1b581b8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-236465ada6f56de4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e78c9d1da859751e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a16bc10851ffa17d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ecc191cf8ce504a8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-874181e3fe2fa2b8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-eb882c6a63b0adb7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ef00c11628bb1240"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-39ad00e361c71ec9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-4e871a3ccc4438d4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f25591ddcc84142b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-db930d291575bc5b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e3a8093d4f9d0c5d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8c9b7ff41bc04911"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9c66cfcfbbc5d838"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a9b9be421aa16796"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-89bb7ad0112e5afb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-baf369718491ac9b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-33b90692ca2d19bd"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-eb92034b482751e2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-160cb53764af1ae0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-84269f478f7293be"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-951e5f7e516529e0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6fedb46cccaa874a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-04f69305591b9229"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5a8a82dfed954f53"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-715e6f96887fc742"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-95e0bf8221101d44"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-d13434b834151204"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-39af08c8d7ea81e1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-20e178ca91b8d8fe"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7eb1cdac836dd956"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ec015d4f68238ddc"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-12e762b16b15f351"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-da8c37432b809c9a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a1b699492a77b95a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ebfc7eaf39b4a037"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7192c1339455843e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7cd60a15f73d463d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-aece49df8786f769"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3fa5414fc5b7191c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-4170382097986c06"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6bfadf830173a9f7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-607578b2bc44ec61"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-dbabe9339816ecae"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-0210803132fc951d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1059e9eed0670fd6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6972412d95e4853e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-2d006486029c17ac"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-2f92e9def1357899"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-008fac5589ea09d5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f3be55eead475bf1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5fa1e47efdec5828"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-d50574c855cb0e65"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-01609997cf562d0c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e37ef2de5e8c4c59"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8a7c98afcdc6d621"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b0c07ce0eeedb0de"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3e2807dfb0451890"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-c8a4b2c045fce220"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-57b08e099fdfe5bc"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ca5b2e804ad03cf7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-c33616fdeae71739"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e2d69f939c64a627"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1f30f5e178be3a09"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-369e7f2badbe4a10"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-07ecce7208094d34"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8a3b9afa55dee8ea"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-68f23c8a5ff9dd56"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7dcb5763fb552895"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-633bc0ca43049954"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-14a74502c8eb0211"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3e0f96c7a9cdaaee"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-49e11f55d35d8a17"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a3035afe153f4aeb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5d0378dd0eb244f5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-2781c420fa3e2551"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e1e0dc1483d8638c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-eefa7d592ef6bdd1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-99c4d0beb66a7bfc"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-900381e0d03bc958"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5907f2acb98de957"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-65a401b6f47b8e44"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-d4692722f28a1151"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6aa80132af1439db"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-bc733a61e4a5ecee"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a84303dc07ae69b0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-60fe0848ca99e09c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ade3de04182593fb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-c816fc59bdef4ea2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-15ea321f8b4fbd41"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5dc06fcc96d56a61"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7a104078e4d965ce"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-11c1a3ac4d431552"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-92b237c92e3eccf4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-fdcdd3300268552e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-0cb68de2f98d1fc4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-cca5a98df7ca6cfe"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-20ea55eb63faf54e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-eeb5760a40879836"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9320846d39924c9c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-7a65e18b899612ea"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-dfbc7e843e7141ab"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f9bae05cffcfa486"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e6013493922c4413"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-cf887173e82bab15"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ead67d49b15f768e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-443b01aa276e4290"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-5c8b80b625e716b9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a76fbba3bbcdfb1d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b99d8769e3d527d4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-887675614cbed0c4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-aab3cae33af15e1f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-310609bf784c5676"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a5a46b30a404a325"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ce0aa02bc6628902"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9342f9d77fd7277c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-798f6647a8a7183f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ab76e247721a1f4c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-2499cb395c5981cb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-616a1522001b0227"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3c95e99c2cfd5475"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1dbaa6a02f0b59dd"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-cd6354e7f54bd031"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-c1c108ef6bd38101"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1ed168f0421e4b8d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6bc5bdea2d958f0b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8846790eedc42410"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6aa379270ddd8787"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-33f9ef1ce58fb01e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b422666234d4d2ef"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-83f638588f576179"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9a347bb0dbf8584e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-4d7eac63a7590503"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e94c5150b33c609e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-0d4b078b025ef18e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-2242f25bb3d8be13"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-cc5bea822a4e2beb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-fbadd46655f9097c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f16a0d2673144681"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-2839712f31cbbf67"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a1db7861e3aa009b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e0dc3bae35b7823d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-b59c84dc65d2a797"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-418fa349874c0d3b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-c1462950fa96f3d9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-eae3722283c3860f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-4a984d612855b60a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3920a2f48c3d28b4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-fe8b39a169cf11f7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-eb9f1cf8c35a4307"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-d2b2978dd358cdab"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f9ca581300806a8a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a85a0b2b07a3e321"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-a7ecf90612627944"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6d9383bcdbe32a04"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-994ee7e7d6aa023a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-296543bb3bf8eb22"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3cfadbad869cd761"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f01eb8721e80521b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-1263a92f627232cb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9478a8136f3102e2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-219c70eb37a3f0c3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-54d255561ab31a1f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-f1538705e96673bb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-70aaab72ca3091e1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-550a3b23cdc98499"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-66fdd71423b2b0eb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ec57f4eda21f864f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-4e351a74ee983051"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-bf6648b34eea7790"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-8c02325d9c479e71"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-0795a685f0415c41"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6b8ffdc25a5c587c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-9f5d7ff8d456a0e1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-27c68f22007adecb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-070622d151884b82"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-eeadbda1982c2872"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-06a63280404c4eed"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-83ab922c400a086e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-00839bc1a08829b5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-e6e63645e287048e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-0c5429eb26b022e4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-6044ea34ed8d6345"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-4ef43d230193df10"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-d4928e44402a0691"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-bf0004256b1aac33"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-3a1e2f3f8f40a004"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-BoundParse",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-0a1f265a09d8e757"
+    }
+  ]
+}

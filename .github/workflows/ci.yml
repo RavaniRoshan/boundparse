@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-workspace:
+    name: Rust Check, Clippy & Test Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.99.0
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Build workspace binaries (incl. boundparse-worker)
+        run: cargo build --workspace
+      - name: Clippy (-D warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test workspace
+        run: cargo test --workspace
+      - name: Fuzz harness check
+        run: cargo check --manifest-path fuzz/Cargo.toml
+      - name: Docs check
+        run: cargo doc --workspace --no-deps
+
+  msrv:
+    name: MSRV 1.92 Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.92.0
+      - run: cargo check --workspace --locked
+
+  sdks-and-web:
+    name: Web Console, Docs Site & Python/Node SDKs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.99.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build release binaries for SDK tests
+        run: cargo build --release --bin boundparse --bin boundparse-worker
+      - name: Test Python SDK
+        run: |
+          python -m pip install pytest ./bindings/python
+          BOUNDPARSE_BIN="$PWD/target/release/boundparse" pytest -v bindings/python/tests/test_contract.py
+      - name: Test Node SDK
+        run: |
+          cd bindings/node
+          npm run build
+          BOUNDPARSE_BIN="$PWD/../../target/release/boundparse" npm test
+      - name: Build & E2E Console & Site (Playwright)
+        run: |
+          cd web/console && npm ci && npm run typecheck && npm run build && cd ../..
+          cd web/site && ln -sfn ../console/node_modules node_modules && npm run typecheck && npm run build && cd ../..
+          python -m pip install playwright
+          python -m playwright install chromium
+          python3 tests/e2e/test_console.py
+          python3 tests/e2e/test_site.py
+
+  security-audit:
+    name: Dependency Advisory & License Inventory
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.99.0
+      - uses: rustsec/audit-check@v2
+        continue-on-error: false
+      - name: Verify SBOM generation & license inventory
+        run: python3 scripts/generate_sbom_and_notices.py --check

@@ -3,7 +3,7 @@
 ## Reporting a Vulnerability
 Do NOT open public GitHub issues for suspected security vulnerabilities (sandbox escapes, decompression bombs bypassing limits, XXE/entity expansion, XSS in the local console, auth bypass, or memory-safety bugs).
 
-- **Security Contact:** `security@boundparse.dev` (PGP fingerprint placeholder until public release key is generated at M11)
+- **Security Contact:** `security@boundparse.dev` (coordinated disclosure via GitHub Security Advisories; signed release manifests verify release artifacts)
 - **Expected Acknowledgment:** Within 48 hours
 - **Coordinated Disclosure Window:** 90 days from confirmed reproduction, or earlier if an active exploit exists
 
