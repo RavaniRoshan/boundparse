@@ -120,3 +120,34 @@ fn detect_and_extract_m2_text_formats_and_atomic_no_overwrite() {
     let fmts_json: serde_json::Value = serde_json::from_slice(&fmts.stdout).unwrap();
     assert!(!fmts_json["formats"].as_array().unwrap().is_empty());
 }
+
+#[test]
+fn cli_extract_defaults_to_isolated_worker_for_docx_fixture() {
+    let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let worker = manifest.join("../../target/debug/boundparse-worker");
+    if !worker.exists() {
+        let status = Command::new("cargo")
+            .args(["build", "-p", "boundparse-worker"])
+            .status()
+            .expect("build worker");
+        assert!(status.success());
+    }
+    let docx = manifest.join("../../fixtures/legal/09_master_service_agreement.docx");
+    let out = Command::new(bin())
+        .args(["extract", docx.to_str().unwrap(), "--format", "json"])
+        .output()
+        .expect("run isolated extract");
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "stderr: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let parsed: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(parsed["completeness"]["status"], "complete");
+    assert_eq!(parsed["operational"]["isolation_level"], "standard");
+    assert_eq!(
+        parsed["document"]["media_type"],
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    );
+}

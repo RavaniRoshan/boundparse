@@ -25,10 +25,10 @@
 - [x] Add fuzz smoke harness (`fuzz/`) and corpus metric checks
 
 ## M3 — Isolation and DOCX
-- [ ] Implement `crates/worker-protocol` (length-prefixed versioned IPC frames, 1 MiB frame limit, 20 MiB stream cap, malformed/oversize/out-of-order rejection before alloc)
-- [ ] Implement `crates/worker` + `crates/supervisor` (process pool/per-job isolation, OS sandbox profiles, deadline watchdog, tree kill, scratch cleanup, `doctor --require-hardened`)
-- [ ] Implement OOXML package/relationship reader (`[Content_Types].xml`, traversal & external target rejection) + DOCX adapter (`crates/parser-office`)
-- [ ] Run canary file outside sandbox, network denial, timeout kill, and crash recovery tests
+- [x] Implement `crates/worker-protocol` (length-prefixed versioned IPC frames, 1 MiB frame limit, 20 MiB stream cap, malformed/oversize/out-of-order rejection before alloc)
+- [x] Implement `crates/worker` + `crates/supervisor` (process pool/per-job isolation, OS sandbox profiles, deadline watchdog, tree kill, scratch cleanup, `doctor --require-hardened`)
+- [x] Implement OOXML package/relationship reader (`[Content_Types].xml`, traversal & external target rejection) + DOCX adapter (`crates/parser-office`)
+- [x] Run canary file outside sandbox, network denial, timeout kill, and crash recovery tests
 
 ## M4 — Office & PDF
 - [ ] Implement XLSX adapter (sheets, shared strings, formulas as literal, cached values, merged cells, 1900/1904 dates, sparse cell coordinate cap)

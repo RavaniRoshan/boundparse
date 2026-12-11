@@ -289,6 +289,7 @@ fn map_sdk_err(err: ExtractionError) -> CliExit {
         ExtractionError::SecurityPolicy(_) | ExtractionError::Parse(_) => CliExit::ParseFailure,
         ExtractionError::Policy(_) => CliExit::UsageOrConfig,
         ExtractionError::IsolationUnavailable => CliExit::IsolationUnavailable,
+        ExtractionError::QueueFull => CliExit::LimitOrTimeout,
         ExtractionError::Worker(_) | ExtractionError::Model(_) => CliExit::Internal,
     }
 }
@@ -466,12 +467,6 @@ fn run() -> Result<(), CliExit> {
             raw,
             trusted_in_process,
         } => {
-            if !trusted_in_process {
-                write_stderr_line(
-                    "isolated worker execution is wired in M3; pass --trusted-in-process for local trusted M2 testing",
-                );
-                return Err(CliExit::IsolationUnavailable);
-            }
             let inp = build_input_ref(&input, filename, cfg.limits.max_input_bytes)?;
             let opts = ExtractOptions {
                 mode: policy.map(Into::into).unwrap_or(cfg.mode),
@@ -480,9 +475,13 @@ fn run() -> Result<(), CliExit> {
                 include_operational: true,
                 ..Default::default()
             };
-            let ext = engine
-                .extract_local_trusted(inp, &opts)
-                .map_err(map_sdk_err)?;
+            let ext = if trusted_in_process {
+                engine
+                    .extract_local_trusted(inp, &opts)
+                    .map_err(map_sdk_err)?
+            } else {
+                engine.extract(inp, &opts).map_err(map_sdk_err)?
+            };
             let rendered: Vec<u8> = match format {
                 OutputFormat::Json => {
                     let mut b = serde_json::to_vec_pretty(&ext).map_err(|_| CliExit::Internal)?;
@@ -512,21 +511,19 @@ fn run() -> Result<(), CliExit> {
             force,
             trusted_in_process,
         } => {
-            if !trusted_in_process {
-                write_stderr_line(
-                    "isolated worker execution is wired in M3; pass --trusted-in-process for local trusted M2 testing",
-                );
-                return Err(CliExit::IsolationUnavailable);
-            }
             let inp = build_input_ref(&input, None, cfg.limits.max_input_bytes)?;
             let opts = ExtractOptions {
                 include_operational: true,
                 recursive: true,
                 ..Default::default()
             };
-            let ext = engine
-                .extract_local_trusted(inp, &opts)
-                .map_err(map_sdk_err)?;
+            let ext = if trusted_in_process {
+                engine
+                    .extract_local_trusted(inp, &opts)
+                    .map_err(map_sdk_err)?
+            } else {
+                engine.extract(inp, &opts).map_err(map_sdk_err)?
+            };
             let mut b = serde_json::to_vec_pretty(&ext).map_err(|_| CliExit::Internal)?;
             b.push(b'\n');
             if let Some(out_path) = output {

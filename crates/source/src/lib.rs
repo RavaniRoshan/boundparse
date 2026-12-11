@@ -289,4 +289,34 @@ impl Spooler {
             media_type_hint,
         })
     }
+
+    /// Wrap an already-opened verified file descriptor without path resolution or extra temp copy.
+    pub fn from_verified_file(
+        mut file: File,
+        filename_hint: Option<&str>,
+        media_type_hint: Option<&str>,
+        limits: &Limits,
+        cancel: &AtomicBool,
+    ) -> Result<SpooledInput, SourceError> {
+        file.seek(SeekFrom::Start(0))?;
+        let (total, sha256, blake3) = read_and_hash(
+            &mut file,
+            Option::<&mut File>::None,
+            limits.max_input_bytes,
+            cancel,
+        )?;
+        file.seek(SeekFrom::Start(0))?;
+        let (sanitized_filename, original_filename_b64, media_type_hint) =
+            sanitize_hints(filename_hint, media_type_hint);
+
+        Ok(SpooledInput {
+            backing: SpoolBacking::File(file),
+            size_bytes: total,
+            sha256,
+            blake3,
+            sanitized_filename,
+            original_filename_b64,
+            media_type_hint,
+        })
+    }
 }

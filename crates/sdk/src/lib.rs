@@ -7,10 +7,12 @@ use boundparse_model::{
     OperationalEnvelope,
 };
 use boundparse_parsers::AdapterRegistry;
-use boundparse_policy::{BoundParseConfig, Budget, IsolationProfile, PolicySnapshot};
+use boundparse_policy::{BoundParseConfig, Budget, BudgetError, IsolationProfile, PolicySnapshot};
 use boundparse_source::{SourceError, SpooledInput, Spooler};
+use boundparse_supervisor::{Supervisor, SupervisorConfig, SupervisorError};
 use std::io::Cursor;
-use std::sync::{Arc, atomic::AtomicBool};
+use std::path::PathBuf;
+use std::sync::{Arc, OnceLock, atomic::AtomicBool};
 use std::time::Instant;
 use thiserror::Error;
 
@@ -32,6 +34,8 @@ pub enum ExtractionError {
     Policy(#[from] boundparse_policy::PolicyError),
     #[error("isolation unavailable for requested hardened profile")]
     IsolationUnavailable,
+    #[error("worker queue is full")]
+    QueueFull,
     #[error("worker execution error: {0}")]
     Worker(String),
     #[error("model invariant error: {0}")]
@@ -58,9 +62,30 @@ impl From<boundparse_parsers::AdapterError> for ExtractionError {
     }
 }
 
+impl From<SupervisorError> for ExtractionError {
+    fn from(e: SupervisorError) -> Self {
+        match e {
+            SupervisorError::IsolationUnavailable(_) => Self::IsolationUnavailable,
+            SupervisorError::Timeout { limit_ms } => Self::Budget(BudgetError::Timeout {
+                elapsed_ms: limit_ms,
+                limit_ms,
+            }),
+            SupervisorError::Cancelled => Self::Budget(BudgetError::Cancelled),
+            SupervisorError::QueueFull => Self::QueueFull,
+            SupervisorError::WorkerCrashed(m) => Self::Worker(m),
+            SupervisorError::Protocol(p) => Self::Worker(p.to_string()),
+            SupervisorError::Source(s) => Self::Input(s),
+            SupervisorError::Model(m) => Self::Model(m),
+            SupervisorError::Io(i) => Self::Worker(i.to_string()),
+        }
+    }
+}
+
 /// Builder for BoundParse Engine.
 pub struct EngineBuilder {
     config: BoundParseConfig,
+    worker_binary: Option<PathBuf>,
+    scratch_root: Option<PathBuf>,
 }
 
 impl Default for EngineBuilder {
@@ -73,6 +98,8 @@ impl EngineBuilder {
     pub fn new() -> Self {
         Self {
             config: BoundParseConfig::default(),
+            worker_binary: None,
+            scratch_root: None,
         }
     }
 
@@ -86,11 +113,29 @@ impl EngineBuilder {
         self
     }
 
+    pub fn worker_binary(mut self, path: PathBuf) -> Self {
+        self.worker_binary = Some(path);
+        self
+    }
+
+    pub fn scratch_root(mut self, path: PathBuf) -> Self {
+        self.scratch_root = Some(path);
+        self
+    }
+
     pub fn build(self) -> Result<Engine, ExtractionError> {
         self.config.validate()?;
+        let sup_cfg = SupervisorConfig {
+            worker_binary: self.worker_binary,
+            scratch_root: self.scratch_root,
+            max_queue_depth: self.config.limits.max_queue_depth,
+            max_active_workers: self.config.limits.max_active_workers,
+        };
         Ok(Engine {
             config: self.config,
             registry: AdapterRegistry::new(),
+            sup_cfg,
+            supervisor: OnceLock::new(),
         })
     }
 }
@@ -99,6 +144,8 @@ impl EngineBuilder {
 pub struct Engine {
     config: BoundParseConfig,
     registry: AdapterRegistry,
+    sup_cfg: SupervisorConfig,
+    supervisor: OnceLock<Result<Supervisor, String>>,
 }
 
 impl Engine {
@@ -124,10 +171,46 @@ impl Engine {
         Ok((out.detection, out.diagnostics))
     }
 
-    /// Synchronous extraction.
-    ///
-    /// Note: in M2, only `InProcessTrusted` execution is wired; M3 routes `Standard`/`Hardened`
-    /// through the isolated worker supervisor by default.
+    fn supervisor(&self) -> Result<&Supervisor, ExtractionError> {
+        let res = self
+            .supervisor
+            .get_or_init(|| Supervisor::new(self.sup_cfg.clone()).map_err(|e| e.to_string()));
+        match res {
+            Ok(s) => Ok(s),
+            Err(msg) => Err(ExtractionError::Worker(msg.clone())),
+        }
+    }
+
+    /// Primary extraction entry point honoring configured isolation profile (isolated worker by default).
+    pub fn extract(
+        &self,
+        input: InputRef,
+        options: &ExtractOptions,
+    ) -> Result<Extraction, ExtractionError> {
+        self.extract_with_cancel(input, options, &AtomicBool::new(false))
+    }
+
+    /// Primary extraction entry point with caller cancellation signal.
+    pub fn extract_with_cancel(
+        &self,
+        input: InputRef,
+        options: &ExtractOptions,
+        cancel: &AtomicBool,
+    ) -> Result<Extraction, ExtractionError> {
+        if self.config.isolation == IsolationProfile::InProcessTrusted {
+            return self.extract_local_trusted(input, options);
+        }
+        let limits = match &options.limits {
+            Some(ov) => self.config.limits.apply_override(ov)?,
+            None => self.config.limits.clone(),
+        };
+        let spooled = spool_input(&input, &limits, cancel)?;
+        let sup = self.supervisor()?;
+        let ext = sup.extract(&spooled, options, &limits, self.config.isolation, cancel)?;
+        Ok(ext)
+    }
+
+    /// Synchronous in-process extraction for trusted local execution only.
     pub fn extract_local_trusted(
         &self,
         input: InputRef,

@@ -4,6 +4,7 @@
 pub mod csv_adapter;
 pub mod html_adapter;
 pub mod json_adapter;
+pub mod office_adapter;
 pub mod text;
 pub mod xml_adapter;
 
@@ -86,6 +87,7 @@ impl AdapterRegistry {
                 Box::new(json_adapter::JsonAdapter),
                 Box::new(xml_adapter::XmlAdapter),
                 Box::new(html_adapter::HtmlAdapter),
+                Box::new(office_adapter::DocxAdapter),
             ],
         }
     }
