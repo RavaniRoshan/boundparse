@@ -3,8 +3,12 @@
 
 pub mod docx;
 pub mod ooxml;
+pub mod pptx;
+pub mod xlsx;
 
 pub use docx::parse_docx;
+pub use pptx::parse_pptx;
+pub use xlsx::parse_xlsx;
 
 use boundparse_model::{Block, Diagnostic, MetadataEntry};
 use boundparse_policy::BudgetError;

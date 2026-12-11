@@ -71,3 +71,156 @@ fn sdk_extract_defaults_to_isolated_worker_and_parses_docx_fixture() {
         .collect();
     assert!(leftovers.is_empty());
 }
+
+#[test]
+fn sdk_isolated_worker_extracts_xlsx_pptx_pdf_and_handles_hostile_m4_cases() {
+    let worker = worker_bin();
+    let scratch_root = tempfile::tempdir().unwrap();
+    let engine = Engine::builder()
+        .isolation(IsolationProfile::Standard)
+        .worker_binary(worker)
+        .scratch_root(scratch_root.path().to_path_buf())
+        .build()
+        .expect("build engine");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+    // Legal XLSX, PPTX, PDFs
+    let legal_cases = [
+        (
+            "fixtures/legal/10_damages_schedule.xlsx",
+            vec!["Damages", "Direct Loss", "1200", "1500", "Audit Counsel"],
+        ),
+        (
+            "fixtures/legal/11_board_briefing.pptx",
+            vec![
+                "Q4 Governance Review",
+                "chain of custody",
+                "Risk Controls Verified",
+                "Speaker note",
+            ],
+        ),
+        (
+            "fixtures/legal/12_compliance_memo.pdf",
+            vec!["Compliance Memorandum", "source provenance"],
+        ),
+        (
+            "fixtures/legal/13_hearing_transcript.pdf",
+            vec![
+                "Page One",
+                "Opening Statement",
+                "Witness Testimony",
+                "Closing Argument",
+            ],
+        ),
+        (
+            "fixtures/legal/14_compressed_filing.pdf",
+            vec!["Compressed FlateDecode", "BP-2026-14"],
+        ),
+    ];
+
+    for (rel, tokens) in legal_cases {
+        let ext = engine
+            .extract(
+                InputRef::Path {
+                    path: root.join(rel),
+                    filename_hint: None,
+                    media_type_hint: None,
+                },
+                &ExtractOptions {
+                    mode: PolicyMode::Strict,
+                    include_operational: true,
+                    ..Default::default()
+                },
+            )
+            .unwrap_or_else(|e| panic!("failed extracting {rel}: {e}"));
+        ext.validate().expect("valid model graph");
+        assert_eq!(ext.completeness, Completeness::Complete, "for {rel}");
+        let txt = render_text(&ext);
+        for tok in tokens {
+            assert!(txt.contains(tok), "missing '{tok}' in {rel}:\n{txt}");
+        }
+    }
+
+    // Scanned PDF -> Partial + ocr_required
+    let scanned = engine
+        .extract(
+            InputRef::Path {
+                path: root.join("fixtures/legal/20_scanned_affidavit.pdf"),
+                filename_hint: None,
+                media_type_hint: None,
+            },
+            &ExtractOptions {
+                mode: PolicyMode::BestEffort,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+    assert!(matches!(scanned.completeness, Completeness::Partial { .. }));
+    assert!(
+        scanned
+            .document
+            .metadata
+            .iter()
+            .any(|m| m.key == "ocr_required" && m.value == "true")
+    );
+
+    // Encrypted PDF -> Unsupported
+    let encrypted = engine
+        .extract(
+            InputRef::Path {
+                path: root.join("fixtures/adversarial/encrypted.pdf"),
+                filename_hint: None,
+                media_type_hint: None,
+            },
+            &ExtractOptions::default(),
+        )
+        .unwrap();
+    assert!(matches!(
+        encrypted.completeness,
+        Completeness::Unsupported { .. }
+    ));
+
+    // Sparse extreme sheet -> Partial with sparse_coordinate_capped
+    let sparse = engine
+        .extract(
+            InputRef::Path {
+                path: root.join("fixtures/adversarial/sparse_sheet.xlsx"),
+                filename_hint: None,
+                media_type_hint: None,
+            },
+            &ExtractOptions {
+                mode: PolicyMode::BestEffort,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+    assert!(matches!(sparse.completeness, Completeness::Partial { .. }));
+    assert!(
+        sparse
+            .diagnostics
+            .iter()
+            .any(|d| d.code == "sparse_coordinate_capped")
+    );
+
+    // Truncated PDF -> Failed cleanly without worker panic/crash propagation
+    let truncated = engine
+        .extract(
+            InputRef::Path {
+                path: root.join("fixtures/adversarial/truncated.pdf"),
+                filename_hint: None,
+                media_type_hint: None,
+            },
+            &ExtractOptions::default(),
+        )
+        .unwrap();
+    assert!(matches!(
+        truncated.completeness,
+        Completeness::Failed { .. }
+    ));
+
+    let leftovers: Vec<_> = std::fs::read_dir(scratch_root.path())
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .collect();
+    assert!(leftovers.is_empty());
+}

@@ -5,6 +5,7 @@ pub mod csv_adapter;
 pub mod html_adapter;
 pub mod json_adapter;
 pub mod office_adapter;
+pub mod pdf_adapter;
 pub mod text;
 pub mod xml_adapter;
 
@@ -34,6 +35,11 @@ pub enum AdapterError {
     Parse(String),
     #[error("unsupported media type: {0}")]
     Unsupported(String),
+    #[error("unsupported feature: {reason}")]
+    UnsupportedWithDiagnostics {
+        reason: String,
+        diagnostics: Vec<Diagnostic>,
+    },
 }
 
 /// Output produced by an individual format adapter.
@@ -88,6 +94,9 @@ impl AdapterRegistry {
                 Box::new(xml_adapter::XmlAdapter),
                 Box::new(html_adapter::HtmlAdapter),
                 Box::new(office_adapter::DocxAdapter),
+                Box::new(office_adapter::XlsxAdapter),
+                Box::new(office_adapter::PptxAdapter),
+                Box::new(pdf_adapter::PdfAdapter),
             ],
         }
     }
@@ -257,6 +266,26 @@ impl AdapterRegistry {
                     embedded: Vec::new(),
                     diagnostics,
                     completeness: Completeness::Failed { reason: msg },
+                    operational: None,
+                })
+            }
+            Err(AdapterError::UnsupportedWithDiagnostics {
+                reason,
+                diagnostics: extra,
+            }) => {
+                diagnostics.extend(extra);
+                Ok(Extraction {
+                    schema_version: SCHEMA_VERSION_V1.to_string(),
+                    document: Document {
+                        id: doc_id,
+                        sha256,
+                        media_type,
+                        metadata: Vec::new(),
+                        blocks: Vec::new(),
+                    },
+                    embedded: Vec::new(),
+                    diagnostics,
+                    completeness: Completeness::Unsupported { reason },
                     operational: None,
                 })
             }

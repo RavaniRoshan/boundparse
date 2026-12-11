@@ -58,6 +58,9 @@ impl From<boundparse_parsers::AdapterError> for ExtractionError {
             }
             boundparse_parsers::AdapterError::Parse(m) => Self::Parse(m),
             boundparse_parsers::AdapterError::Unsupported(u) => Self::Unsupported(u),
+            boundparse_parsers::AdapterError::UnsupportedWithDiagnostics { reason, .. } => {
+                Self::Unsupported(reason)
+            }
         }
     }
 }

@@ -31,9 +31,9 @@
 - [x] Run canary file outside sandbox, network denial, timeout kill, and crash recovery tests
 
 ## M4 — Office & PDF
-- [ ] Implement XLSX adapter (sheets, shared strings, formulas as literal, cached values, merged cells, 1900/1904 dates, sparse cell coordinate cap)
-- [ ] Implement PPTX adapter (relationship slide order, text shapes, speaker notes, slide+shape locators)
-- [ ] Implement PDF adapter (`crates/parser-pdf`) with page provenance, metadata, scan detection (`ocr_required`), encryption refusal, malformed/font diagnostics, object/stream limits
+- [x] Implement XLSX adapter (sheets, shared strings, formulas as literal, cached values, merged cells, 1900/1904 dates, sparse cell coordinate cap)
+- [x] Implement PPTX adapter (relationship slide order, text shapes, speaker notes, slide+shape locators)
+- [x] Implement PDF adapter (`crates/parser-pdf`) with page provenance, metadata, scan detection (`ocr_required`), encryption refusal, malformed/font diagnostics, object/stream limits
 
 ## M5 — Recursive Formats
 - [ ] Implement EML adapter (`crates/parser-mail`) with RFC headers, multipart alternative preference, sanitized HTML fallback, attachment graph
