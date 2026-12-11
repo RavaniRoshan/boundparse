@@ -4,6 +4,7 @@
 pub mod batch;
 pub mod cache;
 pub mod compare;
+pub mod ocr;
 
 pub use batch::{BatchConfig, BatchItemOutcome, BatchSummary, discover_batch_files, glob_matches};
 pub use cache::{CacheError, CachePruneStats, CacheStats, ExtractionCache};
@@ -247,13 +248,19 @@ impl Engine {
                 return Ok(hit);
             }
             let sup = self.supervisor()?;
-            let ext = sup.extract(&spooled, options, &limits, self.config.isolation, cancel)?;
+            let mut ext = sup.extract(&spooled, options, &limits, self.config.isolation, cancel)?;
+            if options.ocr {
+                ocr::apply_optional_ocr(&spooled, &mut ext, options, &limits, cancel);
+            }
             let _ = cache.put(&key, &ext, now);
             return Ok(ext);
         }
 
         let sup = self.supervisor()?;
-        let ext = sup.extract(&spooled, options, &limits, self.config.isolation, cancel)?;
+        let mut ext = sup.extract(&spooled, options, &limits, self.config.isolation, cancel)?;
+        if options.ocr {
+            ocr::apply_optional_ocr(&spooled, &mut ext, options, &limits, cancel);
+        }
         Ok(ext)
     }
 
@@ -287,14 +294,17 @@ impl Engine {
         let mut spooled = spool_input(&input, &limits, &cancel)?;
         let detect = Detector::detect(&mut spooled, &limits)?;
         let budget = if options.ocr {
-            Budget::for_ocr(limits.clone(), cancel)
+            Budget::for_ocr(limits.clone(), Arc::clone(&cancel))
         } else {
-            Budget::new(limits.clone(), cancel)
+            Budget::new(limits.clone(), Arc::clone(&cancel))
         };
         let mut ids = IdGenerator::new();
         let mut ext = self
             .registry
             .extract(&mut spooled, &detect, options, &budget, &mut ids)?;
+        if options.ocr {
+            ocr::apply_optional_ocr(&spooled, &mut ext, options, &limits, &cancel);
+        }
 
         if options.include_operational {
             let snap = budget.snapshot();

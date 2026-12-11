@@ -56,9 +56,9 @@
 - [x] Implement differential test suite against `tika-app-3.3.3.jar` / `tika-server` and `boundparse compare` / migration checker + `docs/compatibility/tika-migration.md`
 
 ## M9 — Bindings & Optional OCR
-- [ ] Implement Python SDK (`bindings/python/`, `maturin`/PyO3 + isolated worker path by default) and run contract tests
-- [ ] Implement TypeScript/Node SDK (`bindings/node/`, isolated worker subprocess/HTTP client + optional napi-rs evaluation) and run contract tests
-- [ ] Evaluate & implement optional local Tesseract OCR adapter behind explicit opt-in flag (`--ocr`, off by default) with bounded quality test or record exact status
+- [x] Implement Python SDK (`bindings/python/`, `BoundParseClient` isolated worker path + async/HTTP + wheel install test) and run contract tests
+- [x] Implement TypeScript/Node SDK (`bindings/node/`, isolated worker subprocess/HTTP client + TypeScript `.d.ts`) and run contract tests
+- [x] Evaluate & implement optional local Tesseract OCR adapter behind explicit opt-in flag (`--ocr`, off by default) with bounded quality test and ADR-0011
 
 ## M10 — Polish & Performance
 - [ ] Profile & optimize copies/allocations, publish real benchmarks (`docs/benchmarks/`) comparing BoundParse vs Tika 3.3.3 / Extractous / Kreuzberg / Omniparse

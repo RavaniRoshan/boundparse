@@ -120,6 +120,8 @@ enum Commands {
         #[arg(long)]
         raw: bool,
         #[arg(long)]
+        ocr: bool,
+        #[arg(long)]
         trusted_in_process: bool,
     },
     /// Batch extract documents under a directory
@@ -467,6 +469,7 @@ fn run() -> Result<(), CliExit> {
             policy,
             allow_partial,
             raw,
+            ocr,
             trusted_in_process,
         } => {
             let inp = build_input_ref(&input, filename, cfg.limits.max_input_bytes)?;
@@ -474,6 +477,7 @@ fn run() -> Result<(), CliExit> {
                 mode: policy.map(Into::into).unwrap_or(cfg.mode),
                 recursive: matches!(embedded, EmbeddedOpt::Recursive),
                 include_raw_text: raw,
+                ocr,
                 include_operational: true,
                 ..Default::default()
             };
