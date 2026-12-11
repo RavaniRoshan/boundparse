@@ -13,10 +13,10 @@
 - [x] Create full `Cargo.toml` workspace skeleton across all `crates/*` and verify `cargo check --workspace` + `cargo test --workspace`
 
 ## M1 — Model and Inputs
-- [ ] Implement `crates/model` (v1.0 schema, deterministic IDs, `Document`, `Block`, `SourceSpan`, `Locator`, `EvidenceQuality`, `Completeness`, `Diagnostic`, `MetadataEntry`, `Embedded`, `OperationalEnvelope`, JSON Schema in `schemas/v1/`)
-- [ ] Implement `crates/policy` (checked `Budget`, `PolicyMode`, `Limits`, `PolicySnapshot`, `PolicyHash`, `CapabilityMatrix`)
-- [ ] Implement `crates/source` (single-pass bounded spooling, streaming SHA-256 + BLAKE3, verified file handle without path re-resolution, short-read/oversize cleanup)
-- [ ] Implement TOML config parser and `crates/cli` (`boundparse`) skeleton + exit codes (0, 2..9, 130) + golden roundtrip tests
+- [x] Implement `crates/model` (v1.0 schema, deterministic IDs, `Document`, `Block`, `SourceSpan`, `Locator`, `EvidenceQuality`, `Completeness`, `Diagnostic`, `MetadataEntry`, `Embedded`, `OperationalEnvelope`, JSON Schema in `schemas/v1/`)
+- [x] Implement `crates/policy` (checked `Budget`, `PolicyMode`, `Limits`, `PolicySnapshot`, `PolicyHash`, `CapabilityMatrix`)
+- [x] Implement `crates/source` (single-pass bounded spooling, streaming SHA-256 + BLAKE3, verified file handle without path re-resolution, short-read/oversize cleanup)
+- [x] Implement TOML config parser and `crates/cli` (`boundparse`) skeleton + exit codes (0, 2..9, 130) + golden roundtrip tests
 
 ## M2 — Detector and Text Adapters
 - [ ] Implement `crates/detector` (64 KiB sniff, magic signatures, ZIP OOXML/ODF bounded probe, BOM/UTF-16/encoding plausibility, polyglot alternative detection + diagnostics)

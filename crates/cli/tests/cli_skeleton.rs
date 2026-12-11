@@ -1,0 +1,65 @@
+use std::process::Command;
+
+fn bin() -> &'static str {
+    env!("CARGO_BIN_EXE_boundparse")
+}
+
+#[test]
+fn version_reports_build_schema_and_registry_digest() {
+    let out = Command::new(bin())
+        .arg("--version")
+        .output()
+        .expect("run --version");
+    assert_eq!(out.status.code(), Some(0));
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("boundparse"));
+    assert!(stdout.contains("schema=1.0"));
+    assert!(stdout.contains("registry="));
+}
+
+#[test]
+fn bad_config_exits_with_code_2() {
+    let dir = tempfile::tempdir().unwrap();
+    let bad_cfg = dir.path().join("bad.toml");
+    std::fs::write(&bad_cfg, "unknown_key = 42\n").unwrap();
+
+    let out = Command::new(bin())
+        .args(["--config", bad_cfg.to_str().unwrap(), "formats"])
+        .output()
+        .expect("run with bad config");
+    assert_eq!(out.status.code(), Some(2));
+}
+
+#[test]
+fn completions_bash_emits_script_to_stdout() {
+    let out = Command::new(bin())
+        .args(["completions", "bash"])
+        .output()
+        .expect("run completions");
+    assert_eq!(out.status.code(), Some(0));
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("boundparse"));
+}
+
+#[test]
+fn doctor_require_hardened_truthfully_checks_host_capabilities() {
+    let out = Command::new(bin())
+        .args(["doctor", "--format", "json"])
+        .output()
+        .expect("run doctor");
+    assert_eq!(out.status.code(), Some(0));
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).expect("valid doctor json");
+    assert!(v.get("platform").is_some());
+    assert!(v.get("cgroup_v2_memory_cap").is_some());
+
+    let hardened = Command::new(bin())
+        .args(["doctor", "--require-hardened", "--format", "json"])
+        .output()
+        .expect("run doctor --require-hardened");
+    let supports = v["supports_hardened"].as_bool().unwrap_or(false);
+    if supports {
+        assert_eq!(hardened.status.code(), Some(0));
+    } else {
+        assert_eq!(hardened.status.code(), Some(8));
+    }
+}
