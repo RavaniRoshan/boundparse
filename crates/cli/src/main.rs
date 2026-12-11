@@ -660,9 +660,25 @@ fn run() -> Result<(), CliExit> {
                 }
             }
         }
-        _ => {
-            write_stderr_line("subcommand wired in M8");
-            Err(CliExit::Unsupported)
+        Commands::Compare {
+            baseline,
+            corpus,
+            report,
+        } => {
+            let summary =
+                boundparse_sdk::run_corpus_comparison(&engine, &baseline, &corpus, &report)
+                    .map_err(map_sdk_err)?;
+            let out = serde_json::to_vec_pretty(&serde_json::json!({
+                "baseline": summary.baseline,
+                "total_files": summary.total_files,
+                "mime_agreement_rate": summary.mime_agreement_rate,
+                "mean_token_f1": summary.mean_token_f1,
+                "unsupported_count": summary.unsupported_count,
+                "report_dir": report,
+            }))
+            .map_err(|_| CliExit::Internal)?;
+            write_stdout(&out)?;
+            write_stdout(b"\n")
         }
     }
 }

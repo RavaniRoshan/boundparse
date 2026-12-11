@@ -3,9 +3,11 @@
 
 pub mod batch;
 pub mod cache;
+pub mod compare;
 
 pub use batch::{BatchConfig, BatchItemOutcome, BatchSummary, discover_batch_files, glob_matches};
 pub use cache::{CacheError, CachePruneStats, CacheStats, ExtractionCache};
+pub use compare::{ComparisonItem, ComparisonReport, compute_token_f1, run_corpus_comparison};
 
 use boundparse_detector::{DetectOutcome, Detector};
 use boundparse_model::{

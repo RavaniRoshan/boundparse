@@ -1,0 +1,210 @@
+{
+  "baseline": "tika",
+  "corpus_dir": "fixtures/legal",
+  "total_files": 20,
+  "mime_agreement_rate": 1.0,
+  "mean_token_f1": 0.7483646583301755,
+  "unsupported_count": 0,
+  "items": [
+    {
+      "file": "01_contract_summary.txt",
+      "boundparse_mime": "text/plain",
+      "baseline_mime": "text/plain",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 15,
+      "baseline_ms": 4611
+    },
+    {
+      "file": "02_policy_utf16le.txt",
+      "boundparse_mime": "text/plain",
+      "baseline_mime": "text/plain",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2558
+    },
+    {
+      "file": "03_clause_notes.md",
+      "boundparse_mime": "text/markdown",
+      "baseline_mime": "text/markdown",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 0.8275862068965517,
+      "boundparse_ms": 12,
+      "baseline_ms": 2985
+    },
+    {
+      "file": "04_ledger_records.csv",
+      "boundparse_mime": "text/csv",
+      "baseline_mime": "text/csv",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 0.1,
+      "boundparse_ms": 12,
+      "baseline_ms": 2630
+    },
+    {
+      "file": "05_docket_export.tsv",
+      "boundparse_mime": "text/tab-separated-values",
+      "baseline_mime": "text/tab-separated-values",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2705
+    },
+    {
+      "file": "06_filing_metadata.json",
+      "boundparse_mime": "application/json",
+      "baseline_mime": "application/json",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 0.08,
+      "boundparse_ms": 12,
+      "baseline_ms": 2665
+    },
+    {
+      "file": "07_statutory_notice.xml",
+      "boundparse_mime": "application/xml",
+      "baseline_mime": "application/xml",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2554
+    },
+    {
+      "file": "08_terms_of_service.html",
+      "boundparse_mime": "text/html",
+      "baseline_mime": "text/html",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2377
+    },
+    {
+      "file": "09_master_service_agreement.docx",
+      "boundparse_mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "baseline_mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2508
+    },
+    {
+      "file": "10_damages_schedule.xlsx",
+      "boundparse_mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "baseline_mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2781
+    },
+    {
+      "file": "11_board_briefing.pptx",
+      "boundparse_mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "baseline_mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2537
+    },
+    {
+      "file": "12_compliance_memo.pdf",
+      "boundparse_mime": "application/pdf",
+      "baseline_mime": "application/pdf",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2781
+    },
+    {
+      "file": "13_hearing_transcript.pdf",
+      "boundparse_mime": "application/pdf",
+      "baseline_mime": "application/pdf",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2482
+    },
+    {
+      "file": "14_compressed_filing.pdf",
+      "boundparse_mime": "application/pdf",
+      "baseline_mime": "application/pdf",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 1.0,
+      "boundparse_ms": 11,
+      "baseline_ms": 2635
+    },
+    {
+      "file": "15_counsel_correspondence.eml",
+      "boundparse_mime": "message/rfc822",
+      "baseline_mime": "message/rfc822",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 0.7692307692307692,
+      "boundparse_ms": 12,
+      "baseline_ms": 2685
+    },
+    {
+      "file": "16_evidence_bundle.zip",
+      "boundparse_mime": "application/zip",
+      "baseline_mime": "application/zip",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 0.47619047619047616,
+      "boundparse_ms": 12,
+      "baseline_ms": 2356
+    },
+    {
+      "file": "17_audit_archive.tar.gz",
+      "boundparse_mime": "application/gzip",
+      "baseline_mime": "application/gzip",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 0.7142857142857143,
+      "boundparse_ms": 12,
+      "baseline_ms": 2332
+    },
+    {
+      "file": "18_exhibit_diagram.png",
+      "boundparse_mime": "image/png",
+      "baseline_mime": "image/png",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 0.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2685
+    },
+    {
+      "file": "19_scan_exhibit.jpg",
+      "boundparse_mime": "image/jpeg",
+      "baseline_mime": "image/jpeg",
+      "mime_match": true,
+      "completeness": "complete",
+      "token_f1": 0.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 2689
+    },
+    {
+      "file": "20_scanned_affidavit.pdf",
+      "boundparse_mime": "application/pdf",
+      "baseline_mime": "application/pdf",
+      "mime_match": true,
+      "completeness": "partial",
+      "token_f1": 1.0,
+      "boundparse_ms": 12,
+      "baseline_ms": 3478
+    }
+  ]
+}

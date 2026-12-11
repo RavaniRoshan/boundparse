@@ -52,8 +52,8 @@
 - [x] Generate & test OpenAPI schema + hardened fail-closed deployment tests (`deploy/`)
 
 ## M8 — Tika Migration
-- [ ] Implement `/compat/tika` pinned Tika 3.x subset (`PUT /tika`, `PUT /meta`, `PUT /rmeta/text`, `PUT /detect/stream`, `GET /version`, `GET /parsers/details`) + honest capability headers
-- [ ] Implement differential test suite against `tika-app-3.3.3.jar` / `tika-server` and `boundparse compare` / migration checker + `docs/compatibility/tika-migration.md`
+- [x] Implement `/compat/tika` pinned Tika 3.x subset (`PUT /tika`, `PUT /meta`, `PUT /rmeta/text`, `PUT /detect/stream`, `GET /version`, `GET /parsers/details`) + honest capability headers
+- [x] Implement differential test suite against `tika-app-3.3.3.jar` / `tika-server` and `boundparse compare` / migration checker + `docs/compatibility/tika-migration.md`
 
 ## M9 — Bindings & Optional OCR
 - [ ] Implement Python SDK (`bindings/python/`, `maturin`/PyO3 + isolated worker path by default) and run contract tests

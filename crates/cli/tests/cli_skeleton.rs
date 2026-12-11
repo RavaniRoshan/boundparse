@@ -217,4 +217,30 @@ fn cli_batch_and_cache_commands_work_deterministically() {
         .output()
         .expect("run serve invalid");
     assert_eq!(bad_serve.status.code(), Some(2));
+
+    // Compare subcommand produces comparison.json and migration-report.md
+    let corpus = tmp.path().join("cmp_corpus");
+    let report_dir = tmp.path().join("cmp_report");
+    std::fs::create_dir_all(&corpus).unwrap();
+    std::fs::write(corpus.join("sample.txt"), "Compare corpus plain text.").unwrap();
+    let cmp = Command::new(bin())
+        .args([
+            "compare",
+            "--baseline",
+            "self",
+            "--corpus",
+            corpus.to_str().unwrap(),
+            "--report",
+            report_dir.to_str().unwrap(),
+        ])
+        .output()
+        .expect("run compare");
+    assert_eq!(
+        cmp.status.code(),
+        Some(0),
+        "stderr: {}",
+        String::from_utf8_lossy(&cmp.stderr)
+    );
+    assert!(report_dir.join("comparison.json").is_file());
+    assert!(report_dir.join("migration-report.md").is_file());
 }

@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 pub mod openapi;
+pub mod tika_compat;
 
 use axum::body::Body;
 use axum::extract::{DefaultBodyLimit, Path, State};
@@ -125,12 +126,14 @@ pub fn build_state(
 pub fn build_router(state: AppState) -> Router {
     let max_body = (state.config.limits.max_input_bytes as usize).saturating_add(4096);
 
-    let protected_api = Router::new()
+    let mut protected_api = Router::new()
         .route("/v1/detect", post(handle_detect))
         .route("/v1/extract", post(handle_extract))
         .route("/v1/formats", get(handle_formats))
         .route("/v1/capabilities", get(handle_capabilities))
-        .route("/metrics", get(handle_metrics))
+        .route("/metrics", get(handle_metrics));
+    protected_api = tika_compat::mount_compat_routes(protected_api, &state);
+    let protected_api = protected_api
         .layer(middleware::from_fn_with_state(
             state.clone(),
             csrf_origin_guard,
@@ -286,7 +289,7 @@ fn ct_eq_secret(expected: &str, provided: &str) -> bool {
     acc.into()
 }
 
-fn api_error(
+pub(crate) fn api_error(
     status: StatusCode,
     code: &str,
     message: &str,
@@ -305,7 +308,7 @@ fn api_error(
         .into_response()
 }
 
-struct DropCancel(Arc<AtomicBool>);
+pub(crate) struct DropCancel(pub(crate) Arc<AtomicBool>);
 impl Drop for DropCancel {
     fn drop(&mut self) {
         self.0.store(true, Ordering::Release);
@@ -321,8 +324,8 @@ impl Drop for QueueGuard<'_> {
     }
 }
 
-struct InflightGuard<'a> {
-    metrics: &'a ServerMetrics,
+pub(crate) struct InflightGuard<'a> {
+    pub(crate) metrics: &'a ServerMetrics,
 }
 impl Drop for InflightGuard<'_> {
     fn drop(&mut self) {
@@ -330,7 +333,7 @@ impl Drop for InflightGuard<'_> {
     }
 }
 
-async fn acquire_queue_slot(
+pub(crate) async fn acquire_queue_slot(
     state: &AppState,
     req_id: &str,
 ) -> Result<OwnedSemaphorePermit, Response> {
@@ -377,7 +380,7 @@ async fn acquire_queue_slot(
         })
 }
 
-async fn read_bounded_body(
+pub(crate) async fn read_bounded_body(
     body: Body,
     max_input_bytes: u64,
     req_id: &str,
@@ -395,7 +398,7 @@ async fn read_bounded_body(
     }
 }
 
-fn reject_query_params(uri: &http::Uri, req_id: &str) -> Result<(), Response> {
+pub(crate) fn reject_query_params(uri: &http::Uri, req_id: &str) -> Result<(), Response> {
     if let Some(q) = uri.query()
         && !q.is_empty()
     {
@@ -827,7 +830,11 @@ async fn handle_extract(
     resp
 }
 
-fn map_extraction_err(err: ExtractionError, req_id: &str, metrics: &ServerMetrics) -> Response {
+pub(crate) fn map_extraction_err(
+    err: ExtractionError,
+    req_id: &str,
+    metrics: &ServerMetrics,
+) -> Response {
     metrics.jobs_failed_total.fetch_add(1, Ordering::Relaxed);
     match err {
         ExtractionError::Input(boundparse_source::SourceError::InputTooLarge { .. }) => api_error(

@@ -19,4 +19,13 @@
 | `POST /pipes`, `/async`, `/config` | Any | **Unsupported (`501`)** | Rejected explicitly; no caller-supplied remote fetchers or dynamic parser config |
 
 ## Pre-Migration Verification
-Run `boundparse compare --baseline tika --corpus ./corpus --report ./reports` (M8) to measure MIME agreement, text token F1, metadata deltas, and unsupported formats before switching workloads.
+Run `boundparse compare --baseline tika --corpus ./corpus --report ./reports` to measure MIME agreement, text token F1, metadata deltas, and unsupported formats before switching workloads.
+
+### Pinned Legal Baseline Triage (`Apache Tika 3.3.3` on 20 fixtures)
+- **MIME agreement:** `100.0%` (`20/20`, see `docs/compatibility/m8-differential/migration-report.md`).
+- **Exact `1.000` token F1 match vs Tika `--text`:** Plain text, UTF-16LE, TSV, XML, HTML, DOCX, XLSX, PPTX, all 3 text PDFs, and scanned PDF (12/20).
+- **Documented intentional formatting differences (8/20):**
+  - `03_clause_notes.md` (`0.828`): BoundParse strips Markdown punctuation into semantic `Heading`/`ListItem` blocks vs raw syntax tokens in Tika.
+  - `04_ledger_records.csv` (`0.100`) & `06_filing_metadata.json` (`0.080`): BoundParse emits structured tab-delimited cells and flattened JSON key/value paths rather than raw unparsed delimiter strings.
+  - `15_counsel_correspondence.eml` (`0.769`), `16_evidence_bundle.zip` (`0.476`), `17_audit_archive.tar.gz` (`0.714`): BoundParse emits explicit `[embedded: ...]` headers and entry size manifests while selecting `text/plain` over duplicate HTML in `multipart/alternative`.
+  - `18_exhibit_diagram.png` & `19_scan_exhibit.jpg` (`0.000`): BoundParse emits an `ImageReference` descriptor block (`Image (image/png, 8x8 px)`) while Tika `--text` emits empty output (`""`) without OCR.
