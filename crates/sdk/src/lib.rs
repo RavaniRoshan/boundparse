@@ -1,10 +1,16 @@
 //! Public local and isolated extraction SDK for BoundParse.
 #![forbid(unsafe_code)]
 
+pub mod batch;
+pub mod cache;
+
+pub use batch::{BatchConfig, BatchItemOutcome, BatchSummary, discover_batch_files, glob_matches};
+pub use cache::{CacheError, CachePruneStats, CacheStats, ExtractionCache};
+
 use boundparse_detector::{DetectOutcome, Detector};
 use boundparse_model::{
     Completeness, Detection, ExtractOptions, Extraction, FormatDescriptor, IdGenerator, InputRef,
-    OperationalEnvelope,
+    OperationalEnvelope, SCHEMA_VERSION_V1,
 };
 use boundparse_parsers::AdapterRegistry;
 use boundparse_policy::{BoundParseConfig, Budget, BudgetError, IsolationProfile, PolicySnapshot};
@@ -38,6 +44,8 @@ pub enum ExtractionError {
     QueueFull,
     #[error("worker execution error: {0}")]
     Worker(String),
+    #[error("cache error: {0}")]
+    Cache(#[from] CacheError),
     #[error("model invariant error: {0}")]
     Model(#[from] boundparse_model::ModelValidationError),
 }
@@ -134,21 +142,28 @@ impl EngineBuilder {
             max_queue_depth: self.config.limits.max_queue_depth,
             max_active_workers: self.config.limits.max_active_workers,
         };
+        let cache = if self.config.cache.enabled {
+            Some(Arc::new(ExtractionCache::open(&self.config.cache)?))
+        } else {
+            None
+        };
         Ok(Engine {
             config: self.config,
             registry: AdapterRegistry::new(),
             sup_cfg,
             supervisor: OnceLock::new(),
+            cache,
         })
     }
 }
 
 /// Primary BoundParse engine entry point.
 pub struct Engine {
-    config: BoundParseConfig,
+    pub(crate) config: BoundParseConfig,
     registry: AdapterRegistry,
     sup_cfg: SupervisorConfig,
     supervisor: OnceLock<Result<Supervisor, String>>,
+    cache: Option<Arc<ExtractionCache>>,
 }
 
 impl Engine {
@@ -193,6 +208,11 @@ impl Engine {
         self.extract_with_cancel(input, options, &AtomicBool::new(false))
     }
 
+    /// Return host isolation profile configured on this Engine.
+    pub fn isolation_profile(&self) -> IsolationProfile {
+        self.config.isolation
+    }
+
     /// Primary extraction entry point with caller cancellation signal.
     pub fn extract_with_cancel(
         &self,
@@ -208,9 +228,46 @@ impl Engine {
             None => self.config.limits.clone(),
         };
         let spooled = spool_input(&input, &limits, cancel)?;
+        let policy_hash =
+            PolicySnapshot::new(options.mode, self.config.isolation, limits.clone()).policy_hash;
+
+        if let Some(cache) = &self.cache {
+            let key = ExtractionCache::compute_key(
+                spooled.sha256(),
+                options,
+                &self.registry.registry_digest(),
+                &policy_hash,
+                SCHEMA_VERSION_V1,
+                None,
+            );
+            let now = cache::current_epoch_secs();
+            if let Ok(Some(hit)) = cache.get(&key, now) {
+                return Ok(hit);
+            }
+            let sup = self.supervisor()?;
+            let ext = sup.extract(&spooled, options, &limits, self.config.isolation, cancel)?;
+            let _ = cache.put(&key, &ext, now);
+            return Ok(ext);
+        }
+
         let sup = self.supervisor()?;
         let ext = sup.extract(&spooled, options, &limits, self.config.isolation, cancel)?;
         Ok(ext)
+    }
+
+    /// Bounded batch extraction streaming deterministic items cleanly without unbounded RSS growth.
+    pub fn run_batch<F>(
+        &self,
+        dir: &std::path::Path,
+        batch: &BatchConfig,
+        options: &ExtractOptions,
+        cancel: &AtomicBool,
+        on_item: F,
+    ) -> Result<BatchSummary, ExtractionError>
+    where
+        F: FnMut(BatchItemOutcome) -> Result<(), ExtractionError>,
+    {
+        batch::run_batch_stream(self, dir, batch, options, cancel, on_item)
     }
 
     /// Synchronous in-process extraction for trusted local execution only.

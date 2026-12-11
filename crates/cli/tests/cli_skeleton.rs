@@ -151,3 +151,63 @@ fn cli_extract_defaults_to_isolated_worker_for_docx_fixture() {
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     );
 }
+
+#[test]
+fn cli_batch_and_cache_commands_work_deterministically() {
+    let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let worker = manifest.join("../../target/debug/boundparse-worker");
+    if !worker.exists() {
+        let status = Command::new("cargo")
+            .args(["build", "-p", "boundparse-worker"])
+            .status()
+            .expect("build worker");
+        assert!(status.success());
+    }
+
+    let tmp = tempfile::tempdir().unwrap();
+    let corpus = tmp.path().join("batch_in");
+    std::fs::create_dir_all(&corpus).unwrap();
+    std::fs::write(corpus.join("a.txt"), "Alpha text").unwrap();
+    std::fs::write(corpus.join("b.md"), "# Beta heading\n").unwrap();
+
+    let cfg_path = tmp.path().join("bp.toml");
+    let cache_dir = tmp.path().join("cache");
+    std::fs::write(
+        &cfg_path,
+        format!(
+            "[cache]\nenabled = true\ndir = \"{}\"\nmax_bytes = 1048576\n",
+            cache_dir.display()
+        ),
+    )
+    .unwrap();
+
+    let out = Command::new(bin())
+        .args([
+            "--config",
+            cfg_path.to_str().unwrap(),
+            "batch",
+            corpus.to_str().unwrap(),
+            "--format",
+            "jsonl",
+        ])
+        .output()
+        .expect("run batch");
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "stderr: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let lines: Vec<&str> = stdout.lines().collect();
+    assert_eq!(lines.len(), 2);
+    assert!(lines[0].contains("a.txt"));
+    assert!(lines[1].contains("b.md"));
+
+    let purge = Command::new(bin())
+        .args(["--config", cfg_path.to_str().unwrap(), "cache", "purge"])
+        .output()
+        .expect("run cache purge");
+    assert_eq!(purge.status.code(), Some(0));
+    assert!(String::from_utf8_lossy(&purge.stdout).contains("purged=2"));
+}

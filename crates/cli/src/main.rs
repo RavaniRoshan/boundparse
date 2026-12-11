@@ -3,7 +3,7 @@
 use boundparse_model::{Completeness, ExtractOptions, InputRef, PolicyMode, SCHEMA_VERSION_V1};
 use boundparse_normalize::{render_csv, render_html, render_markdown, render_text};
 use boundparse_policy::{BoundParseConfig, CapabilityMatrix};
-use boundparse_sdk::{Engine, ExtractionError};
+use boundparse_sdk::{BatchConfig, Engine, ExtractionCache, ExtractionError};
 use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
 use clap_complete::{Shell, generate};
 use std::io::{self, Read, Write};
@@ -290,7 +290,9 @@ fn map_sdk_err(err: ExtractionError) -> CliExit {
         ExtractionError::Policy(_) => CliExit::UsageOrConfig,
         ExtractionError::IsolationUnavailable => CliExit::IsolationUnavailable,
         ExtractionError::QueueFull => CliExit::LimitOrTimeout,
-        ExtractionError::Worker(_) | ExtractionError::Model(_) => CliExit::Internal,
+        ExtractionError::Worker(_) | ExtractionError::Model(_) | ExtractionError::Cache(_) => {
+            CliExit::Internal
+        }
     }
 }
 
@@ -533,10 +535,120 @@ fn run() -> Result<(), CliExit> {
             }
             Ok(())
         }
+        Commands::Batch {
+            dir,
+            glob,
+            jobs,
+            format,
+            unordered,
+            allow_partial,
+        } => {
+            let cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+            let batch_cfg = BatchConfig {
+                glob,
+                jobs: jobs.unwrap_or(cfg.limits.max_active_workers),
+                ordered: !unordered,
+                allow_partial,
+            };
+            let opts = ExtractOptions {
+                mode: cfg.mode,
+                include_operational: true,
+                ..Default::default()
+            };
+            match format {
+                BatchFormat::Jsonl => {
+                    let summary = engine
+                        .run_batch(&dir, &batch_cfg, &opts, &cancel, |item| {
+                            let mut line = serde_json::to_vec(&item)
+                                .map_err(|e| ExtractionError::Worker(e.to_string()))?;
+                            line.push(b'\n');
+                            write_stdout(&line).map_err(|_| {
+                                ExtractionError::Input(boundparse_source::SourceError::Io(
+                                    io::Error::other("stdout write failed"),
+                                ))
+                            })
+                        })
+                        .map_err(map_sdk_err)?;
+                    if summary.max_exit_code == 0 {
+                        Ok(())
+                    } else {
+                        Err(map_exit_u8(summary.max_exit_code))
+                    }
+                }
+                BatchFormat::Json => {
+                    let mut items = Vec::new();
+                    let summary = engine
+                        .run_batch(&dir, &batch_cfg, &opts, &cancel, |item| {
+                            items.push(item);
+                            Ok(())
+                        })
+                        .map_err(map_sdk_err)?;
+                    let payload = serde_json::json!({
+                        "items": items,
+                        "summary": summary,
+                    });
+                    let mut out =
+                        serde_json::to_vec_pretty(&payload).map_err(|_| CliExit::Internal)?;
+                    out.push(b'\n');
+                    write_stdout(&out)?;
+                    if summary.max_exit_code == 0 {
+                        Ok(())
+                    } else {
+                        Err(map_exit_u8(summary.max_exit_code))
+                    }
+                }
+            }
+        }
+        Commands::Cache { action } => {
+            let cache = ExtractionCache::open(&cfg.cache).map_err(|e| {
+                write_stderr_line(&format!("cache error: {e}"));
+                CliExit::Io
+            })?;
+            match action {
+                CacheCmd::Prune { max_bytes } => {
+                    let now = std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .map(|d| d.as_secs())
+                        .unwrap_or(0);
+                    let stats = cache.prune(max_bytes, now).map_err(|e| {
+                        write_stderr_line(&format!("cache prune error: {e}"));
+                        CliExit::Io
+                    })?;
+                    let line = format!(
+                        "pruned={} remaining_bytes={}\n",
+                        stats.removed_entries, stats.remaining_bytes
+                    );
+                    write_stdout(line.as_bytes())
+                }
+                CacheCmd::Purge => {
+                    let removed = cache.purge().map_err(|e| {
+                        write_stderr_line(&format!("cache purge error: {e}"));
+                        CliExit::Io
+                    })?;
+                    let line = format!("purged={removed}\n");
+                    write_stdout(line.as_bytes())
+                }
+            }
+        }
         _ => {
-            write_stderr_line("subcommand wired in later milestone (M3-M8)");
+            write_stderr_line("subcommand wired in M7-M8");
             Err(CliExit::Unsupported)
         }
+    }
+}
+
+fn map_exit_u8(code: u8) -> CliExit {
+    match code {
+        0 => CliExit::Success,
+        2 => CliExit::UsageOrConfig,
+        3 => CliExit::Unsupported,
+        4 => CliExit::Partial,
+        5 => CliExit::ParseFailure,
+        6 => CliExit::LimitOrTimeout,
+        7 => CliExit::Io,
+        8 => CliExit::IsolationUnavailable,
+        130 => CliExit::Interrupted,
+        _ => CliExit::Internal,
     }
 }
 

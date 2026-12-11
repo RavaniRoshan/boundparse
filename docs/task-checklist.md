@@ -42,9 +42,9 @@
 - [x] Verify deterministic recursive `Embedded` graph invariants (acyclic, valid IDs, explicit child states)
 
 ## M6 — Batch and Local Console
-- [ ] Implement batch scheduler (`boundparse batch`), deterministic JSONL ordering, per-item exit codes
-- [ ] Implement optional opt-in BLAKE3 + SQLite (`rusqlite`) cache with owner-only perms, atomic writes, `cache prune`
-- [ ] Build accessible local inspection console (`web/console/`, embedded via `crates/console` with zero CDN, strict CSP, light/dark, WCAG 2.2 AA, Playwright XSS & keyboard tests)
+- [x] Implement batch scheduler (`boundparse batch`), deterministic JSONL ordering, per-item exit codes
+- [x] Implement optional opt-in BLAKE3 + SQLite (`rusqlite`) cache with owner-only perms, atomic writes, `cache prune`
+- [x] Build accessible local inspection console (`web/console/`, embedded via `crates/console` with zero CDN, strict CSP, light/dark, WCAG 2.2 AA, Playwright XSS & keyboard tests)
 
 ## M7 — Service
 - [ ] Implement `crates/server` (`axum`, `POST /v1/detect`, `POST /v1/extract`, `GET /v1/formats`, `GET /v1/capabilities`, `/health/live`, `/health/ready`, `/metrics`)

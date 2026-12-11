@@ -4,8 +4,6 @@
 **/.venv/
 node_modules/
 **/node_modules/
-web/console/dist/
-web/site/dist/
 dist/artifacts/
 tmp/
 *.swp
