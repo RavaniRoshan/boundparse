@@ -1,116 +1,24 @@
 import "./styles.css";
+import {
+  FORMAT_MATRIX,
+  INSTALL_METHODS,
+  NAV_ROUTES,
+  QUICKSTART_TABS,
+  SPECIMEN_CASES,
+} from "./data";
 import type { BenchmarkData, SiteRoute } from "./types";
 
-const ROUTES: { id: SiteRoute; label: string }[] = [
-  { id: "home", label: "Home" },
-  { id: "installation", label: "Installation" },
-  { id: "formats", label: "Formats" },
-  { id: "migration", label: "Migration" },
-  { id: "security", label: "Security" },
-  { id: "benchmarks", label: "Benchmarks" },
-  { id: "docs", label: "Docs" },
-  { id: "changelog", label: "Changelog" },
-];
-
-interface FormatSpec {
-  family: string;
-  mimes: string;
-  tier: "1.0 Stable" | "1.x Expansion";
-  contract: string;
-  limits: string;
-}
-
-const FORMAT_MATRIX: FormatSpec[] = [
-  {
-    family: "Plain Text / Markdown",
-    mimes: "text/plain, text/markdown, text/x-markdown",
-    tier: "1.0 Stable",
-    contract: "Normalized UTF-8 text, BOM/UTF-16LE/BE decode, Markdown heading/list/code blocks",
-    limits: "No template execution or includes; conservative fallback lossy warning",
-  },
-  {
-    family: "CSV / TSV",
-    mimes: "text/csv, text/tab-separated-values",
-    tier: "1.0 Stable",
-    contract: "Delimited records, optional headers, cell row/col provenance",
-    limits: "Bounded rows/cols/field bytes; CSV exports neutralize = + - @ formula triggers",
-  },
-  {
-    family: "JSON / XML",
-    mimes: "application/json, application/xml, text/xml",
-    tier: "1.0 Stable",
-    contract: "Structured path/node text projection with XmlPart locators",
-    limits: "Depth <= 128, nodes <= 1,000,000; DTD, XXE & XInclude rejected",
-  },
-  {
-    family: "HTML / XHTML",
-    mimes: "text/html, application/xhtml+xml",
-    tier: "1.0 Stable",
-    contract: "Visible text, headings, lists, tables, <title> & <meta>, sanitized links",
-    limits: "Zero JS/CSS execution, zero remote resource fetches",
-  },
-  {
-    family: "DOCX",
-    mimes: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    tier: "1.0 Stable",
-    contract: "Paragraphs, headings, lists, tables, core props, headers/footers, OOXML part locators",
-    limits: "Package-relative rels only; external refs rejected; macros never executed",
-  },
-  {
-    family: "XLSX",
-    mimes: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    tier: "1.0 Stable",
-    contract: "Sheets, cached/raw cell values, literal formulas, merged ranges, 1900/1904 date note",
-    limits: "Sparse coordinates capped (1,000,000 cells default); no formula evaluation",
-  },
-  {
-    family: "PPTX",
-    mimes: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-    tier: "1.0 Stable",
-    contract: "Slides in relationship order, text shapes, speaker notes, slide+shape provenance",
-    limits: "Shape reading order only; no visual geometry guarantee",
-  },
-  {
-    family: "PDF",
-    mimes: "application/pdf",
-    tier: "1.0 Stable",
-    contract: "Page-ordered decoded text, /Info metadata, encrypted flag, ocr_required scan hint",
-    limits: "No JS/actions; encrypted PDFs fail explicitly; scan PDFs never pretend empty",
-  },
-  {
-    family: "EML",
-    mimes: "message/rfc822",
-    tier: "1.0 Stable",
-    contract: "RFC 5322 headers, text/plain preference over duplicate HTML, recursive attachment graph",
-    limits: "Bounded parts, decoded bytes, and nesting depth under shared job budget",
-  },
-  {
-    family: "Archives (ZIP / TAR / GZIP)",
-    mimes: "application/zip, application/x-tar, application/gzip",
-    tier: "1.0 Stable",
-    contract: "Streaming entry inventory plus recursive child extraction with per-child status",
-    limits: "No host unpack; rejects traversal, links, devices & >100:1 compression bombs",
-  },
-  {
-    family: "Raster Images (PNG / JPEG)",
-    mimes: "image/png, image/jpeg",
-    tier: "1.0 Stable",
-    contract: "Format verification, pixel dimensions, EXIF/tEXt metadata, optional --ocr opt-in",
-    limits: "Bounded 40M pixels; OCR off by default (Approximate quality if enabled)",
-  },
-  {
-    family: "Legacy OLE2 / ODF / EPUB / RTF / MSG",
-    mimes: "application/msword, vnd.oasis.opendocument.*, application/epub+zip",
-    tier: "1.x Expansion",
-    contract: "Explicitly out of 1.0 gate; planned under separate adapter gates",
-    limits: "Returns typed unsupported status rather than unsafe partial fallbacks",
-  },
-];
-
 let currentRoute: SiteRoute = "home";
+let activeSpecimenId = "pdf";
+let activeQuickstartId = "cli";
+let activeInstallId = "tarball";
+let formatFilter = "";
+let formatTierFilter: "all" | "1.0 Stable" | "1.x Expansion" = "all";
+let selectedHostProfile: "hardened" | "standard" | "desktop" = "standard";
+let selectedSchemaTab: "extraction" | "block" | "span" = "extraction";
+
 let benchData: BenchmarkData | null = null;
 let benchError: string | null = null;
-let formatFilter = "";
 let themePref: "system" | "light" | "dark" = "system";
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -149,39 +57,34 @@ function svgEl<K extends keyof SVGElementTagNameMap>(
   return node;
 }
 
-function codeSnippet(title: string, code: string): HTMLElement {
-  const copyStatus = el("span", { class: "meta-label", "aria-live": "polite" }, "");
-  const btn = el("button", { type: "button", class: "btn" }, "Copy");
+function copyButton(code: string): HTMLElement {
+  const status = el("span", { class: "meta-note", "aria-live": "polite" }, "");
+  const btn = el("button", { type: "button", class: "btn" }, "Copy command");
   btn.addEventListener("click", () => {
     if (navigator.clipboard?.writeText) {
       void navigator.clipboard.writeText(code).then(() => {
-        copyStatus.textContent = "Copied";
         btn.textContent = "Copied";
+        status.textContent = "Copied to clipboard";
         window.setTimeout(() => {
-          btn.textContent = "Copy";
-          copyStatus.textContent = "";
-        }, 1600);
+          btn.textContent = "Copy command";
+          status.textContent = "";
+        }, 1800);
       });
     } else {
-      copyStatus.textContent = "Clipboard unavailable";
+      status.textContent = "Clipboard access unavailable";
     }
   });
-  return el(
-    "div",
-    { class: "code-block" },
-    el(
-      "div",
-      { class: "code-block-header" },
-      el("strong", { class: "meta-label" }, title),
-      el("div", { style: "display:flex;align-items:center;gap:8px" }, copyStatus, btn),
-    ),
-    el("pre", {}, el("code", {}, code)),
-  );
+  return el("div", { style: "display:inline-flex;align-items:center;gap:8px" }, status, btn);
+}
+
+function statusBadge(label: string, tone: "pass" | "warn" | "fail"): HTMLElement {
+  const icon = tone === "pass" ? "✓" : tone === "warn" ? "!" : "×";
+  return el("span", { class: `status-badge tone-${tone}` }, `${icon} ${label}`);
 }
 
 function parseHashRoute(): SiteRoute {
   const raw = window.location.hash.replace(/^#\/?/, "").trim();
-  const hit = ROUTES.find((r) => r.id === raw);
+  const hit = NAV_ROUTES.find((r) => r.id === raw);
   return hit ? hit.id : "home";
 }
 
@@ -192,6 +95,7 @@ function navigate(route: SiteRoute): void {
     window.location.hash = targetHash;
   }
   render();
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function applyTheme(): void {
@@ -210,7 +114,7 @@ function initTheme(): void {
       themePref = saved;
     }
   } catch {
-    // ignore storage restrictions
+    // storage unavailable
   }
   applyTheme();
 }
@@ -220,13 +124,13 @@ function toggleTheme(): void {
   try {
     window.localStorage.setItem("boundparse_site_theme", themePref);
   } catch {
-    // ignore storage restrictions
+    // storage unavailable
   }
   applyTheme();
   render();
 }
 
-function fmtNum(val: number | null | undefined, unit: string): string {
+function fmtMetric(val: number | null | undefined, unit: string): string {
   if (val == null || Number.isNaN(val)) {
     return "Pending";
   }
@@ -237,13 +141,14 @@ function renderBarChartSvg(
   title: string,
   unit: string,
   items: { label: string; value: number; tone?: "accent" | "warn" | "ok" }[],
+  wide = false,
 ): HTMLElement {
-  const width = 680;
+  const width = wide ? 920 : 660;
   const rowH = 38;
-  const topPad = 18;
-  const labelW = 240;
-  const barMaxW = 310;
-  const height = topPad + items.length * rowH + 16;
+  const topPad = 14;
+  const labelW = 248;
+  const barMaxW = wide ? 540 : 290;
+  const height = topPad + items.length * rowH + 12;
   const maxVal = Math.max(1, ...items.map((i) => i.value));
 
   const svg = svgEl("svg", {
@@ -255,21 +160,21 @@ function renderBarChartSvg(
 
   items.forEach((item, idx) => {
     const y = topPad + idx * rowH;
-    const w = Math.max(4, Math.round((item.value / maxVal) * barMaxW));
+    const barW = Math.max(4, Math.round((item.value / maxVal) * barMaxW));
     const fill =
       item.tone === "warn"
-        ? "var(--warning-fg)"
+        ? "var(--warn-ink)"
         : item.tone === "ok"
-          ? "var(--success-fg)"
-          : "var(--accent-fg)";
+          ? "var(--ok-ink)"
+          : "var(--accent)";
 
     svg.append(
       svgEl(
         "text",
         {
-          x: "4",
+          x: "0",
           y: String(y + 18),
-          fill: "var(--text-primary)",
+          fill: "var(--ink-primary)",
           "font-size": "12",
           "font-family": "var(--font-sans)",
         },
@@ -278,7 +183,7 @@ function renderBarChartSvg(
       svgEl("rect", {
         x: String(labelW),
         y: String(y + 5),
-        width: String(w),
+        width: String(barW),
         height: "18",
         rx: "4",
         fill,
@@ -286,9 +191,9 @@ function renderBarChartSvg(
       svgEl(
         "text",
         {
-          x: String(labelW + w + 8),
+          x: String(labelW + barW + 8),
           y: String(y + 18),
-          fill: "var(--text-secondary)",
+          fill: "var(--ink-secondary)",
           "font-size": "12",
           "font-family": "var(--font-mono)",
         },
@@ -297,139 +202,225 @@ function renderBarChartSvg(
     );
   });
 
-  return el("div", { class: "chart-box" }, el("h3", {}, title), svg);
+  return el("div", { class: "chart-frame" }, el("h3", {}, title), svg);
+}
+
+function buildSpecimenInspector(): HTMLElement {
+  const active = SPECIMEN_CASES.find((s) => s.id === activeSpecimenId) ?? SPECIMEN_CASES[0]!;
+  const tabButtons = SPECIMEN_CASES.map((spec) => {
+    const b = el(
+      "button",
+      {
+        type: "button",
+        class: "tab-btn",
+        role: "tab",
+        "aria-selected": spec.id === active.id ? "true" : "false",
+      },
+      spec.label,
+    );
+    b.addEventListener("click", () => {
+      activeSpecimenId = spec.id;
+      render();
+    });
+    return b;
+  });
+
+  const badgeLabel =
+    active.completeness === "complete"
+      ? "Complete result"
+      : active.completeness === "partial"
+        ? "Partial (capped safely)"
+        : "Failed";
+
+  return el(
+    "aside",
+    { class: "specimen-frame", "aria-label": "Interactive extraction specimen" },
+    el(
+      "div",
+      { class: "specimen-bar" },
+      el("div", { class: "specimen-tabs", role: "tablist", "aria-label": "Sample documents" }, ...tabButtons),
+      statusBadge(badgeLabel, active.statusTone),
+    ),
+    el(
+      "div",
+      { class: "specimen-body" },
+      el(
+        "dl",
+        { class: "trace-list" },
+        el("div", { class: "trace-row" }, el("dt", { class: "trace-key" }, "Spool & hash"), el("dd", { class: "trace-val", style: "margin:0" }, `${active.filename} (sha256: ${active.sha256Prefix})`)),
+        el("div", { class: "trace-row" }, el("dt", { class: "trace-key" }, "Detected MIME"), el("dd", { class: "trace-val", style: "margin:0" }, active.detectedMime)),
+        el("div", { class: "trace-row" }, el("dt", { class: "trace-key" }, "Sandbox profile"), el("dd", { class: "trace-val", style: "margin:0" }, active.isolation)),
+        el("div", { class: "trace-row" }, el("dt", { class: "trace-key" }, "Budget trace"), el("dd", { class: "trace-val", style: "margin:0" }, active.budgetUsed)),
+        el("div", { class: "trace-row" }, el("dt", { class: "trace-key" }, "Source span"), el("dd", { class: "trace-val", style: "margin:0" }, active.locatorJson)),
+      ),
+      el("p", { class: "meta-note", style: "margin:0" }, active.diagnosticNote),
+      el("pre", { class: "specimen-preview" }, active.outputPreview),
+    ),
+  );
+}
+
+function buildQuickstartWorkbench(): HTMLElement {
+  const active = QUICKSTART_TABS.find((q) => q.id === activeQuickstartId) ?? QUICKSTART_TABS[0]!;
+  const tabs = QUICKSTART_TABS.map((q) => {
+    const b = el(
+      "button",
+      {
+        type: "button",
+        class: "tab-btn",
+        role: "tab",
+        "aria-selected": q.id === active.id ? "true" : "false",
+      },
+      q.label,
+    );
+    b.addEventListener("click", () => {
+      activeQuickstartId = q.id;
+      render();
+    });
+    return b;
+  });
+
+  return el(
+    "div",
+    { class: "code-workbench" },
+    el(
+      "div",
+      { class: "specimen-bar" },
+      el("div", { class: "specimen-tabs", role: "tablist", "aria-label": "Quickstart targets" }, ...tabs),
+      copyButton(active.code),
+    ),
+    el(
+      "div",
+      { class: "code-body" },
+      el("div", { class: "meta-note", style: "margin-bottom:8px" }, active.title),
+      el("pre", { class: "code-pre" }, el("code", {}, active.code)),
+    ),
+  );
 }
 
 function renderHome(): HTMLElement {
-  const frag = el("div");
-  const hero = el(
-    "section",
-    { class: "hero" },
-    el("h1", {}, "Document extraction with explicit resource limits and evidence."),
-    el(
-      "p",
-      {},
-      "BoundParse is an independent, Rust-native document detection, extraction, and ingestion engine. Every result carries content hashes, deterministic block IDs, page/part provenance spans, diagnostic severity codes, and an honest record of kernel-enforced resource boundaries.",
-    ),
-    el(
-      "div",
-      { class: "hero-actions" },
-      (() => {
-        const b = el("button", { type: "button", class: "btn btn-primary" }, "Install BoundParse");
-        b.addEventListener("click", () => navigate("installation"));
-        return b;
-      })(),
-      (() => {
-        const b = el("button", { type: "button", class: "btn" }, "View Benchmarks");
-        b.addEventListener("click", () => navigate("benchmarks"));
-        return b;
-      })(),
-      (() => {
-        const b = el("button", { type: "button", class: "btn" }, "Tika Migration Guide");
-        b.addEventListener("click", () => navigate("migration"));
-        return b;
-      })(),
-    ),
-  );
-  frag.append(hero);
-
-  frag.append(el("h2", {}, "Measured Release Gate Metrics"));
   const b = benchData;
-  const metricsGrid = el(
-    "div",
-    { class: "grid-3" },
-    el(
-      "div",
-      { class: "panel" },
-      el("div", { class: "meta-label" }, "Detector Accuracy (20 Legal Corpus)"),
-      el(
-        "div",
-        { class: "metric-value", "data-testid": "metric-detector" },
-        b ? `${(b.quality.detector_accuracy * 100).toFixed(1)}%` : "Pending",
-      ),
-      el("span", { class: b ? "status-pill status-pass" : "status-pill status-warn" }, b ? "Target >= 99%" : "Pending"),
-    ),
-    el(
-      "div",
-      { class: "panel" },
-      el("div", { class: "meta-label" }, "Cold CLI Detect p95 (30 runs)"),
-      el(
-        "div",
-        { class: "metric-value", "data-testid": "metric-cold-detect" },
-        b ? fmtNum(b.cold_cli.detect_pdf_ms.p95, "ms") : "Pending",
-      ),
-      el("span", { class: b ? "status-pill status-pass" : "status-pill status-warn" }, b ? "Target < 150 ms" : "Pending"),
-    ),
-    el(
-      "div",
-      { class: "panel" },
-      el("div", { class: "meta-label" }, "Supervisor Idle Memory"),
-      el(
-        "div",
-        { class: "metric-value", "data-testid": "metric-idle-rss" },
-        b ? fmtNum(b.http_service.supervisor_idle_rss_mib, "MiB") : "Pending",
-      ),
-      el("span", { class: b ? "status-pill status-pass" : "status-pill status-warn" }, b ? "Target < 50 MiB RSS" : "Pending"),
-    ),
-    el(
-      "div",
-      { class: "panel" },
-      el("div", { class: "meta-label" }, "Hostile Fixtures Contained"),
-      el(
-        "div",
-        { class: "metric-value", "data-testid": "metric-hostile" },
-        b ? `${(b.quality.hostile_contained_rate * 100).toFixed(1)}%` : "Pending",
-      ),
-      el(
-        "span",
-        { class: b ? "status-pill status-pass" : "status-pill status-warn" },
-        b ? `${b.quality.adversarial_count} adversarial inputs` : "Pending",
-      ),
-    ),
-  );
-  frag.append(metricsGrid);
+  const frag = el("div");
 
-  frag.append(el("h2", {}, "Quickstart (Offline, No JVM, No Remote Uploads)"));
+  const installBtn = el("button", { type: "button", class: "btn btn-primary" }, "Install release");
+  installBtn.addEventListener("click", () => navigate("installation"));
+
+  const benchBtn = el("button", { type: "button", class: "btn" }, "Explore benchmarks");
+  benchBtn.addEventListener("click", () => navigate("benchmarks"));
+
+  const migBtn = el("button", { type: "button", class: "btn" }, "Migrate from Tika");
+  migBtn.addEventListener("click", () => navigate("migration"));
+
   frag.append(
     el(
-      "div",
-      { class: "grid-2" },
-      codeSnippet(
-        "CLI Extraction & Doctor Probe",
-        "boundparse doctor\nboundparse detect report.pdf --format json\nboundparse extract report.pdf --format markdown --output report.md\nboundparse extract bundle.zip --embedded recursive --policy strict",
+      "section",
+      { class: "hero-split" },
+      el(
+        "div",
+        { class: "hero-copy" },
+        el("h1", {}, "Document extraction with explicit resource limits and evidence."),
+        el(
+          "p",
+          { class: "prose-lead" },
+          "BoundParse replaces opaque JVM sidecars with a Rust engine that spools bytes once, runs parsers inside a disposable Linux worker sandbox, attaches page or package locators to every block, and halts bombs or sparse sheets before they exhaust host memory.",
+        ),
+        el("div", { class: "hero-actions" }, installBtn, benchBtn, migBtn),
+        el(
+          "div",
+          { class: "hero-sublinks" },
+          el("a", { href: "https://github.com/RavaniRoshan/boundparse", target: "_blank", rel: "noreferrer" }, "GitHub Repository"),
+          el("span", { class: "meta-note" }, "MIT OR Apache-2.0"),
+          el("span", { class: "meta-note" }, "Runs offline without AI APIs or JVM"),
+        ),
       ),
-      codeSnippet(
-        "Local Isolated HTTP Service",
-        "boundparse serve --bind 127.0.0.1:8777\ncurl -sS -X POST --data-binary @report.pdf \\\n  -H 'Content-Type: application/octet-stream' \\\n  http://127.0.0.1:8777/v1/extract | jq .completeness",
-      ),
+      buildSpecimenInspector(),
     ),
   );
 
-  frag.append(el("h2", {}, "Honest Architectural Promises"));
+  // Flush hairline gate strip (no SaaS card grid)
   frag.append(
     el(
-      "div",
-      { class: "grid-2" },
+      "section",
+      { "aria-label": "Measured Quality and Resource Gates" },
       el(
         "div",
-        { class: "panel" },
-        el("h3", {}, "Disposable Worker Isolation"),
+        { class: "gate-strip" },
+        el(
+          "div",
+          { class: "gate-cell" },
+          el("div", { class: "meta-note" }, "Detector accuracy (20 legal fixtures)"),
+          el("div", { class: "gate-figure", "data-testid": "metric-detector" }, b ? `${(b.quality.detector_accuracy * 100).toFixed(1)}%` : "Pending"),
+          statusBadge(b ? "Target >= 99%" : "Pending", b ? "pass" : "warn"),
+        ),
+        el(
+          "div",
+          { class: "gate-cell" },
+          el("div", { class: "meta-note" }, "Cold CLI detect p95 (30 runs)"),
+          el("div", { class: "gate-figure", "data-testid": "metric-cold-detect" }, b ? fmtMetric(b.cold_cli.detect_pdf_ms.p95, "ms") : "Pending"),
+          statusBadge(b ? "Target < 150 ms" : "Pending", b ? "pass" : "warn"),
+        ),
+        el(
+          "div",
+          { class: "gate-cell" },
+          el("div", { class: "meta-note" }, "Supervisor idle RSS"),
+          el("div", { class: "gate-figure", "data-testid": "metric-idle-rss" }, b ? fmtMetric(b.http_service.supervisor_idle_rss_mib, "MiB") : "Pending"),
+          statusBadge(b ? `PSS ${fmtMetric(b.http_service.supervisor_idle_pss_mib, "MiB")}` : "Pending", b ? "pass" : "warn"),
+        ),
+        el(
+          "div",
+          { class: "gate-cell" },
+          el("div", { class: "meta-note" }, "Hostile fixtures contained"),
+          el("div", { class: "gate-figure", "data-testid": "metric-hostile" }, b ? `${(b.quality.hostile_contained_rate * 100).toFixed(1)}%` : "Pending"),
+          statusBadge(b ? `${b.quality.adversarial_count} adversarial inputs` : "Pending", b ? "pass" : "warn"),
+        ),
+      ),
+    ),
+  );
+
+  // Two-column editorial architectural split
+  frag.append(
+    el(
+      "section",
+      { class: "split-band" },
+      el(
+        "div",
+        { class: "split-col" },
+        el("h2", { style: "margin-top:0" }, "Isolation enforced by the kernel, reported truthfully"),
         el(
           "p",
           {},
-          "Untrusted parses spawn boundparse-worker under scrubbed FDs/env, user+network namespaces, Landlock filesystem restrictions, seccomp-bpf syscall filtering, RLIMITs, and supervisor wall-clock watchdog termination.",
+          "Every untrusted CLI, API, Python, or Node parse launches boundparse-worker with empty environment variables, read-only input descriptor inheritance, user and network namespaces, Landlock ABI 7 filesystem rules, seccomp-bpf syscall filtering, RLIMITs, and supervisor watchdog tree termination.",
+        ),
+        el(
+          "p",
+          { class: "meta-note" },
+          "When delegated cgroup v2 controls are absent on WSL2 or desktop hosts, boundparse doctor reports Unavailable rather than pretending enforcement and fails closed in hardened server mode.",
         ),
       ),
       el(
         "div",
-        { class: "panel" },
-        el("h3", {}, "No False Parity or Safety Overclaims"),
+        { class: "split-col" },
+        el("h2", { style: "margin-top:0" }, "Honest format scope and native code disclosure"),
         el(
           "p",
           {},
-          "BoundParse targets core RAG/compliance formats at 1.0 and explicitly refuses macros, JS, XXE, formula calculation, and remote URLs. Native C SQLite (bundled opt-in cache) and optional local Tesseract subprocesses are disclosed explicitly rather than claiming 100% memory safety.",
+          "Version 1.0 focuses on clean text, CSV/TSV, JSON/XML, HTML, DOCX, XLSX, PPTX, PDF text, EML, ZIP/TAR/GZIP, and PNG/JPEG metadata. Legacy OLE2, ODF, EPUB, and remote URLs are explicitly refused at 1.0 instead of shipping broken fallbacks.",
+        ),
+        el(
+          "p",
+          { class: "meta-note" },
+          "Format parsers forbid unsafe Rust, while OS sandbox shims use reviewed unsafe calls, opt-in caching bundles C libsqlite3, and opt-in --ocr runs local tesseract as an isolated external tool.",
         ),
       ),
+    ),
+  );
+
+  frag.append(
+    el(
+      "section",
+      {},
+      el("h2", {}, "Run your first bounded extraction"),
+      el("p", { class: "prose-lead" }, "Switch interfaces to copy offline commands or embed isolated extraction."),
+      buildQuickstartWorkbench(),
     ),
   );
 
@@ -437,40 +428,66 @@ function renderHome(): HTMLElement {
 }
 
 function renderInstallation(): HTMLElement {
+  const active = INSTALL_METHODS.find((m) => m.id === activeInstallId) ?? INSTALL_METHODS[0]!;
+  const buttons = INSTALL_METHODS.map((m) => {
+    const b = el(
+      "button",
+      {
+        type: "button",
+        class: "tab-btn",
+        role: "tab",
+        "aria-selected": m.id === active.id ? "true" : "false",
+      },
+      m.label,
+    );
+    b.addEventListener("click", () => {
+      activeInstallId = m.id;
+      render();
+    });
+    return b;
+  });
+
   return el(
     "div",
     {},
-    el("h1", {}, "Installation & Packaging"),
+    el("h1", {}, "Install BoundParse"),
+    el(
+      "p",
+      { class: "prose-lead" },
+      "Download prebuilt offline archives with SHA-256 checksums and SPDX SBOM, build from locked Cargo sources, or run the non-root service container.",
+    ),
     el(
       "div",
-      { class: "banner-notice" },
-      el("strong", {}, "Matched Worker Binary Requirement: "),
-      "CLI, server, Python SDK, and Node SDK require ",
-      el("code", {}, "boundparse-worker"),
-      " matching the exact build version of ",
-      el("code", {}, "boundparse"),
-      ". Package archives bundle both side-by-side; PATH injection is refused.",
+      { class: "callout-banner" },
+      el("strong", {}, "Matched worker binary policy: "),
+      "The CLI, HTTP server, Python client, and Node client require boundparse-worker matching the exact build version of boundparse. PATH lookup is refused by default to prevent binary substitution.",
     ),
-    codeSnippet(
-      "Release Archive (Linux x86_64 GNU)",
-      "tar -xzf boundparse-0.1.0-x86_64-unknown-linux-gnu.tar.gz\ncd boundparse-0.1.0-x86_64-unknown-linux-gnu\n./boundparse --version\n./boundparse doctor",
-    ),
-    codeSnippet(
-      "Build From Source (Rust >= 1.92, Edition 2024)",
-      "cargo build --release --bin boundparse --bin boundparse-worker\n./target/release/boundparse doctor\n./target/release/boundparse extract fixtures/legal/09_master_service_agreement.docx --format json",
-    ),
-    el("h2", {}, "Language SDKs & Container Image"),
     el(
       "div",
-      { class: "grid-2" },
-      codeSnippet(
-        "Python & Node Clients (Isolated Subprocess Default)",
-        "# Python\npip install ./bindings/python\n\n# Node / TypeScript\ncd bindings/node && npm run build && npm test",
+      { class: "code-workbench" },
+      el(
+        "div",
+        { class: "specimen-bar" },
+        el("div", { class: "specimen-tabs", role: "tablist", "aria-label": "Installation methods" }, ...buttons),
+        copyButton(active.command),
       ),
-      codeSnippet(
-        "Non-Root Hardened Container (deploy/Containerfile)",
-        "docker build -f deploy/Containerfile -t boundparse:0.1.0 .\ndocker run --rm -p 127.0.0.1:8777:8777 \\\n  -e BOUNPARSE_AUTH_TOKEN=replace-me boundparse:0.1.0",
+      el(
+        "div",
+        { class: "code-body" },
+        el("p", { style: "margin:0 0 10px" }, active.summary),
+        el("pre", { class: "code-pre" }, el("code", {}, active.command)),
       ),
+    ),
+    el("h2", {}, "Verify downloaded archive signature and offline provenance"),
+    el(
+      "div",
+      { class: "spec-box" },
+      el(
+        "p",
+        { style: "margin-top:0" },
+        "Linux x86_64 release artifacts include boundparse, boundparse-worker, SHA256SUMS, sbom.spdx.json, THIRD_PARTY_NOTICES.md (328 resolved crates), JSON schemas v1, and systemd/container deployment examples.",
+      ),
+      el("pre", { class: "specimen-preview" }, "sha256sum -c SHA256SUMS\n./scripts/package_release.sh"),
     ),
   );
 }
@@ -478,31 +495,46 @@ function renderInstallation(): HTMLElement {
 function renderFormats(): HTMLElement {
   const wrap = el("div");
   wrap.append(
-    el("h1", {}, "Supported Formats Matrix (1.0 Contract)"),
+    el("h1", {}, "Supported Formats Matrix"),
     el(
       "p",
-      { class: "meta-label" },
-      "Complete 1.0 contract focuses on core ingestion & compliance formats with verified limits. Legacy OLE2/ODF/EPUB/RTF/MSG are deferred to 1.x adapter gates.",
+      { class: "prose-lead" },
+      "Every adapter ships with explicit limits and provenance guarantees. Unsupported 1.x formats return typed unsupported status rather than unsafe partial reads.",
     ),
   );
 
-  const filterInput = el("input", {
-    type: "search",
-    class: "input-text",
-    value: formatFilter,
-    placeholder: "Filter formats or MIME types (e.g. pdf, docx, zip)...",
-    "aria-label": "Filter supported formats",
-  }) as HTMLInputElement;
-  filterInput.addEventListener("input", () => {
-    formatFilter = filterInput.value;
-    updateTable();
+  const tierTabs = (["all", "1.0 Stable", "1.x Expansion"] as const).map((tier) => {
+    const label = tier === "all" ? "All formats" : tier;
+    const b = el(
+      "button",
+      {
+        type: "button",
+        class: "tab-btn tab-btn-pill",
+        "aria-pressed": formatTierFilter === tier ? "true" : "false",
+      },
+      label,
+    );
+    b.addEventListener("click", () => {
+      formatTierFilter = tier;
+      render();
+    });
+    return b;
   });
 
-  const tableBody = el("tbody");
-  function updateTable(): void {
-    tableBody.replaceChildren();
+  const searchInput = el("input", {
+    type: "search",
+    class: "search-input",
+    value: formatFilter,
+    placeholder: "Search formats or MIME types (e.g. pdf, docx, zip)...",
+    "aria-label": "Filter supported formats",
+  }) as HTMLInputElement;
+
+  const tbody = el("tbody");
+  function updateRows(): void {
+    tbody.replaceChildren();
     const q = formatFilter.trim().toLowerCase();
     for (const row of FORMAT_MATRIX) {
+      if (formatTierFilter !== "all" && row.tier !== formatTierFilter) continue;
       if (
         q &&
         !row.family.toLowerCase().includes(q) &&
@@ -511,31 +543,27 @@ function renderFormats(): HTMLElement {
       ) {
         continue;
       }
-      tableBody.append(
+      tbody.append(
         el(
           "tr",
           {},
           el("td", {}, el("strong", {}, row.family)),
           el("td", {}, el("code", {}, row.mimes)),
-          el(
-            "td",
-            {},
-            el(
-              "span",
-              { class: row.tier === "1.0 Stable" ? "status-pill status-pass" : "status-pill status-warn" },
-              row.tier,
-            ),
-          ),
+          el("td", {}, statusBadge(row.tier, row.tier === "1.0 Stable" ? "pass" : "warn")),
           el("td", {}, row.contract),
           el("td", {}, row.limits),
         ),
       );
     }
   }
-  updateTable();
+  searchInput.addEventListener("input", () => {
+    formatFilter = searchInput.value;
+    updateRows();
+  });
+  updateRows();
 
   wrap.append(
-    el("div", { class: "filter-row" }, filterInput),
+    el("div", { class: "filter-toolbar" }, el("div", { class: "specimen-tabs" }, ...tierTabs), searchInput),
     el(
       "div",
       { class: "table-wrap" },
@@ -550,12 +578,12 @@ function renderFormats(): HTMLElement {
             {},
             el("th", {}, "Format"),
             el("th", {}, "MIME Types"),
-            el("th", {}, "Tier"),
-            el("th", {}, "Extraction Contract"),
-            el("th", {}, "Explicit Limits & Non-Goals"),
+            el("th", {}, "Release Tier"),
+            el("th", {}, "1.0 Extraction Contract"),
+            el("th", {}, "Explicit Limits and Non-Goals"),
           ),
         ),
-        tableBody,
+        tbody,
       ),
     ),
   );
@@ -563,125 +591,216 @@ function renderFormats(): HTMLElement {
 }
 
 function renderMigration(): HTMLElement {
+  const compareCmd = "boundparse compare --baseline tika --corpus ./fixtures/legal --report ./reports";
   return el(
     "div",
     {},
     el("h1", {}, "Migrating from Apache Tika"),
     el(
-      "div",
-      { class: "banner-notice" },
-      el("strong", {}, "Non-Affiliation Notice: "),
-      "BoundParse is an independent Rust-native extraction engine and is NOT affiliated with Apache Tika or the Apache Software Foundation. BoundParse never pretends its version is Apache Tika.",
+      "p",
+      { class: "prose-lead" },
+      "Switch existing clients incrementally using BoundParse's /compat/tika route subset paired with our offline corpus differential checker.",
     ),
-    el("h2", {}, "Pinned Apache Tika 3.3.3 Compatibility Profile (/compat/tika)"),
+    el(
+      "div",
+      { class: "callout-banner" },
+      el("strong", {}, "Independent engine notice: "),
+      "BoundParse is not affiliated with Apache Tika or the Apache Software Foundation. GET /compat/tika/version reports BoundParse honestly and lists compiled Rust adapters rather than Java class names.",
+    ),
+    el("h2", {}, "Pinned Apache Tika 3.3.3 HTTP Compatibility Subset"),
     el(
       "div",
       { class: "table-wrap" },
       el(
         "table",
         {},
-        el(
-          "thead",
-          {},
-          el("tr", {}, el("th", {}, "Upstream Route"), el("th", {}, "BoundParse Route"), el("th", {}, "Status"), el("th", {}, "Notes")),
-        ),
+        el("thead", {}, el("tr", {}, el("th", {}, "Apache Tika Route"), el("th", {}, "BoundParse Route"), el("th", {}, "Support"), el("th", {}, "Contract Behavior"))),
         el(
           "tbody",
           {},
-          el("tr", {}, el("td", {}, el("code", {}, "PUT /tika")), el("td", {}, el("code", {}, "PUT /compat/tika/tika")), el("td", {}, "Supported (subset)"), el("td", {}, "Accept text/plain or escaped safe text/html")),
-          el("tr", {}, el("td", {}, el("code", {}, "PUT /meta")), el("td", {}, el("code", {}, "PUT /compat/tika/meta")), el("td", {}, "Supported (subset)"), el("td", {}, "Returns normalized + native JSON metadata")),
-          el("tr", {}, el("td", {}, el("code", {}, "PUT /rmeta/text")), el("td", {}, el("code", {}, "PUT /compat/tika/rmeta/text")), el("td", {}, "Supported (subset)"), el("td", {}, "Recursive JSON array [root, children...] + X-BoundParse-Completeness")),
-          el("tr", {}, el("td", {}, el("code", {}, "PUT /detect/stream")), el("td", {}, el("code", {}, "PUT /compat/tika/detect/stream")), el("td", {}, "Supported"), el("td", {}, "Returns text/plain MIME identification")),
-          el("tr", {}, el("td", {}, el("code", {}, "GET /version")), el("td", {}, el("code", {}, "GET /compat/tika/version")), el("td", {}, "Honest ID"), el("td", {}, "Returns BoundParse 0.1.0 (compat=tika-3.3-subset; not Apache Tika)")),
-          el("tr", {}, el("td", {}, el("code", {}, "POST /pipes, /async, /config")), el("td", {}, el("code", {}, "Any")), el("td", {}, el("span", { class: "status-pill status-fail" }, "501 Unsupported")), el("td", {}, "Explicitly refused; no remote fetchers or dynamic caller config")),
+          el("tr", {}, el("td", {}, el("code", {}, "PUT /tika")), el("td", {}, el("code", {}, "PUT /compat/tika/tika")), el("td", {}, statusBadge("Subset", "pass")), el("td", {}, "Accept text/plain or escaped safe text/html")),
+          el("tr", {}, el("td", {}, el("code", {}, "PUT /meta")), el("td", {}, el("code", {}, "PUT /compat/tika/meta")), el("td", {}, statusBadge("Subset", "pass")), el("td", {}, "JSON object merging normalized and native metadata keys")),
+          el("tr", {}, el("td", {}, el("code", {}, "PUT /rmeta/text")), el("td", {}, el("code", {}, "PUT /compat/tika/rmeta/text")), el("td", {}, statusBadge("Subset", "pass")), el("td", {}, "Recursive JSON array [root, children...] with X-BoundParse-Completeness")),
+          el("tr", {}, el("td", {}, el("code", {}, "PUT /detect/stream")), el("td", {}, el("code", {}, "PUT /compat/tika/detect/stream")), el("td", {}, statusBadge("Supported", "pass")), el("td", {}, "Returns text/plain detected MIME media type")),
+          el("tr", {}, el("td", {}, el("code", {}, "GET /version")), el("td", {}, el("code", {}, "GET /compat/tika/version")), el("td", {}, statusBadge("Honest", "pass")), el("td", {}, "Returns BoundParse 0.1.0 (compat=tika-3.3-subset; not Apache Tika)")),
+          el("tr", {}, el("td", {}, el("code", {}, "POST /pipes, /async, /config")), el("td", {}, el("code", {}, "Any")), el("td", {}, statusBadge("501 Refused", "fail")), el("td", {}, "Rejects caller-supplied remote URLs and dynamic parser configuration")),
         ),
       ),
     ),
-    el("h2", {}, "Pre-Migration Differential Checker"),
-    codeSnippet(
-      "Run Differential Corpus Audit Before Switching",
-      "boundparse compare --baseline tika --corpus ./corpus --report ./reports",
+    el("h2", {}, "Pre-Migration Differential Triage (20 Legal Fixtures vs tika-app-3.3.3.jar)"),
+    el(
+      "div",
+      { class: "code-workbench", style: "margin-bottom:16px" },
+      el("div", { class: "specimen-bar" }, el("strong", {}, "Measure MIME and token delta on your own corpus"), copyButton(compareCmd)),
+      el("div", { class: "code-body" }, el("pre", { class: "code-pre" }, el("code", {}, compareCmd))),
     ),
     el(
-      "p",
-      {},
-      "Pinned differential check against tika-app-3.3.3.jar across the 20 synthetic legal fixtures achieved 100.0% MIME agreement (20/20) and 1.000 token F1 on plain text, UTF-16LE, TSV, XML, HTML, DOCX, XLSX, PPTX, and text PDFs, with intentional structural differences documented for Markdown, CSV, JSON, EML/ZIP headers, and raster images.",
+      "div",
+      { class: "split-band", style: "padding-top:8px;border-bottom:0" },
+      el(
+        "div",
+        { class: "spec-box" },
+        el("h3", { style: "margin-top:0" }, "100.0% MIME Agreement & 1.000 Recall Core"),
+        el("p", {}, "Matched 20/20 MIME media types and achieved 1.000 token F1 against Tika --text on plain text, UTF-16LE, TSV, XML, HTML, DOCX, XLSX, PPTX, all 3 text PDFs, and scan-only PDFs."),
+      ),
+      el(
+        "div",
+        { class: "spec-box" },
+        el("h3", { style: "margin-top:0" }, "Documented Intentional Differences"),
+        el("p", {}, "BoundParse emits structured tab-delimited cells for CSV, flattened paths for JSON, explicit [embedded: ...] headers for archives/EML while avoiding HTML duplicates in multipart/alternative, and safe ImageReference descriptors on PNG/JPEG."),
+      ),
     ),
   );
 }
 
 function renderSecurity(): HTMLElement {
+  const profiles: Record<
+    typeof selectedHostProfile,
+    { label: string; summary: string; rows: [string, string, "pass" | "warn" | "fail", string][] }
+  > = {
+    hardened: {
+      label: "Linux Hardened (delegated cgroup v2)",
+      summary: "Full kernel isolation fail-closed mode required for public or multi-tenant server deployments.",
+      rows: [
+        ["Network isolation", "Enforced", "pass", "CLONE_NEWNET user+net namespace plus seccomp socket deny"],
+        ["Filesystem jail", "Enforced", "pass", "Mount namespace + Landlock ABI 7 scratch-only ruleset"],
+        ["Syscall filter", "Enforced", "pass", "seccomp-bpf allowlist + PR_SET_NO_NEW_PRIVS"],
+        ["Memory hard cap", "Enforced", "pass", "cgroup v2 memory.max (512 MiB default) + RLIMIT_AS"],
+        ["Wall watchdog", "Enforced", "pass", "Supervisor process-group kill and scratch reap at 30 s"],
+      ],
+    },
+    standard: {
+      label: "Linux Standard (WSL2 / Desktop)",
+      summary: "Default local CLI and loopback mode when delegated cgroup v2 memory.max writes are denied by the host.",
+      rows: [
+        ["Network isolation", "Enforced", "pass", "Unprivileged user+net namespace plus seccomp socket deny"],
+        ["Filesystem jail", "Enforced", "pass", "Landlock ABI 7 confining writes exclusively to scratch dir"],
+        ["Syscall filter", "Enforced", "pass", "seccomp-bpf allowlist + PR_SET_NO_NEW_PRIVS"],
+        ["cgroup v2 memory cap", "Unavailable", "warn", "Permission denied on host cgroup; hardened server fails closed (503/exit 8)"],
+        ["RLIMIT & byte cap", "Enforced", "pass", "RLIMIT_AS/DATA + checked atomic Budget::consume counters"],
+      ],
+    },
+    desktop: {
+      label: "Windows & macOS Desktop Isolation",
+      summary: "Isolated child worker process containment explicitly marked weaker than Linux kernel namespace jails.",
+      rows: [
+        ["Scrubbed env & handles", "Enforced", "pass", "Explicit inherited file handles and cleared environment"],
+        ["Network / FS kernel jail", "Unavailable / Weak", "warn", "No Linux netns or Landlock; clearly reported by doctor endpoint"],
+        ["Process memory cap", "Enforced / Cooperative", "warn", "Win32 Job Object ProcessMemoryLimit (API compiled) / RLIMIT"],
+        ["Tree termination", "Enforced", "pass", "KILL_ON_JOB_CLOSE on Windows Job Object / killpg on macOS"],
+      ],
+    },
+  };
+
+  const activeProf = profiles[selectedHostProfile];
+  const profileBtns = (["hardened", "standard", "desktop"] as const).map((k) => {
+    const b = el(
+      "button",
+      {
+        type: "button",
+        class: "tab-btn",
+        role: "tab",
+        "aria-selected": selectedHostProfile === k ? "true" : "false",
+      },
+      profiles[k].label,
+    );
+    b.addEventListener("click", () => {
+      selectedHostProfile = k;
+      render();
+    });
+    return b;
+  });
+
   return el(
     "div",
     {},
-    el("h1", {}, "Security Architecture & Isolation Boundaries"),
+    el("h1", {}, "Security Boundaries & Isolation"),
+    el(
+      "p",
+      { class: "prose-lead" },
+      "BoundParse assumes every document is adversarial. Parsing untrusted bytes executes only inside a disposable worker process with explicit capability reporting.",
+    ),
+    el("h2", {}, "Execution Trust Pipeline"),
     el(
       "div",
-      { class: "grid-2" },
+      { class: "pipeline-strip" },
+      el("div", { class: "pipeline-stage" }, el("strong", {}, "1. Admission & Auth"), el("p", { class: "meta-note", style: "margin:6px 0 0" }, "Constant-time bearer auth and CSRF Origin check run before reading body bytes.")),
+      el("div", { class: "pipeline-stage" }, el("strong", {}, "2. Bounded Spool"), el("p", { class: "meta-note", style: "margin:6px 0 0" }, "Reads once into scratch while computing SHA-256 and BLAKE3; caps at 64 MiB.")),
+      el("div", { class: "pipeline-stage" }, el("strong", {}, "3. Supervisor Queue"), el("p", { class: "meta-note", style: "margin:6px 0 0" }, "Fair FIFO backpressure (64 queue, 4 workers default) with independent watchdog timer.")),
+      el("div", { class: "pipeline-stage" }, el("strong", {}, "4. Disposable Worker"), el("p", { class: "meta-note", style: "margin:6px 0 0" }, "Enforces namespaces, Landlock ABI 7, seccomp-bpf, and Budget::consume on reads.")),
+      el("div", { class: "pipeline-stage" }, el("strong", {}, "5. IPC Validation"), el("p", { class: "meta-note", style: "margin:6px 0 0" }, "Rejects frames > 1 MiB, cycles, path leaks, and active XSS before publication.")),
+    ),
+    el("h2", {}, "Platform Capability Matrix (Select Target Profile)"),
+    el(
+      "div",
+      { class: "code-workbench", style: "margin-bottom:20px" },
+      el("div", { class: "specimen-bar" }, el("div", { class: "specimen-tabs", role: "tablist" }, ...profileBtns)),
       el(
         "div",
-        { class: "panel" },
-        el("h2", {}, "Kernel-Enforced Worker Sandbox (Linux)"),
+        { class: "code-body" },
+        el("p", { style: "margin:0 0 12px" }, activeProf.summary),
         el(
-          "p",
-          {},
-          "Each untrusted extraction runs in disposable boundparse-worker with scrubbed environment/FDs, dedicated scratch directory, read-only input descriptor, user+network namespaces, PR_SET_NO_NEW_PRIVS, Landlock ABI 7 filesystem ruleset, seccomp-bpf allowlist, RLIMIT_*, and supervisor watchdog process-tree kill.",
-        ),
-      ),
-      el(
-        "div",
-        { class: "panel" },
-        el("h2", {}, "Honest Native/C Code & Audit Disclosure"),
-        el(
-          "p",
-          {},
-          "While parser adapters forbid unsafe Rust (#![forbid(unsafe_code)]), unsafe OS shims exist in supervisor/worker, opt-in SQLite cache bundles libsqlite3 (C), and optional --ocr spawns local tesseract. No independent third-party security audit has been performed yet.",
+          "div",
+          { class: "table-wrap" },
+          el(
+            "table",
+            {},
+            el("thead", {}, el("tr", {}, el("th", {}, "Control"), el("th", {}, "State"), el("th", {}, "Mechanism and Enforcement Truth"))),
+            el(
+              "tbody",
+              {},
+              ...activeProf.rows.map(([ctrl, state, tone, detail]) =>
+                el("tr", {}, el("td", {}, el("strong", {}, ctrl)), el("td", {}, statusBadge(state, tone)), el("td", {}, detail)),
+              ),
+            ),
+          ),
         ),
       ),
     ),
-    el("h2", {}, "Platform Capability Truth Matrix"),
     el(
       "div",
-      { class: "table-wrap" },
+      { class: "split-band", style: "border-bottom:0;padding-top:8px" },
       el(
-        "table",
-        {},
-        el(
-          "thead",
-          {},
-          el("tr", {}, el("th", {}, "Control"), el("th", {}, "Linux Hardened (cgroup v2)"), el("th", {}, "Linux WSL2 / Desktop"), el("th", {}, "Windows / macOS")),
-        ),
-        el(
-          "tbody",
-          {},
-          el("tr", {}, el("td", {}, "Network & FS Isolation"), el("td", {}, "Enforced (netns + Landlock)"), el("td", {}, "Enforced (netns + Landlock)"), el("td", {}, "Unavailable / Cooperative (marked weaker)")),
-          el("tr", {}, el("td", {}, "Syscall Filter"), el("td", {}, "Enforced (seccomp-bpf)"), el("td", {}, "Enforced (seccomp-bpf)"), el("td", {}, "N/A")),
-          el("tr", {}, el("td", {}, "Memory Cap"), el("td", {}, "Enforced (cgroup + RLIMIT)"), el("td", {}, "cgroup v2 Unavailable -> Hardened fails closed; Standard enforces RLIMIT"), el("td", {}, "Win32 Job Object (API checked) / RLIMIT")),
-          el("tr", {}, el("td", {}, "Wall Watchdog & Tree Kill"), el("td", {}, "Enforced"), el("td", {}, "Enforced"), el("td", {}, "Enforced")),
-        ),
+        "div",
+        { class: "spec-box" },
+        el("h3", { style: "margin-top:0" }, "Native & C Component Disclosure"),
+        el("p", { style: "margin-bottom:0" }, "Parsers forbid unsafe Rust, while OS shims (worker/supervisor) contain reviewed unsafe FFI, opt-in BLAKE3 SQLite cache bundles C libsqlite3, and optional --ocr spawns local tesseract. No third-party external security audit has been completed yet."),
+      ),
+      el(
+        "div",
+        { class: "spec-box" },
+        el("h3", { style: "margin-top:0" }, "Coordinated Vulnerability Disclosure"),
+        el("p", { style: "margin-bottom:0" }, "Report sandbox escapes, resource limit bypasses, XXE, XSS, or auth vulnerabilities privately to security@boundparse.dev (48-hour acknowledgment target, 90-day disclosure window)."),
       ),
     ),
-    el("p", { class: "meta-label", style: "margin-top:12px" }, "Security contact: security@boundparse.dev — zero untrusted document content logged by server or worker."),
   );
 }
 
 function renderBenchmarks(): HTMLElement {
   const wrap = el("div");
-  wrap.append(el("h1", {}, "Reproducible Benchmarks & Quality Gates"));
+  wrap.append(
+    el("h1", {}, "Reproducible Benchmarks & Quality Gates"),
+    el(
+      "p",
+      { class: "prose-lead" },
+      "All numbers on this page are loaded directly from benchmarks.json produced by scripts/run_benchmarks.py on real hardware with identical fixtures and limits.",
+    ),
+  );
 
   if (benchError) {
     wrap.append(
       el(
         "div",
-        { class: "banner-notice", "data-testid": "bench-pending" },
+        { class: "callout-banner", "data-testid": "bench-pending" },
         el("strong", {}, "Pending Benchmark Data: "),
-        `Could not load ./benchmarks.json (${benchError}). All benchmark cards remain explicitly labeled Pending until generated via scripts/run_benchmarks.py.`,
+        `Could not load ./benchmarks.json (${benchError}). All metrics stay explicitly Pending until generated on target hardware.`,
       ),
     );
     return wrap;
   }
+
   if (!benchData) {
-    wrap.append(el("p", { "data-testid": "bench-loading" }, "Pending — loading benchmarks.json..."));
+    wrap.append(el("p", { "data-testid": "bench-loading" }, "Loading benchmark artifact ./benchmarks.json..."));
     return wrap;
   }
 
@@ -695,32 +814,32 @@ function renderBenchmarks(): HTMLElement {
   wrap.append(
     el(
       "div",
-      { class: "panel panel-subtle", style: "margin-bottom:16px" },
-      el("strong", {}, "Measured Environment: "),
-      `${hw.os} (${hw.arch}) • ${hw.cpu_model} (${hw.logical_cpus} CPUs) • ${hw.ram_mib} MiB RAM • ${hw.rustc} • ${hw.boundparse} • Recorded ${hw.timestamp_utc}`,
+      { class: "spec-box", style: "margin-bottom:20px" },
+      el("strong", {}, "Measured Host & Build: "),
+      `${hw.os} (${hw.arch}), ${hw.cpu_model} (${hw.logical_cpus} CPUs), ${hw.ram_mib} MiB RAM, ${hw.rustc}, ${hw.boundparse}, recorded ${hw.timestamp_utc}`,
     ),
     el(
       "div",
-      { class: "grid-3", style: "margin-bottom:16px" },
-      el("div", { class: "panel" }, el("div", { class: "meta-label" }, "Detector Accuracy"), el("div", { class: "metric-value" }, `${(q.detector_accuracy * 100).toFixed(1)}%`), el("div", { class: "meta-label" }, `${q.legal_count} legal fixtures`)),
-      el("div", { class: "panel" }, el("div", { class: "meta-label" }, "Text / OOXML & PDF Recall"), el("div", { class: "metric-value" }, `${q.text_ooxml_token_recall.toFixed(3)} / ${q.pdf_token_recall.toFixed(3)}`), el("div", { class: "meta-label" }, "100% reviewed locators valid")),
-      el("div", { class: "panel" }, el("div", { class: "meta-label" }, "Supervisor Idle RSS / PSS"), el("div", { class: "metric-value" }, `${fmtNum(http.supervisor_idle_rss_mib, "MiB")}`), el("div", { class: "meta-label" }, `PSS: ${fmtNum(http.supervisor_idle_pss_mib, "MiB")}`)),
+      { class: "gate-strip", style: "border-top:1px solid var(--border-subtle)" },
+      el("div", { class: "gate-cell" }, el("div", { class: "meta-note" }, "Detector Accuracy"), el("div", { class: "gate-figure" }, `${(q.detector_accuracy * 100).toFixed(1)}%`), statusBadge(`${q.legal_count} legal fixtures`, "pass")),
+      el("div", { class: "gate-cell" }, el("div", { class: "meta-note" }, "OOXML / PDF Token Recall"), el("div", { class: "gate-figure" }, `${q.text_ooxml_token_recall.toFixed(3)} / ${q.pdf_token_recall.toFixed(3)}`), statusBadge("Target >= 0.98 / 0.93", "pass")),
+      el("div", { class: "gate-cell" }, el("div", { class: "meta-note" }, "1k Trusted Batch (5x)"), el("div", { class: "gate-figure" }, `${batch.batch_1k_in_process_trusted_5_runs.median_docs_per_sec} docs/s`), statusBadge(`${batch.batch_1k_in_process_trusted_5_runs.median_seconds} s median`, "pass")),
+      el("div", { class: "gate-cell" }, el("div", { class: "meta-note" }, "200 Isolated Workers (5x)"), el("div", { class: "gate-figure" }, `${batch.batch_200_isolated_workers_5_runs.median_docs_per_sec} docs/s`), statusBadge("Per-job Landlock+seccomp", "pass")),
     ),
   );
 
-  const latencyItems: { label: string; value: number; tone?: "accent" | "warn" | "ok" }[] = [
-    { label: "BoundParse Detect PDF (p50)", value: cold.detect_pdf_ms.median, tone: "ok" },
-    { label: "BoundParse Detect PDF (p95)", value: cold.detect_pdf_ms.p95, tone: "ok" },
-    { label: "BoundParse DOCX Worker (p50)", value: cold.extract_docx_isolated_ms.median, tone: "accent" },
-    { label: "BoundParse PDF Worker (p50)", value: cold.extract_pdf_isolated_ms.median, tone: "accent" },
-  ];
   wrap.append(
     el(
       "div",
-      { class: "grid-2" },
-      renderBarChartSvg("BoundParse Cold CLI & Isolated Worker Latency (30 Runs)", "ms", latencyItems),
+      { class: "chart-grid" },
+      renderBarChartSvg("Cold CLI & Isolated Worker Latency (30 Runs)", "ms", [
+        { label: "Detect PDF p50", value: cold.detect_pdf_ms.median, tone: "ok" },
+        { label: "Detect PDF p95", value: cold.detect_pdf_ms.p95, tone: "ok" },
+        { label: "Extract DOCX (isolated) p50", value: cold.extract_docx_isolated_ms.median, tone: "accent" },
+        { label: "Extract PDF (isolated) p50", value: cold.extract_pdf_isolated_ms.median, tone: "accent" },
+      ]),
       renderBarChartSvg(
-        "HTTP Isolated Worker Concurrency Throughput",
+        "HTTP Service Throughput (Isolated Workers)",
         "docs/s",
         Object.entries(http.http_isolated_worker).map(([k, v]) => ({
           label: `${k} (${v.total_docs} docs)`,
@@ -734,16 +853,16 @@ function renderBenchmarks(): HTMLElement {
   if (tika?.available && tika.docx_cold_median_ms && tika.pdf_cold_median_ms) {
     wrap.append(
       el("h2", {}, `Same-Host Cold CLI Comparison vs Apache Tika ${tika.tika_version ?? "3.3.3"}`),
-      renderBarChartSvg("Cold Process Latency (Includes JVM / Sandbox Startup)", "ms", [
-        { label: "BoundParse Isolated DOCX (p50)", value: cold.extract_docx_isolated_ms.median, tone: "ok" },
-        { label: "Apache Tika 3.3.3 DOCX CLI (p50)", value: tika.docx_cold_median_ms, tone: "warn" },
-        { label: "BoundParse Isolated PDF (p50)", value: cold.extract_pdf_isolated_ms.median, tone: "ok" },
-        { label: "Apache Tika 3.3.3 PDF CLI (p50)", value: tika.pdf_cold_median_ms, tone: "warn" },
-      ]),
+      renderBarChartSvg("Cold Process Median Latency (Includes JVM / Sandbox Startup)", "ms", [
+        { label: "BoundParse Isolated DOCX", value: cold.extract_docx_isolated_ms.median, tone: "ok" },
+        { label: "Apache Tika 3.3.3 DOCX CLI", value: tika.docx_cold_median_ms, tone: "warn" },
+        { label: "BoundParse Isolated PDF", value: cold.extract_pdf_isolated_ms.median, tone: "ok" },
+        { label: "Apache Tika 3.3.3 PDF CLI", value: tika.pdf_cold_median_ms, tone: "warn" },
+      ], true),
       el(
         "p",
-        { class: "meta-label", style: "margin-top:8px" },
-        `Peak child/process RSS observed via /usr/bin/time -f %M: BoundParse ${fmtNum(cold.extract_docx_isolated_ms.max_rss_mib_median, "MiB")} vs Tika JVM CLI ${fmtNum(tika.peak_rss_mib_median, "MiB")}. Batch throughput (5 repeats): 1,000 mixed docs in-process trusted = ${batch.batch_1k_in_process_trusted_5_runs.median_docs_per_sec} docs/s; 200 docs per-job isolated workers = ${batch.batch_200_isolated_workers_5_runs.median_docs_per_sec} docs/s.`,
+        { class: "meta-note" },
+        `Peak child RSS via /usr/bin/time -f %M: BoundParse ${fmtMetric(cold.extract_docx_isolated_ms.max_rss_mib_median, "MiB")} (DOCX) / ${fmtMetric(cold.extract_pdf_isolated_ms.max_rss_mib_median, "MiB")} (PDF) vs Tika JVM CLI ${fmtMetric(tika.peak_rss_mib_median, "MiB")}. Warm Tika Jetty server throughput under equivalent OS isolation was not tested.`,
       ),
     );
   }
@@ -752,55 +871,148 @@ function renderBenchmarks(): HTMLElement {
 }
 
 function renderDocs(): HTMLElement {
+  const schemas: Record<typeof selectedSchemaTab, { title: string; json: string }> = {
+    extraction: {
+      title: "Canonical Schema v1.0 Top-Level Envelope",
+      json: `{
+  "schema_version": "1.0",
+  "document": {
+    "id": "d0",
+    "sha256": "<64 hex>",
+    "media_type": "application/pdf",
+    "metadata": [],
+    "blocks": [ ... ]
+  },
+  "embedded": [],
+  "diagnostics": [],
+  "completeness": { "status": "complete" }
+}`,
+    },
+    block: {
+      title: "Deterministic Document Block & Table Cell",
+      json: `{
+  "id": "b0",
+  "kind": "paragraph",
+  "text": "Stipulation entered into evidentiary record.",
+  "children": [],
+  "source": [{
+    "container_path": [],
+    "locator": { "type": "pdf_page", "page": 1 },
+    "quality": "derived"
+  }]
+}`,
+    },
+    span: {
+      title: "SourceSpan & Embedded Child Record",
+      json: `{
+  "id": "e0",
+  "parent_id": "d0",
+  "display_name": "attachment.docx",
+  "original_name_b64": "YXR0YWNobWVudC5kb2N4",
+  "sha256": "<64 hex>",
+  "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "state": "complete"
+}`,
+    },
+  };
+
+  const tabBtns = (["extraction", "block", "span"] as const).map((k) => {
+    const b = el(
+      "button",
+      {
+        type: "button",
+        class: "tab-btn",
+        role: "tab",
+        "aria-selected": selectedSchemaTab === k ? "true" : "false",
+      },
+      k === "extraction" ? "Extraction v1.0" : k === "block" ? "Block DAG" : "Embedded & Spans",
+    );
+    b.addEventListener("click", () => {
+      selectedSchemaTab = k;
+      render();
+    });
+    return b;
+  });
+
+  const activeSchema = schemas[selectedSchemaTab];
+
   return el(
     "div",
     {},
-    el("h1", {}, "Architecture, Schema & CLI Reference"),
+    el("h1", {}, "Documentation & Reference"),
+    el("p", { class: "prose-lead" }, "Versioned JSON schemas, strict default resource ceilings, and CLI/HTTP contract exit codes."),
+    el(
+      "div",
+      { class: "code-workbench", style: "margin-bottom:24px" },
+      el("div", { class: "specimen-bar" }, el("div", { class: "specimen-tabs", role: "tablist" }, ...tabBtns), el("span", { class: "meta-note" }, activeSchema.title)),
+      el("div", { class: "code-body" }, el("pre", { class: "code-pre" }, el("code", {}, activeSchema.json))),
+    ),
     el("h2", {}, "Default Resource Limits (Downward-Configurable Only)"),
+    el(
+      "div",
+      { class: "table-wrap", style: "margin-bottom:24px" },
+      el(
+        "table",
+        {},
+        el("thead", {}, el("tr", {}, el("th", {}, "Limit"), el("th", {}, "Default"), el("th", {}, "Enforcement Layer"))),
+        el(
+          "tbody",
+          {},
+          el("tr", {}, el("td", {}, "Input bytes"), el("td", {}, "64 MiB"), el("td", {}, "HTTP pre-spool ceiling & single-pass Spooler")),
+          el("tr", {}, el("td", {}, "Cumulative decompressed bytes"), el("td", {}, "256 MiB"), el("td", {}, "Checked Budget across nested layers")),
+          el("tr", {}, el("td", {}, "Expansion ratio"), el("td", {}, "100:1 after 1 MiB"), el("td", {}, "Zip bomb ratio check per chunk")),
+          el("tr", {}, el("td", {}, "Embedded depth / children"), el("td", {}, "5 / 256"), el("td", {}, "Shared across recursive archives & emails")),
+          el("tr", {}, el("td", {}, "Output UTF-8 bytes / blocks"), el("td", {}, "16 MiB / 100,000"), el("td", {}, "Checked Budget + IPC frame cap (1 MiB / 20 MiB)")),
+          el("tr", {}, el("td", {}, "Per-job wall clock"), el("td", {}, "30 s (120 s opt-in OCR)"), el("td", {}, "Supervisor process-group kill / Job Object close")),
+        ),
+      ),
+    ),
+    el("h2", {}, "CLI Exit Codes & HTTP Mapping"),
     el(
       "div",
       { class: "table-wrap" },
       el(
         "table",
         {},
-        el("thead", {}, el("tr", {}, el("th", {}, "Limit"), el("th", {}, "Default Value"), el("th", {}, "Enforcement Layer"))),
+        el("thead", {}, el("tr", {}, el("th", {}, "CLI Exit"), el("th", {}, "Meaning"), el("th", {}, "HTTP Status Equivalent"))),
         el(
           "tbody",
           {},
-          el("tr", {}, el("td", {}, "Max Input Bytes"), el("td", {}, "64 MiB"), el("td", {}, "Spooler + HTTP body ceiling")),
-          el("tr", {}, el("td", {}, "Max Decompressed Bytes"), el("td", {}, "256 MiB"), el("td", {}, "Checked Budget across nested layers")),
-          el("tr", {}, el("td", {}, "Max Expansion Ratio"), el("td", {}, "100:1 after first 1 MiB"), el("td", {}, "Zip bomb ratio check")),
-          el("tr", {}, el("td", {}, "Embedded Depth / Children"), el("td", {}, "5 / 256"), el("td", {}, "Recursive container traversal")),
-          el("tr", {}, el("td", {}, "Output UTF-8 / Blocks"), el("td", {}, "16 MiB / 100,000"), el("td", {}, "Checked Budget + IPC frame cap (1 MiB / 20 MiB)")),
-          el("tr", {}, el("td", {}, "Per-Job Wall Clock"), el("td", {}, "30 s (120 s opt-in OCR)"), el("td", {}, "Supervisor watchdog process-group / Job kill")),
+          el("tr", {}, el("td", {}, el("code", {}, "0")), el("td", {}, "Complete extraction"), el("td", {}, el("code", {}, "200 OK"))),
+          el("tr", {}, el("td", {}, el("code", {}, "2")), el("td", {}, "CLI usage or invalid config"), el("td", {}, el("code", {}, "422 Unprocessable Content"))),
+          el("tr", {}, el("td", {}, el("code", {}, "3")), el("td", {}, "Unsupported media type"), el("td", {}, el("code", {}, "415 Unsupported Media Type"))),
+          el("tr", {}, el("td", {}, el("code", {}, "4")), el("td", {}, "Partial result (unless --allow-partial)"), el("td", {}, el("code", {}, "200 OK (Completeness::Partial)"))),
+          el("tr", {}, el("td", {}, el("code", {}, "6")), el("td", {}, "Resource limit or timeout reached"), el("td", {}, el("code", {}, "413 / 422 / 504"))),
+          el("tr", {}, el("td", {}, el("code", {}, "8")), el("td", {}, "Hardened isolation unavailable"), el("td", {}, el("code", {}, "503 Service Unavailable"))),
         ),
       ),
-    ),
-    el("h2", {}, "CLI Exit Codes"),
-    el(
-      "p",
-      {},
-      "0 = Success, 2 = CLI usage/config, 3 = Unsupported format, 4 = Partial (unless --allow-partial), 5 = Parse failure, 6 = Resource limit / timeout, 7 = I/O error, 8 = Hardened isolation unavailable, 9 = Internal error, 130 = Interrupted.",
     ),
   );
 }
 
 function renderChangelog(): HTMLElement {
+  const milestones: [string, string, string][] = [
+    ["M0–M2", "Core schema, policy, spooler, detector & text adapters", "Established canonical v1.0 schema, checked atomic resource counters, single-pass SHA-256/BLAKE3 spooler, bounded 64 KiB sniffing, and Plain/Markdown/CSV/JSON/XML/HTML adapters with fuzz smoke targets."],
+    ["M3–M5", "Worker sandbox, Office, PDF, Mail & Archives", "Shipped disposable worker isolation (Landlock ABI 7, seccomp-bpf, namespaces, Windows Job Object shim), DOCX/XLSX/PPTX adapters, bounded lopdf PDF extractor with scan flagging, RFC 5322 email recursion, streaming ZIP/TAR/GZIP, and PNG/JPEG metadata."],
+    ["M6–M8", "Batching, Console UI, HTTP API & Tika Compat", "Delivered deterministic batch scheduling, owner-only SQLite BLAKE3 LRU cache, embedded inspection console (/console/), hardened Axum server with checked-in OpenAPI 3.1 spec, and Apache Tika 3.3.3 compatibility adapter."],
+    ["M9–M11", "SDKs, Opt-in OCR, Benchmarks, Site & Release", "Packaged Python & Node SDKs, opt-in local Tesseract --ocr, SpooledInput prefix-cache speedup, Criterion & end-to-end benchmarks, static portal on GitHub Pages, SPDX SBOM, and offline Linux x86_64 release packaging."],
+  ];
+
   return el(
     "div",
     {},
     el("h1", {}, "Changelog"),
+    el("p", { class: "prose-lead" }, "Version v0.1.0 release candidate engineering milestones (M0–M11)."),
     el(
-      "div",
-      { class: "panel" },
-      el("h2", { style: "margin-top:0" }, "v0.1.0 (M0–M11 Initial Release Candidate)"),
-      el(
-        "ul",
-        {},
-        el("li", {}, "M0–M2: Core v1.0 schema, checked resource budget, single-pass spooler, magic/container detector, and text/CSV/JSON/XML/HTML adapters."),
-        el("li", {}, "M3–M5: Disposable isolated worker (Landlock ABI 7 + seccomp-bpf + net/user namespaces), DOCX/XLSX/PPTX/PDF adapters, recursive EML/ZIP/TAR/GZIP & PNG/JPEG metadata."),
-        el("li", {}, "M6–M8: Bounded batching, SQLite BLAKE3 opt-in cache, accessible local inspection console (/console/), hardened Axum HTTP server + OpenAPI 3.1, and Tika 3.3.3 compat routes."),
-        el("li", {}, "M9–M11: Python & Node SDKs, opt-in local Tesseract OCR (--ocr), Criterion & end-to-end benchmarks, static docs portal, release archives, checksums, and SPDX SBOM."),
+      "ol",
+      { class: "milestone-list" },
+      ...milestones.map(([tag, title, summary]) =>
+        el(
+          "li",
+          { class: "milestone-item" },
+          el("div", { class: "milestone-tag" }, tag),
+          el("div", {}, el("h3", { style: "margin:0 0 6px" }, title), el("p", { style: "margin:0;color:var(--ink-secondary)" }, summary)),
+        ),
       ),
     ),
   );
@@ -810,12 +1022,12 @@ function render(): void {
   const root = document.getElementById("site-root");
   if (!root) return;
 
-  const navBtns = ROUTES.map((r) => {
+  const navBtns = NAV_ROUTES.map((r) => {
     const b = el(
       "button",
       {
         type: "button",
-        class: "nav-btn",
+        class: "nav-item",
         ...(r.id === currentRoute ? { "aria-current": "page" } : {}),
       },
       r.label,
@@ -833,61 +1045,61 @@ function render(): void {
 
   const brandBtn = el(
     "button",
-    { type: "button", class: "brand-btn" },
+    { type: "button", class: "brand-mark" },
     el("span", {}, "BoundParse"),
-    el("span", { class: "brand-badge" }, "v0.1.0 • offline"),
+    el("span", { class: "brand-version" }, "v0.1.0"),
   );
   brandBtn.addEventListener("click", () => navigate("home"));
 
   const header = el(
     "header",
-    { class: "site-header" },
+    { class: "topbar" },
     el(
       "div",
-      { class: "header-inner" },
+      { class: "topbar-inner" },
       brandBtn,
-      el("nav", { class: "nav-links", "aria-label": "Primary Navigation" }, ...navBtns),
-      themeBtn,
+      el("nav", { class: "nav-rail", "aria-label": "Primary Navigation" }, ...navBtns),
+      el("div", { class: "utility-group" }, themeBtn),
     ),
   );
 
-  let content: HTMLElement;
+  let page: HTMLElement;
   switch (currentRoute) {
     case "home":
-      content = renderHome();
+      page = renderHome();
       break;
     case "installation":
-      content = renderInstallation();
+      page = renderInstallation();
       break;
     case "formats":
-      content = renderFormats();
+      page = renderFormats();
       break;
     case "migration":
-      content = renderMigration();
+      page = renderMigration();
       break;
     case "security":
-      content = renderSecurity();
+      page = renderSecurity();
       break;
     case "benchmarks":
-      content = renderBenchmarks();
+      page = renderBenchmarks();
       break;
     case "docs":
-      content = renderDocs();
+      page = renderDocs();
       break;
     case "changelog":
-      content = renderChangelog();
+      page = renderChangelog();
       break;
   }
 
-  const main = el("main", { id: "main-content", class: "container", tabindex: "-1" }, content);
+  const main = el("main", { id: "main-content", class: "page-shell", tabindex: "-1" }, page);
   const footer = el(
     "footer",
     { class: "site-footer" },
     el(
       "div",
       { class: "footer-inner" },
-      el("span", {}, "BoundParse — MIT OR Apache-2.0 • Independent Rust engine (not affiliated with Apache Software Foundation)."),
-      el("span", {}, "Zero CDN requests • Schema v1.0"),
+      el("span", {}, "BoundParse, MIT OR Apache-2.0, independent Rust engine (not affiliated with Apache Software Foundation)."),
+      el("span", {}, "Zero CDN dependencies, Schema v1.0"),
     ),
   );
 

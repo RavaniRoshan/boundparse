@@ -84,3 +84,26 @@ export interface BenchmarkData {
     peak_rss_mib_median?: number | null;
   };
 }
+
+export interface SpecimenCase {
+  id: string;
+  label: string;
+  filename: string;
+  detectedMime: string;
+  sha256Prefix: string;
+  isolation: string;
+  completeness: "complete" | "partial" | "failed";
+  statusTone: "pass" | "warn" | "fail";
+  budgetUsed: string;
+  locatorJson: string;
+  diagnosticNote: string;
+  outputPreview: string;
+}
+
+export interface FormatSpec {
+  family: string;
+  mimes: string;
+  tier: "1.0 Stable" | "1.x Expansion";
+  contract: string;
+  limits: string;
+}
