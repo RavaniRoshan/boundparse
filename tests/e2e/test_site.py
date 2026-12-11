@@ -95,13 +95,13 @@ def main() -> None:
 
             # Interactive specimen tabs
             page.get_by_role("tab", name="hostile_bomb.zip").click()
-            assert "expansion_ratio_exceeded" in page.locator(".specimen-frame").inner_text()
+            assert "expansion_ratio_exceeded" in page.get_by_label("Extraction specimen output").inner_text()
             page.get_by_role("tab", name="ledger.xlsx").click()
-            assert "SUM(B2:B3)" in page.locator(".specimen-frame").inner_text()
+            assert "SUM(B2:B3)" in page.get_by_label("Extraction specimen output").inner_text()
 
             # Interactive quickstart tabs
             page.get_by_role("tab", name="Rust SDK").click()
-            assert "Engine::builder()" in page.locator(".code-workbench").inner_text()
+            assert "Engine::builder()" in page.locator(".PageLayout-content").inner_text()
 
             # Skip link & theme toggle
             page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
@@ -122,13 +122,13 @@ def main() -> None:
                 page.get_by_role("button", name=route, exact=True).click()
                 if route == "Installation":
                     page.get_by_role("tab", name="Python & Node Clients").click()
-                    assert "bindings/node" in page.locator(".code-workbench").inner_text()
+                    assert "bindings/node" in page.locator(".PageLayout-content").inner_text()
                 elif route == "Formats":
                     page.get_by_label("Filter supported formats").fill("pdf")
                     assert "application/pdf" in page.locator("table").inner_text()
                     page.get_by_label("Filter supported formats").fill("")
                 elif route == "Security":
-                    page.get_by_role("tab", name="Linux Hardened (delegated cgroup v2)").click()
+                    page.get_by_role("tab", name="Linux Hardened (cgroup v2)").click()
                     assert "memory.max" in page.locator("table").inner_text()
                 elif route == "Benchmarks":
                     svg_count = page.locator("svg[role='img']").count()
@@ -137,7 +137,7 @@ def main() -> None:
                         page.screenshot(path=str(SHOT_DIR / "benchmarks_desktop.png"), full_page=True)
                 elif route == "Docs":
                     page.get_by_role("tab", name="Block DAG").click()
-                    assert '"pdf_page"' in page.locator(".code-workbench").inner_text()
+                    assert '"pdf_page"' in page.locator("pre.CodeBlock").first.inner_text()
 
             overflow_desktop = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
             assert not overflow_desktop, "Unexpected horizontal overflow at desktop 1280px"
