@@ -1,0 +1,478 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BoundParse HTTP API",
+    "description": "Trustworthy bounded document detection and extraction service",
+    "license": {
+      "name": "MIT OR Apache-2.0",
+      "identifier": "MIT OR Apache-2.0"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "tags": [],
+        "operationId": "doc_health_live",
+        "responses": {
+          "200": {
+            "description": "Service is live",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthPayload"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [],
+        "operationId": "doc_health_ready",
+        "responses": {
+          "200": {
+            "description": "Service is ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthPayload"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required hardened isolation unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/capabilities": {
+      "get": {
+        "tags": [],
+        "operationId": "doc_capabilities",
+        "responses": {
+          "200": {
+            "description": "Host isolation capabilities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilitiesApiPayload"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/detect": {
+      "post": {
+        "tags": [],
+        "operationId": "doc_detect",
+        "parameters": [
+          {
+            "name": "X-BoundParse-Filename",
+            "in": "header",
+            "description": "Optional filename hint",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Media type detection signals",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetectApiPayload"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Cross-origin rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload exceeds limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request options",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/extract": {
+      "post": {
+        "tags": [],
+        "operationId": "doc_extract",
+        "parameters": [
+          {
+            "name": "X-BoundParse-Filename",
+            "in": "header",
+            "description": "Optional filename hint",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "X-BoundParse-Mode",
+            "in": "header",
+            "description": "strict | best_effort | metadata_only",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "X-BoundParse-Recursive",
+            "in": "header",
+            "description": "true | false",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "X-BoundParse-Raw",
+            "in": "header",
+            "description": "true | false",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Extraction result JSON or rendered text/markdown",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Cross-origin rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload exceeds limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type or encrypted document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Parse failure or invalid options",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Queue full",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required isolation unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Wall time limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/formats": {
+      "get": {
+        "tags": [],
+        "operationId": "doc_formats",
+        "responses": {
+          "200": {
+            "description": "Compiled format adapters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormatsApiPayload"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiErrorEnvelope": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "request_id",
+          "retriable"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "retriable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CapabilitiesApiPayload": {
+        "type": "object",
+        "required": [
+          "platform",
+          "supports_hardened",
+          "scrubbed_env",
+          "watchdog_tree_kill",
+          "rlimit_memory_cap",
+          "cgroup_v2_memory_cap",
+          "network_namespace",
+          "filesystem_jail",
+          "syscall_filter",
+          "cooperative_budget",
+          "isolation",
+          "details"
+        ],
+        "properties": {
+          "cgroup_v2_memory_cap": {
+            "type": "string"
+          },
+          "cooperative_budget": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "filesystem_jail": {
+            "type": "string"
+          },
+          "isolation": {
+            "type": "string"
+          },
+          "network_namespace": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "rlimit_memory_cap": {
+            "type": "string"
+          },
+          "scrubbed_env": {
+            "type": "string"
+          },
+          "supports_hardened": {
+            "type": "boolean"
+          },
+          "syscall_filter": {
+            "type": "string"
+          },
+          "watchdog_tree_kill": {
+            "type": "string"
+          }
+        }
+      },
+      "DetectApiPayload": {
+        "type": "object",
+        "required": [
+          "detection",
+          "diagnostics"
+        ],
+        "properties": {
+          "detection": {},
+          "diagnostics": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "FormatsApiPayload": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "registry_digest",
+          "formats"
+        ],
+        "properties": {
+          "formats": {
+            "type": "array",
+            "items": {}
+          },
+          "registry_digest": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          }
+        }
+      },
+      "HealthPayload": {
+        "type": "object",
+        "required": [
+          "status",
+          "hardened_supported"
+        ],
+        "properties": {
+          "hardened_supported": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

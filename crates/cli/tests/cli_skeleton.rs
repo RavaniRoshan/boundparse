@@ -210,4 +210,11 @@ fn cli_batch_and_cache_commands_work_deterministically() {
         .expect("run cache purge");
     assert_eq!(purge.status.code(), Some(0));
     assert!(String::from_utf8_lossy(&purge.stdout).contains("purged=2"));
+
+    // Serve fails closed cleanly on non-loopback without bearer_token (exit code 2)
+    let bad_serve = Command::new(bin())
+        .args(["serve", "--bind", "0.0.0.0:8777"])
+        .output()
+        .expect("run serve invalid");
+    assert_eq!(bad_serve.status.code(), Some(2));
 }

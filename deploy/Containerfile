@@ -1,0 +1,15 @@
+FROM debian:bookworm-slim AS runtime
+
+RUN groupadd -g 65532 boundparse && useradd -u 65532 -g 65532 -m -s /sbin/nologin boundparse \
+    && mkdir -p /var/lib/boundparse/scratch \
+    && chown 65532:65532 /var/lib/boundparse/scratch
+
+COPY target/release/boundparse /usr/local/bin/boundparse
+COPY target/release/boundparse-worker /usr/local/bin/boundparse-worker
+COPY deploy/boundparse.toml.example /etc/boundparse/boundparse.toml
+
+USER 65532:65532
+VOLUME ["/var/lib/boundparse/scratch"]
+EXPOSE 8777
+
+ENTRYPOINT ["/usr/local/bin/boundparse", "--config", "/etc/boundparse/boundparse.toml", "serve"]

@@ -47,9 +47,9 @@
 - [x] Build accessible local inspection console (`web/console/`, embedded via `crates/console` with zero CDN, strict CSP, light/dark, WCAG 2.2 AA, Playwright XSS & keyboard tests)
 
 ## M7 — Service
-- [ ] Implement `crates/server` (`axum`, `POST /v1/detect`, `POST /v1/extract`, `GET /v1/formats`, `GET /v1/capabilities`, `/health/live`, `/health/ready`, `/metrics`)
-- [ ] Implement constant-time bearer token auth before body spool, loopback CSRF/Origin guards, queue backpressure (`429`), `413`/`415`/`422`/`503`/`504` mappings, graceful drain
-- [ ] Generate & test OpenAPI schema + hardened fail-closed deployment tests (`deploy/`)
+- [x] Implement `crates/server` (`axum`, `POST /v1/detect`, `POST /v1/extract`, `GET /v1/formats`, `GET /v1/capabilities`, `/health/live`, `/health/ready`, `/metrics`)
+- [x] Implement constant-time bearer token auth before body spool, loopback CSRF/Origin guards, queue backpressure (`429`), `413`/`415`/`422`/`503`/`504` mappings, graceful drain
+- [x] Generate & test OpenAPI schema + hardened fail-closed deployment tests (`deploy/`)
 
 ## M8 — Tika Migration
 - [ ] Implement `/compat/tika` pinned Tika 3.x subset (`PUT /tika`, `PUT /meta`, `PUT /rmeta/text`, `PUT /detect/stream`, `GET /version`, `GET /parsers/details`) + honest capability headers

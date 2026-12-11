@@ -1,0 +1,44 @@
+# BoundParse Operator Configuration (Section 7/8 production baseline)
+
+mode = "best_effort"
+# Use "hardened" on production Linux hosts with systemd cgroup v2 delegation,
+# unprivileged user/net namespaces, Landlock LSM, and seccomp enabled.
+isolation = "standard"
+
+[limits]
+max_input_bytes = 67108864         # 64 MiB
+max_decompressed_bytes = 268435456 # 256 MiB
+max_expansion_ratio = 100
+min_expansion_sample_bytes = 1048576
+max_embedded_depth = 5
+max_embedded_children = 256
+max_output_bytes = 16777216        # 16 MiB
+max_blocks = 100000
+max_structured_depth = 128
+max_structured_nodes = 1000000
+max_archive_entries = 10000
+max_pdf_pages = 500
+max_pdf_objects = 250000
+max_image_pixels = 40000000
+max_spreadsheet_cells = 1000000
+wall_time_ms = 30000
+ocr_wall_time_ms = 120000
+worker_memory_bytes = 536870912    # 512 MiB
+worker_scratch_bytes = 134217728   # 128 MiB
+max_queue_depth = 64
+max_active_workers = 4
+
+[server]
+bind = "127.0.0.1:8777"
+# Required whenever bind is non-loopback:
+# bearer_token = "replace-with-random-secret"
+compat_tika_enabled = true
+compat_root_aliases = false
+metrics_enabled = false
+allowed_origins = []
+
+[cache]
+enabled = false
+# dir = "/var/cache/boundparse"
+max_bytes = 1073741824
+ttl_seconds = 86400

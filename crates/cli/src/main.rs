@@ -630,8 +630,38 @@ fn run() -> Result<(), CliExit> {
                 }
             }
         }
+        Commands::Serve {
+            bind,
+            require_hardened,
+        } => {
+            let rt = tokio::runtime::Builder::new_multi_thread()
+                .enable_all()
+                .build()
+                .map_err(|_| CliExit::Internal)?;
+            let eng_arc = std::sync::Arc::new(engine);
+            match rt.block_on(boundparse_server::serve(
+                cfg,
+                eng_arc,
+                bind.as_deref(),
+                require_hardened,
+            )) {
+                Ok(()) => Ok(()),
+                Err(boundparse_server::ServerError::IsolationUnavailable(m)) => {
+                    write_stderr_line(&format!("hardened isolation unavailable: {m}"));
+                    Err(CliExit::IsolationUnavailable)
+                }
+                Err(boundparse_server::ServerError::Config(m)) => {
+                    write_stderr_line(&format!("server config error: {m}"));
+                    Err(CliExit::UsageOrConfig)
+                }
+                Err(boundparse_server::ServerError::Io(e)) => {
+                    write_stderr_line(&format!("server I/O error: {e}"));
+                    Err(CliExit::Io)
+                }
+            }
+        }
         _ => {
-            write_stderr_line("subcommand wired in M7-M8");
+            write_stderr_line("subcommand wired in M8");
             Err(CliExit::Unsupported)
         }
     }

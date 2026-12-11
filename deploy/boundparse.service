@@ -1,0 +1,22 @@
+[Unit]
+Description=BoundParse Bounded Document Extraction Service
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+Delegate=yes
+MemoryMax=2G
+ExecStart=/usr/local/bin/boundparse --config /etc/boundparse/boundparse.toml serve --require-hardened
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RuntimeDirectory=boundparse
+StateDirectory=boundparse
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
