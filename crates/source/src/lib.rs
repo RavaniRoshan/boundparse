@@ -38,6 +38,7 @@ pub struct SpooledInput {
     size_bytes: u64,
     sha256: String,
     blake3: String,
+    prefix_cache: Vec<u8>,
     sanitized_filename: Option<String>,
     original_filename_b64: Option<String>,
     media_type_hint: Option<String>,
@@ -97,8 +98,11 @@ impl SpooledInput {
 
     /// Read up to `max_bytes` from byte 0 of the verified handle.
     pub fn read_prefix(&mut self, max_bytes: usize) -> Result<Vec<u8>, SourceError> {
-        let mut handle = self.open_handle()?;
         let cap = (self.size_bytes as usize).min(max_bytes);
+        if self.prefix_cache.len() >= cap {
+            return Ok(self.prefix_cache[..cap].to_vec());
+        }
+        let mut handle = self.open_handle()?;
         let mut buf = vec![0u8; cap];
         let mut filled = 0usize;
         while filled < cap {
@@ -127,8 +131,22 @@ impl SpooledInput {
                 max: budget.limits().max_input_bytes,
             });
         }
+        if self.size_bytes as usize <= self.prefix_cache.len() {
+            let len = self.size_bytes as usize;
+            if embedded_depth == 0 && len > 0 {
+                budget.consume(BudgetKind::InputBytes, len as u64)?;
+            }
+            return Ok(self.prefix_cache[..len].to_vec());
+        }
         let mut handle = self.open_handle()?;
-        let mut out = Vec::with_capacity((self.size_bytes as usize).min(1024 * 1024));
+        let mut out = Vec::with_capacity((self.size_bytes as usize).min(4 * 1024 * 1024));
+        if !self.prefix_cache.is_empty() {
+            if embedded_depth == 0 {
+                budget.consume(BudgetKind::InputBytes, self.prefix_cache.len() as u64)?;
+            }
+            out.extend_from_slice(&self.prefix_cache);
+            handle.seek(SeekFrom::Start(self.prefix_cache.len() as u64))?;
+        }
         let mut chunk = [0u8; READ_CHUNK_SIZE];
         loop {
             budget.checkpoint()?;
@@ -162,10 +180,11 @@ fn read_and_hash<R: Read, W: Write>(
     mut writer: Option<&mut W>,
     max_input_bytes: u64,
     cancel: &AtomicBool,
-) -> Result<(u64, String, String), SourceError> {
+) -> Result<(u64, String, String, Vec<u8>), SourceError> {
     let mut sha = Sha256::new();
     let mut b3 = blake3::Hasher::new();
     let mut total: u64 = 0;
+    let mut prefix_cache = Vec::new();
     let mut buf = [0u8; READ_CHUNK_SIZE];
 
     loop {
@@ -193,6 +212,13 @@ fn read_and_hash<R: Read, W: Write>(
         if let Some(w) = writer.as_deref_mut() {
             w.write_all(&buf[..n])?;
         }
+        if prefix_cache.len() < READ_CHUNK_SIZE {
+            let take = n.min(READ_CHUNK_SIZE - prefix_cache.len());
+            if prefix_cache.is_empty() {
+                prefix_cache.reserve(take);
+            }
+            prefix_cache.extend_from_slice(&buf[..take]);
+        }
         sha.update(&buf[..n]);
         b3.update(&buf[..n]);
         total = next_total;
@@ -202,6 +228,7 @@ fn read_and_hash<R: Read, W: Write>(
         total,
         hex::encode(sha.finalize()),
         hex::encode(b3.finalize().as_bytes()),
+        prefix_cache,
     ))
 }
 
@@ -243,7 +270,7 @@ impl Spooler {
             Some(dir) => NamedTempFile::new_in(dir)?,
             None => NamedTempFile::new()?,
         };
-        let (total, sha256, blake3) = read_and_hash(
+        let (total, sha256, blake3, prefix_cache) = read_and_hash(
             reader,
             Some(tmp.as_file_mut()),
             limits.max_input_bytes,
@@ -259,6 +286,7 @@ impl Spooler {
             size_bytes: total,
             sha256,
             blake3,
+            prefix_cache,
             sanitized_filename,
             original_filename_b64,
             media_type_hint,
@@ -288,7 +316,7 @@ impl Spooler {
                 max: limits.max_input_bytes,
             });
         }
-        let (total, sha256, blake3) = read_and_hash(
+        let (total, sha256, blake3, prefix_cache) = read_and_hash(
             &mut file,
             Option::<&mut File>::None,
             limits.max_input_bytes,
@@ -307,6 +335,7 @@ impl Spooler {
             size_bytes: total,
             sha256,
             blake3,
+            prefix_cache,
             sanitized_filename,
             original_filename_b64,
             media_type_hint,
@@ -322,7 +351,7 @@ impl Spooler {
         cancel: &AtomicBool,
     ) -> Result<SpooledInput, SourceError> {
         file.seek(SeekFrom::Start(0))?;
-        let (total, sha256, blake3) = read_and_hash(
+        let (total, sha256, blake3, prefix_cache) = read_and_hash(
             &mut file,
             Option::<&mut File>::None,
             limits.max_input_bytes,
@@ -337,6 +366,7 @@ impl Spooler {
             size_bytes: total,
             sha256,
             blake3,
+            prefix_cache,
             sanitized_filename,
             original_filename_b64,
             media_type_hint,

@@ -33,5 +33,10 @@ thiserror = { workspace = true }
 
 [dev-dependencies]
 boundparse-normalize = { workspace = true }
+criterion = { workspace = true }
 proptest = { workspace = true }
 zip = { workspace = true }
+
+[[bench]]
+name = "parse_bench"
+harness = false

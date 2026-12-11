@@ -19,4 +19,9 @@ thiserror = { workspace = true }
 zip = { workspace = true }
 
 [dev-dependencies]
+criterion = { workspace = true }
 serde = { workspace = true }
+
+[[bench]]
+name = "detect_bench"
+harness = false

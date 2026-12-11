@@ -1,0 +1,89 @@
+{
+  "hardware": {
+    "os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "cpu_model": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "logical_cpus": 16,
+    "ram_mib": 7647.9,
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "boundparse": "boundparse 0.1.0 schema=1.0 registry=ecc31a9a0f2b4c97",
+    "timestamp_utc": "2026-12-11T15:05:23Z"
+  },
+  "quality": {
+    "legal_count": 20,
+    "detector_accuracy": 1.0,
+    "text_ooxml_token_recall": 1.0,
+    "pdf_token_recall": 1.0,
+    "table_cell_structure_rate": 1.0,
+    "locator_validity_rate": 1.0,
+    "hostile_contained_rate": 1.0,
+    "adversarial_count": 11
+  },
+  "cold_cli": {
+    "cold_runs": 30,
+    "detect_pdf_ms": {
+      "median": 3.53,
+      "p95": 3.96,
+      "p99": 4.37,
+      "max_rss_mib_median": 5.56
+    },
+    "extract_docx_isolated_ms": {
+      "median": 15.33,
+      "p95": 15.85,
+      "p99": 15.95,
+      "max_rss_mib_median": 6.05
+    },
+    "extract_pdf_isolated_ms": {
+      "median": 15.51,
+      "p95": 16.17,
+      "p99": 17.4,
+      "max_rss_mib_median": 6.07
+    }
+  },
+  "http_service": {
+    "supervisor_idle_rss_mib": 6.63,
+    "supervisor_idle_pss_mib": 4.65,
+    "http_isolated_worker": {
+      "concurrency_1": {
+        "total_docs": 12,
+        "wall_seconds": 0.166,
+        "docs_per_sec": 72.4,
+        "median_ms": 13.81,
+        "p95_ms": 14.19
+      },
+      "concurrency_4": {
+        "total_docs": 48,
+        "wall_seconds": 0.183,
+        "docs_per_sec": 262.36,
+        "median_ms": 14.17,
+        "p95_ms": 17.63
+      },
+      "concurrency_8": {
+        "total_docs": 96,
+        "wall_seconds": 0.327,
+        "docs_per_sec": 293.73,
+        "median_ms": 26.25,
+        "p95_ms": 27.59
+      }
+    }
+  },
+  "batch": {
+    "batch_1k_in_process_trusted_5_runs": {
+      "median_seconds": 0.032,
+      "median_docs_per_sec": 31392.0,
+      "peak_rss_mib": 6.92
+    },
+    "batch_200_isolated_workers_5_runs": {
+      "median_seconds": 0.622,
+      "median_docs_per_sec": 321.8
+    }
+  },
+  "tika_baseline": {
+    "available": true,
+    "tika_version": "3.3.3",
+    "cold_runs_per_file": 5,
+    "docx_cold_median_ms": 1815.7,
+    "pdf_cold_median_ms": 1996.1,
+    "peak_rss_mib_median": 176.4
+  }
+}

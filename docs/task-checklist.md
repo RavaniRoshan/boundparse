@@ -61,9 +61,9 @@
 - [x] Evaluate & implement optional local Tesseract OCR adapter behind explicit opt-in flag (`--ocr`, off by default) with bounded quality test and ADR-0011
 
 ## M10 — Polish & Performance
-- [ ] Profile & optimize copies/allocations, publish real benchmarks (`docs/benchmarks/`) comparing BoundParse vs Tika 3.3.3 / Extractous / Kreuzberg / Omniparse
-- [ ] Build static docs & landing site (`web/site/`) from real benchmark JSON & honest compatibility claims
-- [ ] Verify accessibility, privacy controls, and quality/latency/memory thresholds
+- [x] Profile & optimize copies/allocations, publish real benchmarks (`docs/benchmarks/`) comparing BoundParse vs Tika 3.3.3 / Extractous / Kreuzberg / Omniparse
+- [x] Build static docs & landing site (`web/site/`) from real benchmark JSON & honest compatibility claims
+- [x] Verify accessibility, privacy controls, and quality/latency/memory thresholds
 
 ## M11 — Release Packaging & Gates
 - [ ] Build cross-platform / release artifacts (`dist/`, Linux GNU/musl, Windows cross-check, macOS runner CI workflow `.github/workflows/`)
