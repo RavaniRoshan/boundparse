@@ -19,10 +19,10 @@
 - [x] Implement TOML config parser and `crates/cli` (`boundparse`) skeleton + exit codes (0, 2..9, 130) + golden roundtrip tests
 
 ## M2 — Detector and Text Adapters
-- [ ] Implement `crates/detector` (64 KiB sniff, magic signatures, ZIP OOXML/ODF bounded probe, BOM/UTF-16/encoding plausibility, polyglot alternative detection + diagnostics)
-- [ ] Implement `crates/parsers` internal `FormatAdapter` trait + Plain Text, Markdown, CSV/TSV, JSON, XML (no DTD/XXE/XInclude), HTML (no JS/CSS/network)
-- [ ] Implement `crates/normalize` (LF text renderer, context-escaped CommonMark Markdown renderer, HTML-escaped safe renderer, CSV formula-neutralized exporter, deterministic chunker)
-- [ ] Add fuzz smoke harness (`fuzz/`) and corpus metric checks
+- [x] Implement `crates/detector` (64 KiB sniff, magic signatures, ZIP OOXML/ODF bounded probe, BOM/UTF-16/encoding plausibility, polyglot alternative detection + diagnostics)
+- [x] Implement `crates/parsers` internal `FormatAdapter` trait + Plain Text, Markdown, CSV/TSV, JSON, XML (no DTD/XXE/XInclude), HTML (no JS/CSS/network)
+- [x] Implement `crates/normalize` (LF text renderer, context-escaped CommonMark Markdown renderer, HTML-escaped safe renderer, CSV formula-neutralized exporter, deterministic chunker)
+- [x] Add fuzz smoke harness (`fuzz/`) and corpus metric checks
 
 ## M3 — Isolation and DOCX
 - [ ] Implement `crates/worker-protocol` (length-prefixed versioned IPC frames, 1 MiB frame limit, 20 MiB stream cap, malformed/oversize/out-of-order rejection before alloc)

@@ -63,3 +63,60 @@ fn doctor_require_hardened_truthfully_checks_host_capabilities() {
         assert_eq!(hardened.status.code(), Some(8));
     }
 }
+
+#[test]
+fn detect_and_extract_m2_text_formats_and_atomic_no_overwrite() {
+    let dir = tempfile::tempdir().unwrap();
+    let md = dir.path().join("note.md");
+    std::fs::write(&md, "# Title\n\n- item one\n").unwrap();
+
+    let det = Command::new(bin())
+        .args(["detect", md.to_str().unwrap(), "--format", "json"])
+        .output()
+        .unwrap();
+    assert_eq!(det.status.code(), Some(0));
+    let det_json: serde_json::Value = serde_json::from_slice(&det.stdout).unwrap();
+    assert_eq!(det_json["detection"]["mime"], "text/markdown");
+
+    let out_file = dir.path().join("out.md");
+    let ext = Command::new(bin())
+        .args([
+            "extract",
+            md.to_str().unwrap(),
+            "--trusted-in-process",
+            "--format",
+            "markdown",
+            "--output",
+            out_file.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(ext.status.code(), Some(0));
+    assert!(
+        std::fs::read_to_string(&out_file)
+            .unwrap()
+            .contains("# Title")
+    );
+
+    // Second write without --force must fail with exit code 7 (I/O)
+    let no_force = Command::new(bin())
+        .args([
+            "extract",
+            md.to_str().unwrap(),
+            "--trusted-in-process",
+            "--output",
+            out_file.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(no_force.status.code(), Some(7));
+
+    // Formats list includes text_markdown
+    let fmts = Command::new(bin())
+        .args(["formats", "--format", "json"])
+        .output()
+        .unwrap();
+    assert_eq!(fmts.status.code(), Some(0));
+    let fmts_json: serde_json::Value = serde_json::from_slice(&fmts.stdout).unwrap();
+    assert!(!fmts_json["formats"].as_array().unwrap().is_empty());
+}

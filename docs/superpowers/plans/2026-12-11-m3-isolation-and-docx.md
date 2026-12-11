@@ -1,0 +1,11 @@
+# M3: Worker IPC Protocol, Supervisor, OS Sandbox, and DOCX Adapter Plan
+
+**Goal:** Implement the framed versioned IPC protocol (`crates/worker-protocol`), isolated worker binary (`crates/worker`), supervisor with process pool/watchdog/OS sandbox (`crates/supervisor`), and OOXML package/DOCX adapter (`crates/parser-office`), routing default CLI/SDK extraction through the isolated worker.
+
+**Architecture:** `boundparse-worker-protocol` defines length-prefixed JSON/framed messages with handshake versions, request IDs, chunk sequencing, and 1 MiB frame / 20 MiB stream caps checked BEFORE allocation. `boundparse-supervisor` spawns `boundparse-worker` with scrubbed environment/FDs, dedicated scratch directory, Linux `RLIMIT`s + Landlock + seccomp-bpf + optional namespaces (failing closed on `Hardened` if unavailable), Windows Job Objects (`cfg(windows)`), and wall-clock deadline tree kill. `boundparse-parser-office` implements a traversal-safe OOXML relationship reader and DOCX adapter (headings, paragraphs, lists, tables, headers/footers, core metadata, tracked change diagnostics).
+
+## Tasks
+- [ ] Task 1 (`crates/worker-protocol`): Versioned handshake, framed read/write (`1 MiB` frame / `20 MiB` stream caps checked before allocation), sequence validation, malformed/oversize frame rejection tests.
+- [ ] Task 2 (`crates/supervisor` + `crates/worker`): Worker binary discovery without PATH injection, scrubbed env/FD spawn, Linux Landlock + seccomp-bpf + `RLIMIT` + `PR_SET_NO_NEW_PRIVS` + net/user/pid namespace (`unshare` / `clone` where permitted) + cgroup v2 fail-closed check for `Hardened`, Windows Job Objects (`#[cfg(windows)]`), timeout process-tree kill, scratch cleanup, crash recovery tests, canary file + network denial tests.
+- [ ] Task 3 (`crates/parser-office` DOCX): Safe OOXML ZIP reader (no path traversal, no external relationship targets, bounded decompression via `Budget`), `docProps/core.xml`, `word/document.xml`, `word/header*.xml`/`footer*.xml`, headings, lists, tables, tracked changes (`w:ins`/`w:del`) diagnostics.
+- [ ] Task 4 (`crates/sdk` + `crates/cli`): Default `Engine::extract` uses `Supervisor` (`Standard` / `Hardened` profile); `boundparse extract` runs isolated worker by default (`--trusted-in-process` remains explicit opt-in); tag `v0.1.0-preview` readiness verified!

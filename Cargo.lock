@@ -330,6 +330,8 @@ dependencies = [
  "boundparse-source",
  "encoding_rs",
  "quick-xml",
+ "serde",
+ "serde_json",
  "thiserror",
  "zip",
 ]
@@ -350,6 +352,7 @@ version = "0.1.0"
 dependencies = [
  "boundparse-model",
  "boundparse-policy",
+ "serde",
  "serde_json",
  "thiserror",
 ]
@@ -421,6 +424,7 @@ dependencies = [
  "base64",
  "boundparse-detector",
  "boundparse-model",
+ "boundparse-normalize",
  "boundparse-parser-archive",
  "boundparse-parser-mail",
  "boundparse-parser-office",
@@ -429,12 +433,16 @@ dependencies = [
  "boundparse-source",
  "csv",
  "encoding_rs",
+ "hex",
  "html5ever",
  "image",
  "kamadak-exif",
+ "proptest",
  "quick-xml",
  "scraper",
+ "serde",
  "serde_json",
+ "sha2 0.10.9",
  "thiserror",
 ]
 

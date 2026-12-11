@@ -25,5 +25,12 @@ image = { workspace = true }
 kamadak-exif = { workspace = true }
 quick-xml = { workspace = true }
 scraper = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
 thiserror = { workspace = true }
+
+[dev-dependencies]
+boundparse-normalize = { workspace = true }
+proptest = { workspace = true }

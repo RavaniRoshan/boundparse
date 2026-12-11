@@ -1,11 +1,12 @@
 //! BoundParse CLI (`boundparse`).
 
-use boundparse_model::{PolicyMode, SCHEMA_VERSION_V1};
+use boundparse_model::{Completeness, ExtractOptions, InputRef, PolicyMode, SCHEMA_VERSION_V1};
+use boundparse_normalize::{render_csv, render_html, render_markdown, render_text};
 use boundparse_policy::{BoundParseConfig, CapabilityMatrix};
+use boundparse_sdk::{Engine, ExtractionError};
 use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
 use clap_complete::{Shell, generate};
-use sha2::{Digest, Sha256};
-use std::io::{self, Write};
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode as StdExitCode;
 
@@ -142,6 +143,8 @@ enum Commands {
         output: Option<PathBuf>,
         #[arg(long)]
         force: bool,
+        #[arg(long)]
+        trusted_in_process: bool,
     },
     /// List compiled format adapters and support contracts
     Formats {
@@ -194,11 +197,6 @@ enum CacheCmd {
     Purge,
 }
 
-fn registry_digest() -> String {
-    const ADAPTERS: &str = "text/plain,text/markdown,text/csv,text/tab-separated-values,application/json,application/xml,text/html,docx,xlsx,pptx,pdf,eml,zip,tar,gzip,png,jpeg";
-    hex::encode(Sha256::digest(ADAPTERS.as_bytes()))
-}
-
 fn write_stdout(data: &[u8]) -> Result<(), CliExit> {
     let mut out = io::stdout().lock();
     out.write_all(data).map_err(|_| CliExit::Io)?;
@@ -211,7 +209,6 @@ fn write_stderr_line(msg: &str) {
     let _ = writeln!(err, "{msg}");
 }
 
-#[allow(dead_code)]
 pub fn write_atomic_output(path: &Path, bytes: &[u8], force: bool) -> Result<(), CliExit> {
     if path.exists() && !force {
         write_stderr_line(&format!(
@@ -247,6 +244,76 @@ fn load_config(path: Option<&Path>) -> Result<BoundParseConfig, CliExit> {
     }
 }
 
+fn build_input_ref(
+    path: &Path,
+    filename: Option<String>,
+    max_bytes: u64,
+) -> Result<InputRef, CliExit> {
+    if path == Path::new("-") {
+        let mut buf = Vec::new();
+        let mut stdin = io::stdin().lock();
+        let mut limited = stdin.by_ref().take(max_bytes.saturating_add(1));
+        limited.read_to_end(&mut buf).map_err(|e| {
+            write_stderr_line(&format!("stdin read failed: {e}"));
+            CliExit::Io
+        })?;
+        if buf.len() as u64 > max_bytes {
+            write_stderr_line("stdin input exceeds configured max_input_bytes");
+            return Err(CliExit::LimitOrTimeout);
+        }
+        return Ok(InputRef::Bytes {
+            bytes: buf,
+            filename_hint: filename,
+            media_type_hint: None,
+        });
+    }
+    Ok(InputRef::Path {
+        path: path.to_path_buf(),
+        filename_hint: filename,
+        media_type_hint: None,
+    })
+}
+
+fn map_sdk_err(err: ExtractionError) -> CliExit {
+    write_stderr_line(&format!("error: {err}"));
+    match err {
+        ExtractionError::Input(e) => match e {
+            boundparse_source::SourceError::InputTooLarge { .. }
+            | boundparse_source::SourceError::Budget(_) => CliExit::LimitOrTimeout,
+            boundparse_source::SourceError::Cancelled => CliExit::Interrupted,
+            _ => CliExit::Io,
+        },
+        ExtractionError::Budget(_) => CliExit::LimitOrTimeout,
+        ExtractionError::Detect(_) => CliExit::Io,
+        ExtractionError::Unsupported(_) => CliExit::Unsupported,
+        ExtractionError::SecurityPolicy(_) | ExtractionError::Parse(_) => CliExit::ParseFailure,
+        ExtractionError::Policy(_) => CliExit::UsageOrConfig,
+        ExtractionError::IsolationUnavailable => CliExit::IsolationUnavailable,
+        ExtractionError::Worker(_) | ExtractionError::Model(_) => CliExit::Internal,
+    }
+}
+
+fn completeness_exit(comp: &Completeness, allow_partial: bool) -> CliExit {
+    match comp {
+        Completeness::Complete => CliExit::Success,
+        Completeness::Partial { .. } => {
+            if allow_partial {
+                CliExit::Success
+            } else {
+                CliExit::Partial
+            }
+        }
+        Completeness::Unsupported { .. } => CliExit::Unsupported,
+        Completeness::Failed { reason } => {
+            if reason.contains("limit") || reason.contains("timeout") || reason.contains("depth") {
+                CliExit::LimitOrTimeout
+            } else {
+                CliExit::ParseFailure
+            }
+        }
+    }
+}
+
 fn run() -> Result<(), CliExit> {
     let cli = match Cli::try_parse() {
         Ok(c) => c,
@@ -261,8 +328,14 @@ fn run() -> Result<(), CliExit> {
         }
     };
 
+    let cfg = load_config(cli.config.as_deref())?;
+    let engine = Engine::builder()
+        .policy(cfg.clone())
+        .build()
+        .map_err(map_sdk_err)?;
+
     if cli.show_version {
-        let digest = registry_digest();
+        let digest = engine.registry_digest();
         let line = format!(
             "boundparse {} schema={} registry={}\n",
             env!("CARGO_PKG_VERSION"),
@@ -271,8 +344,6 @@ fn run() -> Result<(), CliExit> {
         );
         return write_stdout(line.as_bytes());
     }
-
-    let _cfg = load_config(cli.config.as_deref())?;
 
     let Some(cmd) = cli.command else {
         let mut cmd = Cli::command();
@@ -335,26 +406,138 @@ fn run() -> Result<(), CliExit> {
             }
         }
         Commands::Formats { format } => {
-            let placeholder = serde_json::json!({
-                "schema_version": SCHEMA_VERSION_V1,
-                "registry_digest": registry_digest(),
-                "formats": [],
-                "status": "m1_skeleton"
-            });
+            let formats = engine.supported_formats();
             match format {
                 OutputFormat::Json => {
+                    let payload = serde_json::json!({
+                        "schema_version": SCHEMA_VERSION_V1,
+                        "registry_digest": engine.registry_digest(),
+                        "formats": formats,
+                    });
                     let mut bytes =
-                        serde_json::to_vec_pretty(&placeholder).map_err(|_| CliExit::Internal)?;
+                        serde_json::to_vec_pretty(&payload).map_err(|_| CliExit::Internal)?;
                     bytes.push(b'\n');
                     write_stdout(&bytes)
                 }
-                _ => write_stdout(
-                    b"BoundParse format registry initialized (adapters populate in M2-M5)\n",
-                ),
+                _ => {
+                    let mut out = String::new();
+                    for f in formats {
+                        out.push_str(&format!(
+                            "{} [{}]: {}\n",
+                            f.id,
+                            f.media_types.join(", "),
+                            f.contract_summary
+                        ));
+                    }
+                    write_stdout(out.as_bytes())
+                }
             }
         }
+        Commands::Detect {
+            input,
+            filename,
+            format,
+        } => {
+            let inp = build_input_ref(&input, filename, cfg.limits.max_input_bytes)?;
+            let (det, diags) = engine.detect(inp).map_err(map_sdk_err)?;
+            match format {
+                OutputFormat::Json => {
+                    let payload = serde_json::json!({
+                        "detection": det,
+                        "diagnostics": diags,
+                    });
+                    let mut bytes =
+                        serde_json::to_vec_pretty(&payload).map_err(|_| CliExit::Internal)?;
+                    bytes.push(b'\n');
+                    write_stdout(&bytes)
+                }
+                _ => write_stdout(format!("{}\n", det.mime).as_bytes()),
+            }
+        }
+        Commands::Extract {
+            input,
+            filename,
+            format,
+            output,
+            force,
+            embedded,
+            policy,
+            allow_partial,
+            raw,
+            trusted_in_process,
+        } => {
+            if !trusted_in_process {
+                write_stderr_line(
+                    "isolated worker execution is wired in M3; pass --trusted-in-process for local trusted M2 testing",
+                );
+                return Err(CliExit::IsolationUnavailable);
+            }
+            let inp = build_input_ref(&input, filename, cfg.limits.max_input_bytes)?;
+            let opts = ExtractOptions {
+                mode: policy.map(Into::into).unwrap_or(cfg.mode),
+                recursive: matches!(embedded, EmbeddedOpt::Recursive),
+                include_raw_text: raw,
+                include_operational: true,
+                ..Default::default()
+            };
+            let ext = engine
+                .extract_local_trusted(inp, &opts)
+                .map_err(map_sdk_err)?;
+            let rendered: Vec<u8> = match format {
+                OutputFormat::Json => {
+                    let mut b = serde_json::to_vec_pretty(&ext).map_err(|_| CliExit::Internal)?;
+                    b.push(b'\n');
+                    b
+                }
+                OutputFormat::Text => render_text(&ext).into_bytes(),
+                OutputFormat::Markdown => render_markdown(&ext).into_bytes(),
+                OutputFormat::Html => render_html(&ext).into_bytes(),
+                OutputFormat::Csv => render_csv(&ext, raw).into_bytes(),
+            };
+            if let Some(out_path) = output {
+                write_atomic_output(&out_path, &rendered, force)?;
+            } else {
+                write_stdout(&rendered)?;
+            }
+            let code = completeness_exit(&ext.completeness, allow_partial);
+            if code == CliExit::Success {
+                Ok(())
+            } else {
+                Err(code)
+            }
+        }
+        Commands::Inspect {
+            input,
+            output,
+            force,
+            trusted_in_process,
+        } => {
+            if !trusted_in_process {
+                write_stderr_line(
+                    "isolated worker execution is wired in M3; pass --trusted-in-process for local trusted M2 testing",
+                );
+                return Err(CliExit::IsolationUnavailable);
+            }
+            let inp = build_input_ref(&input, None, cfg.limits.max_input_bytes)?;
+            let opts = ExtractOptions {
+                include_operational: true,
+                recursive: true,
+                ..Default::default()
+            };
+            let ext = engine
+                .extract_local_trusted(inp, &opts)
+                .map_err(map_sdk_err)?;
+            let mut b = serde_json::to_vec_pretty(&ext).map_err(|_| CliExit::Internal)?;
+            b.push(b'\n');
+            if let Some(out_path) = output {
+                write_atomic_output(&out_path, &b, force)?;
+            } else {
+                write_stdout(&b)?;
+            }
+            Ok(())
+        }
         _ => {
-            write_stderr_line("subcommand wired in later milestone (M2-M8)");
+            write_stderr_line("subcommand wired in later milestone (M3-M8)");
             Err(CliExit::Unsupported)
         }
     }
