@@ -1,0 +1,102 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/model",
+    "crates/policy",
+    "crates/source",
+    "crates/detector",
+    "crates/parsers",
+    "crates/parser-office",
+    "crates/parser-pdf",
+    "crates/parser-mail",
+    "crates/parser-archive",
+    "crates/normalize",
+    "crates/worker-protocol",
+    "crates/supervisor",
+    "crates/worker",
+    "crates/sdk",
+    "crates/console",
+    "crates/server",
+    "crates/cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/boundparse/boundparse"
+homepage = "https://boundparse.dev"
+authors = ["BoundParse Contributors"]
+
+[workspace.lints.rust]
+missing_docs = "allow"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+print_stdout = "deny"
+print_stderr = "deny"
+dbg_macro = "deny"
+
+[workspace.dependencies]
+# Internal workspace crates
+boundparse-model = { path = "crates/model" }
+boundparse-policy = { path = "crates/policy" }
+boundparse-source = { path = "crates/source" }
+boundparse-detector = { path = "crates/detector" }
+boundparse-parsers = { path = "crates/parsers" }
+boundparse-parser-office = { path = "crates/parser-office" }
+boundparse-parser-pdf = { path = "crates/parser-pdf" }
+boundparse-parser-mail = { path = "crates/parser-mail" }
+boundparse-parser-archive = { path = "crates/parser-archive" }
+boundparse-normalize = { path = "crates/normalize" }
+boundparse-worker-protocol = { path = "crates/worker-protocol" }
+boundparse-supervisor = { path = "crates/supervisor" }
+boundparse-sdk = { path = "crates/sdk" }
+boundparse-console = { path = "crates/console" }
+boundparse-server = { path = "crates/server" }
+
+# Verified external dependencies (M0 audited)
+axum = "0.8.9"
+base64 = "0.22.1"
+blake3 = "1.8.9"
+bytes = "1.12.2"
+calamine = "0.40.0"
+clap = { version = "4.6.10", features = ["derive"] }
+clap_complete = "4.6"
+criterion = "0.8.2"
+csv = "1.4.0"
+encoding_rs = "0.8.44"
+flate2 = "1.1.11"
+hex = "0.4.3"
+html5ever = "0.26.0"
+http = "1.6.0"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+kamadak-exif = "0.5.5"
+landlock = "0.4.8"
+lopdf = "0.48.0"
+mailparse = "0.19.0"
+nix = { version = "0.32.0", features = ["process", "signal", "resource", "sched", "fs"] }
+proptest = "1.12.0"
+quick-xml = "0.42.0"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+rustix = { version = "1.1.6", features = ["process", "fs", "thread", "time"] }
+schemars = "1.2.3"
+scraper = "0.18.1"
+seccompiler = "0.5.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10.9"
+subtle = "2.6.1"
+tar = "0.4.46"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "process", "io-util", "fs"] }
+toml = "0.9"
+tower = "0.5.3"
+tower-http = { version = "0.7.1", features = ["limit", "trace", "set-header"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["fmt", "json", "env-filter"] }
+utoipa = { version = "6.0.0", features = ["axum_extras"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Security"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }

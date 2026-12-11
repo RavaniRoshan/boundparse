@@ -1,0 +1,30 @@
+[package]
+name = "boundparse-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axum = { workspace = true }
+boundparse-console = { workspace = true }
+boundparse-model = { workspace = true }
+boundparse-normalize = { workspace = true }
+boundparse-policy = { workspace = true }
+boundparse-sdk = { workspace = true }
+boundparse-source = { workspace = true }
+boundparse-supervisor = { workspace = true }
+bytes = { workspace = true }
+http = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+subtle = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }

@@ -1,0 +1,22 @@
+[package]
+name = "boundparse-parser-archive"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+boundparse-detector = { workspace = true }
+boundparse-model = { workspace = true }
+boundparse-policy = { workspace = true }
+boundparse-source = { workspace = true }
+flate2 = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+tar = { workspace = true }
+thiserror = { workspace = true }
+zip = { workspace = true }

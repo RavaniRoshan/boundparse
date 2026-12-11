@@ -1,0 +1,3 @@
+Item,Description,Formula,Amount
+1,"Escrow, Phase 1","=SUM(D2:D3)",1500
+2,"Audit Fee","=100+50",150

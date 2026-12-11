@@ -1,0 +1,18 @@
+[package]
+name = "boundparse-parser-pdf"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+boundparse-model = { workspace = true }
+boundparse-policy = { workspace = true }
+boundparse-source = { workspace = true }
+encoding_rs = { workspace = true }
+flate2 = { workspace = true }
+lopdf = { workspace = true }
+thiserror = { workspace = true }

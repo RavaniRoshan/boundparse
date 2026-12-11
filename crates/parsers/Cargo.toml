@@ -1,0 +1,29 @@
+[package]
+name = "boundparse-parsers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+boundparse-detector = { workspace = true }
+boundparse-model = { workspace = true }
+boundparse-parser-archive = { workspace = true }
+boundparse-parser-mail = { workspace = true }
+boundparse-parser-office = { workspace = true }
+boundparse-parser-pdf = { workspace = true }
+boundparse-policy = { workspace = true }
+boundparse-source = { workspace = true }
+csv = { workspace = true }
+encoding_rs = { workspace = true }
+html5ever = { workspace = true }
+image = { workspace = true }
+kamadak-exif = { workspace = true }
+quick-xml = { workspace = true }
+scraper = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

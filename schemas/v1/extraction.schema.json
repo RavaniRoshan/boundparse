@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boundparse.dev/schemas/v1/extraction.schema.json",
+  "title": "BoundParse Extraction Result v1.0",
+  "type": "object",
+  "required": ["schema_version", "document", "embedded", "diagnostics", "completeness"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "document": {
+      "$ref": "#/$defs/Document"
+    },
+    "embedded": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Embedded" }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Diagnostic" }
+    },
+    "completeness": {
+      "$ref": "#/$defs/Completeness"
+    },
+    "operational": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/OperationalEnvelope" }
+      ]
+    }
+  },
+  "$defs": {
+    "Document": {
+      "type": "object",
+      "required": ["id", "sha256", "media_type", "metadata", "blocks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "media_type": { "type": "string", "minLength": 1 },
+        "metadata": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/MetadataEntry" }
+        },
+        "blocks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Block" }
+        }
+      }
+    },
+    "MetadataEntry": {
+      "type": "object",
+      "required": ["namespace", "key", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "namespace": { "type": "string" },
+        "key": { "type": "string" },
+        "value": { "type": "string" },
+        "unit": { "type": ["string", "null"] },
+        "raw": { "type": ["string", "null"] }
+      }
+    },
+    "Block": {
+      "type": "object",
+      "required": ["id", "kind", "children", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "$ref": "#/$defs/BlockKind" },
+        "text": { "type": ["string", "null"] },
+        "table": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/TableCellData" }
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SourceSpan" }
+        }
+      }
+    },
+    "BlockKind": {
+      "oneOf": [
+        { "type": "string", "enum": ["document", "paragraph", "list_item", "code", "table", "row", "cell", "image_reference", "separator", "quote"] },
+        {
+          "type": "object",
+          "required": ["heading"],
+          "additionalProperties": false,
+          "properties": {
+            "heading": {
+              "type": "object",
+              "required": ["level"],
+              "additionalProperties": false,
+              "properties": {
+                "level": { "type": "integer", "minimum": 1, "maximum": 6 }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "TableCellData": {
+      "type": "object",
+      "required": ["row", "col", "row_span", "col_span", "raw_display"],
+      "additionalProperties": false,
+      "properties": {
+        "row": { "type": "integer", "minimum": 0 },
+        "col": { "type": "integer", "minimum": 0 },
+        "row_span": { "type": "integer", "minimum": 1 },
+        "col_span": { "type": "integer", "minimum": 1 },
+        "raw_display": { "type": "string" },
+        "typed_value": { "type": ["string", "null"] },
+        "formula": { "type": ["string", "null"] },
+        "cached_value": { "type": ["string", "null"] }
+      }
+    },
+    "SourceSpan": {
+      "type": "object",
+      "required": ["container_path", "locator", "quality"],
+      "additionalProperties": false,
+      "properties": {
+        "container_path": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "locator": { "$ref": "#/$defs/Locator" },
+        "quality": {
+          "type": "string",
+          "enum": ["exact", "derived", "approximate", "unavailable"]
+        }
+      }
+    },
+    "Locator": {
+      "type": "object",
+      "required": ["type"],
+      "oneOf": [
+        {
+          "properties": {
+            "type": { "const": "byte_range" },
+            "projection": { "type": "string" },
+            "start": { "type": "integer", "minimum": 0 },
+            "end": { "type": "integer", "minimum": 0 }
+          },
+          "required": ["type", "projection", "start", "end"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "type": { "const": "pdf_page" },
+            "page": { "type": "integer", "minimum": 1 },
+            "bbox": {
+              "type": ["array", "null"],
+              "items": { "type": "number" },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": ["type", "page"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "type": { "const": "xml_part" },
+            "part": { "type": "string" },
+            "element_path": { "type": "string" }
+          },
+          "required": ["type", "part", "element_path"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "type": { "const": "spreadsheet_cell_range" },
+            "sheet": { "type": "string" },
+            "start_row": { "type": "integer", "minimum": 0 },
+            "start_col": { "type": "integer", "minimum": 0 },
+            "end_row": { "type": "integer", "minimum": 0 },
+            "end_col": { "type": "integer", "minimum": 0 }
+          },
+          "required": ["type", "sheet", "start_row", "start_col", "end_row", "end_col"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "type": { "const": "slide_index" },
+            "slide": { "type": "integer", "minimum": 1 },
+            "shape_id": { "type": ["string", "null"] }
+          },
+          "required": ["type", "slide"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "type": { "const": "mail_part" },
+            "part_id": { "type": "string" },
+            "header_or_section": { "type": ["string", "null"] }
+          },
+          "required": ["type", "part_id"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "type": { "const": "unknown" },
+            "reason": { "type": "string" }
+          },
+          "required": ["type", "reason"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Embedded": {
+      "type": "object",
+      "required": ["id", "parent_id", "sanitized_name", "original_name_bytes_b64", "media_type", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "parent_id": { "type": "string" },
+        "sanitized_name": { "type": "string" },
+        "original_name_bytes_b64": { "type": "string" },
+        "sha256": { "type": ["string", "null"] },
+        "media_type": { "type": ["string", "null"] },
+        "state": {
+          "type": "string",
+          "enum": ["extracted", "partial", "unsupported", "failed", "skipped"]
+        },
+        "reason": { "type": ["string", "null"] },
+        "document": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/Document" }
+          ]
+        }
+      }
+    },
+    "Diagnostic": {
+      "type": "object",
+      "required": ["code", "severity", "stage", "message", "retriable"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string" },
+        "severity": { "type": "string", "enum": ["info", "warning", "error"] },
+        "stage": { "type": "string" },
+        "message": { "type": "string" },
+        "locator": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/Locator" }
+          ]
+        },
+        "retriable": { "type": "boolean" }
+      }
+    },
+    "Completeness": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": { "status": { "const": "complete" } }
+        },
+        {
+          "type": "object",
+          "required": ["status", "reasons"],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "const": "partial" },
+            "reasons": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "const": "unsupported" },
+            "reason": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "const": "failed" },
+            "reason": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "OperationalEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "job_id": { "type": "string" },
+        "elapsed_ms": { "type": "integer", "minimum": 0 },
+        "peak_memory_bytes": { "type": ["integer", "null"] },
+        "bytes_read": { "type": "integer", "minimum": 0 },
+        "decompressed_bytes": { "type": "integer", "minimum": 0 },
+        "exit_reason": { "type": "string" },
+        "isolation_level": { "type": "string" },
+        "parser_version": { "type": "string" },
+        "policy_hash": { "type": "string" }
+      }
+    }
+  }
+}

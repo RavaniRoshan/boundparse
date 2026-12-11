@@ -1,0 +1,71 @@
+# BoundParse Master Task Checklist (M0–M11)
+
+## M0 — Research & Spikes
+- [x] Initialize repository, `.gitignore`, `AGENTS.md`, `rust-toolchain.toml` (`1.99.0`)
+- [x] Verify candidate public brand name (`BoundParse` / `boundparse`) across crates.io, PyPI, npm, GitHub, and web search
+- [x] Verify upstream references R1–R17, pin exact versions/tags (`apache/tika` 3.3.3 & 4.3.0, `xberg-io/xberg` v1.5.5, `kreuzberg` 4.10.4, `yobix-ai/extractous` v0.3.0, `omniparse` 0.6.8, `docling` 2.158.0, `unstructured` 0.27.39)
+- [x] Generate 20 legal baseline fixtures + 11 adversarial fixtures + `fixtures/manifest.json`
+- [x] Complete M0 baseline harness measurements (Tika 3.3.3, Extractous 0.3.0, Kreuzberg 4.10.4, Omniparse 0.6.8)
+- [x] Complete M0 PDF reader spike (`lopdf` vs `pdf_oxide` vs `oxidize-pdf` vs `hayro-syntax`)
+- [x] Complete M0 Linux sandbox & Windows Job Object capability probes (namespaces, Landlock ABI 7, seccomp, RLIMITs, cgroup v2 probe)
+- [x] Author ADRs `ADR-0001` through `ADR-0008` in `docs/adr/`
+- [x] Author `docs/security/threat-model.md` and perform self-review
+- [x] Create full `Cargo.toml` workspace skeleton across all `crates/*` and verify `cargo check --workspace` + `cargo test --workspace`
+
+## M1 — Model and Inputs
+- [ ] Implement `crates/model` (v1.0 schema, deterministic IDs, `Document`, `Block`, `SourceSpan`, `Locator`, `EvidenceQuality`, `Completeness`, `Diagnostic`, `MetadataEntry`, `Embedded`, `OperationalEnvelope`, JSON Schema in `schemas/v1/`)
+- [ ] Implement `crates/policy` (checked `Budget`, `PolicyMode`, `Limits`, `PolicySnapshot`, `PolicyHash`, `CapabilityMatrix`)
+- [ ] Implement `crates/source` (single-pass bounded spooling, streaming SHA-256 + BLAKE3, verified file handle without path re-resolution, short-read/oversize cleanup)
+- [ ] Implement TOML config parser and `crates/cli` (`boundparse`) skeleton + exit codes (0, 2..9, 130) + golden roundtrip tests
+
+## M2 — Detector and Text Adapters
+- [ ] Implement `crates/detector` (64 KiB sniff, magic signatures, ZIP OOXML/ODF bounded probe, BOM/UTF-16/encoding plausibility, polyglot alternative detection + diagnostics)
+- [ ] Implement `crates/parsers` internal `FormatAdapter` trait + Plain Text, Markdown, CSV/TSV, JSON, XML (no DTD/XXE/XInclude), HTML (no JS/CSS/network)
+- [ ] Implement `crates/normalize` (LF text renderer, context-escaped CommonMark Markdown renderer, HTML-escaped safe renderer, CSV formula-neutralized exporter, deterministic chunker)
+- [ ] Add fuzz smoke harness (`fuzz/`) and corpus metric checks
+
+## M3 — Isolation and DOCX
+- [ ] Implement `crates/worker-protocol` (length-prefixed versioned IPC frames, 1 MiB frame limit, 20 MiB stream cap, malformed/oversize/out-of-order rejection before alloc)
+- [ ] Implement `crates/worker` + `crates/supervisor` (process pool/per-job isolation, OS sandbox profiles, deadline watchdog, tree kill, scratch cleanup, `doctor --require-hardened`)
+- [ ] Implement OOXML package/relationship reader (`[Content_Types].xml`, traversal & external target rejection) + DOCX adapter (`crates/parser-office`)
+- [ ] Run canary file outside sandbox, network denial, timeout kill, and crash recovery tests
+
+## M4 — Office & PDF
+- [ ] Implement XLSX adapter (sheets, shared strings, formulas as literal, cached values, merged cells, 1900/1904 dates, sparse cell coordinate cap)
+- [ ] Implement PPTX adapter (relationship slide order, text shapes, speaker notes, slide+shape locators)
+- [ ] Implement PDF adapter (`crates/parser-pdf`) with page provenance, metadata, scan detection (`ocr_required`), encryption refusal, malformed/font diagnostics, object/stream limits
+
+## M5 — Recursive Formats
+- [ ] Implement EML adapter (`crates/parser-mail`) with RFC headers, multipart alternative preference, sanitized HTML fallback, attachment graph
+- [ ] Implement ZIP/TAR/GZIP adapter (`crates/parser-archive`) with streaming enumeration, zip-bomb ratio enforcement, traversal/symlink/device rejection, shared budget
+- [ ] Implement PNG/JPEG image metadata & pixel-bound adapter (no OCR by default)
+- [ ] Verify deterministic recursive `Embedded` graph invariants (acyclic, valid IDs, explicit child states)
+
+## M6 — Batch and Local Console
+- [ ] Implement batch scheduler (`boundparse batch`), deterministic JSONL ordering, per-item exit codes
+- [ ] Implement optional opt-in BLAKE3 + SQLite (`rusqlite`) cache with owner-only perms, atomic writes, `cache prune`
+- [ ] Build accessible local inspection console (`web/console/`, embedded via `crates/console` with zero CDN, strict CSP, light/dark, WCAG 2.2 AA, Playwright XSS & keyboard tests)
+
+## M7 — Service
+- [ ] Implement `crates/server` (`axum`, `POST /v1/detect`, `POST /v1/extract`, `GET /v1/formats`, `GET /v1/capabilities`, `/health/live`, `/health/ready`, `/metrics`)
+- [ ] Implement constant-time bearer token auth before body spool, loopback CSRF/Origin guards, queue backpressure (`429`), `413`/`415`/`422`/`503`/`504` mappings, graceful drain
+- [ ] Generate & test OpenAPI schema + hardened fail-closed deployment tests (`deploy/`)
+
+## M8 — Tika Migration
+- [ ] Implement `/compat/tika` pinned Tika 3.x subset (`PUT /tika`, `PUT /meta`, `PUT /rmeta/text`, `PUT /detect/stream`, `GET /version`, `GET /parsers/details`) + honest capability headers
+- [ ] Implement differential test suite against `tika-app-3.3.3.jar` / `tika-server` and `boundparse compare` / migration checker + `docs/compatibility/tika-migration.md`
+
+## M9 — Bindings & Optional OCR
+- [ ] Implement Python SDK (`bindings/python/`, `maturin`/PyO3 + isolated worker path by default) and run contract tests
+- [ ] Implement TypeScript/Node SDK (`bindings/node/`, isolated worker subprocess/HTTP client + optional napi-rs evaluation) and run contract tests
+- [ ] Evaluate & implement optional local Tesseract OCR adapter behind explicit opt-in flag (`--ocr`, off by default) with bounded quality test or record exact status
+
+## M10 — Polish & Performance
+- [ ] Profile & optimize copies/allocations, publish real benchmarks (`docs/benchmarks/`) comparing BoundParse vs Tika 3.3.3 / Extractous / Kreuzberg / Omniparse
+- [ ] Build static docs & landing site (`web/site/`) from real benchmark JSON & honest compatibility claims
+- [ ] Verify accessibility, privacy controls, and quality/latency/memory thresholds
+
+## M11 — Release Packaging & Gates
+- [ ] Build cross-platform / release artifacts (`dist/`, Linux GNU/musl, Windows cross-check, macOS runner CI workflow `.github/workflows/`)
+- [ ] Generate SPDX/CycloneDX SBOM, SHA-256 checksums, dependency license inventory, vulnerability audit
+- [ ] Complete final whole-branch security & code review, verify zero release blockers, finalize `docs/implementation-status.md`

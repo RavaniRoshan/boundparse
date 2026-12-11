@@ -1,0 +1,29 @@
+[package]
+name = "boundparse-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "boundparse"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+boundparse-model = { workspace = true }
+boundparse-normalize = { workspace = true }
+boundparse-policy = { workspace = true }
+boundparse-sdk = { workspace = true }
+boundparse-server = { workspace = true }
+boundparse-source = { workspace = true }
+boundparse-supervisor = { workspace = true }
+clap = { workspace = true }
+clap_complete = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

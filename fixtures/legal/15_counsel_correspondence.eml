@@ -1,0 +1,26 @@
+From: counsel@example.org
+To: compliance@example.org
+Subject: Exhibit Submission
+Date: Fri, 11 Dec 2026 10:00:00 +0000
+Message-ID: <msg-01@example.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MIXEDBOUND"
+
+--MIXEDBOUND
+Content-Type: multipart/alternative; boundary="ALTBOUND"
+
+--ALTBOUND
+Content-Type: text/plain; charset=utf-8
+
+Please find the enclosed plain text exhibit notice.
+--ALTBOUND
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Please find the enclosed <b>HTML</b> exhibit notice.</p><script>alert(1)</script></body></html>
+--ALTBOUND--
+--MIXEDBOUND
+Content-Type: text/plain; name="exhibit.txt"
+Content-Disposition: attachment; filename="exhibit.txt"
+
+Attached evidence item 42.
+--MIXEDBOUND--

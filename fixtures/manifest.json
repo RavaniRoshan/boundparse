@@ -1,0 +1,599 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "scripts/generate_fixtures.py",
+  "fixture_count": 31,
+  "legal_baseline_count": 20,
+  "adversarial_count": 11,
+  "items": [
+    {
+      "id": "01_contract_summary",
+      "path": "fixtures/legal/01_contract_summary.txt",
+      "category": "legal_baseline",
+      "size_bytes": 179,
+      "sha256": "72ed96b3fedb3e8691b9c2fb609345166306e0685637d7c5646db2e49c1924fe",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "text/plain",
+      "expected_tokens": [
+        "MUTUAL",
+        "NON-DISCLOSURE",
+        "Confidential",
+        "Representative"
+      ],
+      "expected_metadata": {
+        "line_count": 6
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "02_policy_utf16le",
+      "path": "fixtures/legal/02_policy_utf16le.txt",
+      "category": "legal_baseline",
+      "size_bytes": 108,
+      "sha256": "5b963a22b2604e5976fc2767f26ccb1966eb04dcf016c84a92ff696179ba16ee",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "text/plain",
+      "expected_tokens": [
+        "COMPLIANCE",
+        "POLICY",
+        "Retain",
+        "seven"
+      ],
+      "expected_metadata": {
+        "encoding": "utf-16le"
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "03_clause_notes",
+      "path": "fixtures/legal/03_clause_notes.md",
+      "category": "legal_baseline",
+      "size_bytes": 121,
+      "sha256": "288f54e680eadd37464c164306b755ae85f8faf662c3bb591aab2ff87d29aef3",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "text/markdown",
+      "expected_tokens": [
+        "Retention",
+        "Standard",
+        "Encrypt",
+        "SHA-256"
+      ],
+      "expected_metadata": {
+        "heading_count": 2
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "04_ledger_records",
+      "path": "fixtures/legal/04_ledger_records.csv",
+      "category": "legal_baseline",
+      "size_bytes": 99,
+      "sha256": "0f070dbfb7dfb36dbacecc1211dc1dc4336ce20617a4e57170985bbe0fb3e6e1",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "text/csv",
+      "expected_tokens": [
+        "Item",
+        "Escrow, Phase 1",
+        "=SUM(D2:D3)",
+        "1500"
+      ],
+      "expected_metadata": {
+        "rows": 3,
+        "cols": 4
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "05_docket_export",
+      "path": "fixtures/legal/05_docket_export.tsv",
+      "category": "legal_baseline",
+      "size_bytes": 85,
+      "sha256": "37761baeaf39e67610418cca4bad30bb784f5eee1acc88234b18cf9db09c126c",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "text/tab-separated-values",
+      "expected_tokens": [
+        "CaseID",
+        "D-2026-01",
+        "Regulatory",
+        "Closed"
+      ],
+      "expected_metadata": {
+        "rows": 3,
+        "cols": 3
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "06_filing_metadata",
+      "path": "fixtures/legal/06_filing_metadata.json",
+      "category": "legal_baseline",
+      "size_bytes": 120,
+      "sha256": "99953a8d1e4c73354b4b327569807f1159fc17e09312d9a60bdc4abebcbe691b",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/json",
+      "expected_tokens": [
+        "2026-BP-001",
+        "Alpha Corp",
+        "Delaware"
+      ],
+      "expected_metadata": {
+        "keys": [
+          "docket",
+          "parties",
+          "jurisdiction",
+          "sealed"
+        ]
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "07_statutory_notice",
+      "path": "fixtures/legal/07_statutory_notice.xml",
+      "category": "legal_baseline",
+      "size_bytes": 169,
+      "sha256": "28436d40c1ea4cc92edf6b0fca11f0ba0a437b89b96d54ed28b54c432b2c9b1b",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/xml",
+      "expected_tokens": [
+        "Statutory Notice",
+        "Section 9",
+        "verifiable"
+      ],
+      "expected_metadata": {},
+      "known_limitations": []
+    },
+    {
+      "id": "08_terms_of_service",
+      "path": "fixtures/legal/08_terms_of_service.html",
+      "category": "legal_baseline",
+      "size_bytes": 381,
+      "sha256": "2ab2ff752a30e7adef2935a21e083ff8a076740ec7472f61c7e76eb941896820",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "text/html",
+      "expected_tokens": [
+        "Service Terms",
+        "Terms of Service",
+        "retention policy",
+        "64 MiB"
+      ],
+      "expected_metadata": {
+        "title": "Service Terms"
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "09_master_service_agreement",
+      "path": "fixtures/legal/09_master_service_agreement.docx",
+      "category": "legal_baseline",
+      "size_bytes": 2242,
+      "sha256": "3342ba969f1605f57e84a5e5b6128b21f5635572f0609021ac3479471e3357a9",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "expected_tokens": [
+        "CONFIDENTIAL",
+        "Scope of Services",
+        "explicit resource limits",
+        "Delivery",
+        "25000"
+      ],
+      "expected_metadata": {
+        "dc:title": "Master Service Agreement",
+        "dc:creator": "BoundParse Legal Fixtures"
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "10_damages_schedule",
+      "path": "fixtures/legal/10_damages_schedule.xlsx",
+      "category": "legal_baseline",
+      "size_bytes": 2788,
+      "sha256": "cb0a737f5196f15be1c88befb5a73e01c173e3eef8f1d1f3b8b6e2e21b7c9759",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "expected_tokens": [
+        "Damages",
+        "Direct Loss",
+        "1200",
+        "SUM(B2:B3)",
+        "1500",
+        "Audit Counsel"
+      ],
+      "expected_metadata": {
+        "dc:title": "Damages Schedule",
+        "sheets": [
+          "Damages",
+          "Summary"
+        ]
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "11_board_briefing",
+      "path": "fixtures/legal/11_board_briefing.pptx",
+      "category": "legal_baseline",
+      "size_bytes": 3194,
+      "sha256": "da2b35d52b88d0fc4e1df27468a636c7a970836b20873de11d40bc44c7f9b56b",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "expected_tokens": [
+        "Q4 Governance Review",
+        "chain of custody",
+        "Risk Controls Verified",
+        "Speaker note"
+      ],
+      "expected_metadata": {
+        "dc:title": "Board Compliance Briefing",
+        "slides": 2
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "12_compliance_memo",
+      "path": "fixtures/legal/12_compliance_memo.pdf",
+      "category": "legal_baseline",
+      "size_bytes": 774,
+      "sha256": "3f5cb8b89ec3668eb5a8c831fed94b16675c920c49f56089240ab0f510a072c8",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/pdf",
+      "expected_tokens": [
+        "Compliance Memorandum",
+        "source provenance"
+      ],
+      "expected_metadata": {
+        "pages": 1,
+        "Title": "Compliance Memo"
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "13_hearing_transcript",
+      "path": "fixtures/legal/13_hearing_transcript.pdf",
+      "category": "legal_baseline",
+      "size_bytes": 1278,
+      "sha256": "62f5e1587334b6f0ba5911f550c04123cea1a1dc532d57bffe6513b6da56cc38",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/pdf",
+      "expected_tokens": [
+        "Page One",
+        "Opening Statement",
+        "Page Two",
+        "Witness Testimony",
+        "Page Three",
+        "Closing Argument"
+      ],
+      "expected_metadata": {
+        "pages": 3,
+        "Title": "Hearing Transcript"
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "14_compressed_filing",
+      "path": "fixtures/legal/14_compressed_filing.pdf",
+      "category": "legal_baseline",
+      "size_bytes": 789,
+      "sha256": "7ad4010a1f5dfc306715cd95324a19675be3d756a16a505264112c310d83c117",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/pdf",
+      "expected_tokens": [
+        "Compressed FlateDecode",
+        "BP-2026-14"
+      ],
+      "expected_metadata": {
+        "pages": 1
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "15_counsel_correspondence",
+      "path": "fixtures/legal/15_counsel_correspondence.eml",
+      "category": "legal_baseline",
+      "size_bytes": 757,
+      "sha256": "0d219623489b3bfbf2624565e8bd98fd6a80632f4d6d9a975ec5f3f19164d0dd",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "message/rfc822",
+      "expected_tokens": [
+        "Exhibit Submission",
+        "enclosed plain text exhibit notice",
+        "Attached evidence item 42"
+      ],
+      "expected_metadata": {
+        "subject": "Exhibit Submission",
+        "attachments": 1
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "16_evidence_bundle",
+      "path": "fixtures/legal/16_evidence_bundle.zip",
+      "category": "legal_baseline",
+      "size_bytes": 282,
+      "sha256": "e4076cff8ac684168eb4e775c9da1828c8c18f47b8c0b91cd9bee4f8f6f171d9",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/zip",
+      "expected_tokens": [
+        "memo.txt",
+        "Bundle root memorandum",
+        "sub/clause.json",
+        "7.2"
+      ],
+      "expected_metadata": {
+        "entries": 2
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "17_audit_archive",
+      "path": "fixtures/legal/17_audit_archive.tar.gz",
+      "category": "legal_baseline",
+      "size_bytes": 189,
+      "sha256": "9ce217357bf26e84cc608e8113f6a9385e7a023aeeaa88f6e32b5293bd7ba191",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/gzip",
+      "expected_tokens": [
+        "manifest.txt",
+        "Audit package line one",
+        "notes.md",
+        "Verified tar.gz child"
+      ],
+      "expected_metadata": {
+        "entries": 2
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "18_exhibit_diagram",
+      "path": "fixtures/legal/18_exhibit_diagram.png",
+      "category": "legal_baseline",
+      "size_bytes": 136,
+      "sha256": "379285d427f97a5534ba51a3667cf51b6de19958f9ea243552f30444b154babf",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "image/png",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "width": 8,
+        "height": 8,
+        "Title": "Exhibit Diagram"
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "19_scan_exhibit",
+      "path": "fixtures/legal/19_scan_exhibit.jpg",
+      "category": "legal_baseline",
+      "size_bytes": 716,
+      "sha256": "b359565d9e247ea69b29a7d6097c778e061b66e2be90d5b7b61bd216b146ac81",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "image/jpeg",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "width": 8,
+        "height": 8
+      },
+      "known_limitations": []
+    },
+    {
+      "id": "20_scanned_affidavit",
+      "path": "fixtures/legal/20_scanned_affidavit.pdf",
+      "category": "legal_baseline",
+      "size_bytes": 858,
+      "sha256": "247cc685d888b8093716935593ce3759880f2722ffefbb667ce4963922ec3f54",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/pdf",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "pages": 1,
+        "ocr_required": true
+      },
+      "known_limitations": [
+        "scan_image_only_requires_optional_ocr"
+      ]
+    },
+    {
+      "id": "adv_encrypted",
+      "path": "fixtures/adversarial/encrypted.pdf",
+      "category": "adversarial",
+      "size_bytes": 903,
+      "sha256": "e287a12ef6057588bead8afb14a8a71d2fe6113c7cdfdad103a7c796ed018237",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/pdf",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "encrypted_unsupported"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_truncated",
+      "path": "fixtures/adversarial/truncated.pdf",
+      "category": "adversarial",
+      "size_bytes": 34,
+      "sha256": "f125c3f4685ec03aa79d05f0d51ad3c024a51b2b115cb02b97604248fd5dc4ff",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/pdf",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "parse_failure_or_partial"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_zip_bomb_ratio",
+      "path": "fixtures/adversarial/zip_bomb_ratio.zip",
+      "category": "adversarial",
+      "size_bytes": 2165,
+      "sha256": "1ed2cf02334e3ad54527f0d9359df3f2012ca90d46c6241a48826bbdbf447736",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/zip",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "expansion_ratio_limit"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_zip_traversal",
+      "path": "fixtures/adversarial/zip_traversal.zip",
+      "category": "adversarial",
+      "size_bytes": 156,
+      "sha256": "6e05a55b0992491cf15f904915bc5e73734d7642af937f5e0022073632d3b142",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/zip",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "path_traversal_rejected"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_xxe_entity",
+      "path": "fixtures/adversarial/xxe_entity.xml",
+      "category": "adversarial",
+      "size_bytes": 95,
+      "sha256": "8f421f093e01bab076ddd3cbe791d060c2f76894a7e00075dcb67dc94ffc1657",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/xml",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "dtd_entity_forbidden"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_script_xss",
+      "path": "fixtures/adversarial/script_xss.html",
+      "category": "adversarial",
+      "size_bytes": 157,
+      "sha256": "c958ade45de48b4eb8399eb97a7fd26cddff603a189bb13aa7990aeddcdbccbe",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "text/html",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "html_neutralized"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_formula_injection",
+      "path": "fixtures/adversarial/formula_injection.csv",
+      "category": "adversarial",
+      "size_bytes": 47,
+      "sha256": "f4dc343b20890fa47360b06dde6ef75a67553e32ee523ee21a92abcd35b13fc1",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "text/csv",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "csv_formula_neutralized"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_deep_json",
+      "path": "fixtures/adversarial/deep_json.json",
+      "category": "adversarial",
+      "size_bytes": 321,
+      "sha256": "4ee15a72d23239b595e5506caab922e72656fd3461df8fa1c885e3ba5c6e5c80",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/json",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "depth_limit_exceeded"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_sparse_sheet",
+      "path": "fixtures/adversarial/sparse_sheet.xlsx",
+      "category": "adversarial",
+      "size_bytes": 2808,
+      "sha256": "c677e318ae083df9a5db3c8501923fc07e36dd962ca504b9307e1aca25a82acb",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "sparse_coordinate_capped"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_tar_symlink",
+      "path": "fixtures/adversarial/tar_symlink.tar",
+      "category": "adversarial",
+      "size_bytes": 10240,
+      "sha256": "d130fd88a117f9f7b6520f4a057105fcfcfb4f27ac54f3a3830232f545a71072",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/x-tar",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "symlink_rejected"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    },
+    {
+      "id": "adv_polyglot_zip_pdf",
+      "path": "fixtures/adversarial/polyglot_zip_pdf.bin",
+      "category": "adversarial",
+      "size_bytes": 786,
+      "sha256": "63553e127d3c82d9ed8114440b80bf08ef51bbf9eb11aa4cf354a21a7d8ff5d5",
+      "origin": "synthetic_generated_by_scripts/generate_fixtures.py",
+      "license": "Apache-2.0 OR MIT",
+      "expected_media_type": "application/pdf",
+      "expected_tokens": [],
+      "expected_metadata": {
+        "expected_gate": "polyglot_ambiguity_diagnostic"
+      },
+      "known_limitations": [
+        "hostile_test_fixture_run_isolated_only"
+      ]
+    }
+  ]
+}

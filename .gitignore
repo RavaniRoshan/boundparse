@@ -1,0 +1,16 @@
+/target/
+.superpowers/
+.venv/
+**/.venv/
+node_modules/
+**/node_modules/
+web/console/dist/
+web/site/dist/
+dist/artifacts/
+tmp/
+*.swp
+*.swo
+.DS_Store
+__pycache__/
+*.pyc
+crates/console/assets/
