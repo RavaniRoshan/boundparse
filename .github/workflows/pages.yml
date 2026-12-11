@@ -1,0 +1,54 @@
+name: Deploy Static Docs Site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/site/**"
+      - "docs/benchmarks/results.json"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: web/console/package-lock.json
+      - name: Build static site from verified benchmark JSON
+        run: |
+          cd web/console && npm ci && cd ../..
+          cp docs/benchmarks/results.json web/site/public/benchmarks.json
+          cd web/site
+          ln -sfn ../console/node_modules node_modules
+          npm run typecheck
+          npm run build
+          test -f dist/index.html
+          test -f dist/benchmarks.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/site/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

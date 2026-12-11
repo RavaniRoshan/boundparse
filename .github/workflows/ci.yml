@@ -60,11 +60,13 @@ jobs:
       - name: Test Node SDK
         run: |
           cd bindings/node
+          npm ci
           npm run build
           BOUNDPARSE_BIN="$PWD/../../target/release/boundparse" npm test
       - name: Build & E2E Console & Site (Playwright)
         run: |
           cd web/console && npm ci && npm run typecheck && npm run build && cd ../..
+          cp docs/benchmarks/results.json web/site/public/benchmarks.json
           cd web/site && ln -sfn ../console/node_modules node_modules && npm run typecheck && npm run build && cd ../..
           python -m pip install playwright
           python -m playwright install chromium
